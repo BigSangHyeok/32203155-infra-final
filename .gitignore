@@ -1,0 +1,32 @@
+# Terraform local state, provider cache, and saved plans
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+.terraformrc
+terraform.rc
+
+# Local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+kubeconfig
+.kube/
+.aws/
+
+# Installed dependencies and submission archives
+node_modules/
+.venv/
+__pycache__/
+/32203155_이상혁_최종과제.zip
