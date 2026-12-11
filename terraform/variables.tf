@@ -56,6 +56,11 @@ variable "budget_email" {
     error_message = "Provide a budget notification address."
   }
 }
+variable "free_plan_lab" {
+  description = "Use the one-day RDS backup window for this free-plan lab. Other deployments retain seven days."
+  type        = bool
+  default     = true
+}
 variable "budget_usd" {
   type        = number
   description = "Monthly account-wide budget alert threshold in USD (not a spending cap)."

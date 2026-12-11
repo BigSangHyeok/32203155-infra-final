@@ -5,7 +5,7 @@ resource "aws_lb" "internal" {
   security_groups            = [aws_security_group.tier["lb"].id]
   subnets                    = local.edge_subnets
   drop_invalid_header_fields = true
-  depends_on                 = [aws_budgets_budget.lab]
+  depends_on                 = [aws_db_instance.events]
 }
 resource "aws_lb_target_group" "web" {
   name                 = var.project

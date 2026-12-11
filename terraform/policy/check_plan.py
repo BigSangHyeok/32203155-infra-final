@@ -15,6 +15,7 @@ def evaluate(plan):
         raise ValueError("Expected terraform show -json output from a saved plan")
     root = plan["planned_values"]["root_module"]
     stage = plan["variables"]["stage"]["value"]
+    backup_days = 1 if plan["variables"].get("free_plan_lab", {}).get("value") is True else 7
     seen = set()
     errors = []
     for item in resources(root):
@@ -23,8 +24,8 @@ def evaluate(plan):
         if kind == "aws_db_instance":
             if values.get("publicly_accessible") is not False or values.get("storage_encrypted") is not True:
                 errors.append(f"P1 {address}: database must be private and encrypted")
-            if values.get("multi_az") is not True or (values.get("backup_retention_period") or 0) < 7:
-                errors.append(f"P2 {address}: Multi-AZ and 7-day backups required")
+            if values.get("multi_az") is not True or (values.get("backup_retention_period") or 0) < backup_days:
+                errors.append(f"P2 {address}: Multi-AZ and at least {backup_days} day(s) of backups required")
         if kind == "aws_lb" and values.get("internal") is not True:
             errors.append(f"P3 {address}: load balancer must be internal")
         if kind == "aws_ecs_service":

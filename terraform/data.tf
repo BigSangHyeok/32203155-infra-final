@@ -33,7 +33,7 @@ resource "aws_db_instance" "events" {
   storage_encrypted           = true
   publicly_accessible         = false
   multi_az                    = true
-  backup_retention_period     = 7
+  backup_retention_period     = var.free_plan_lab ? 1 : 7
   db_subnet_group_name        = aws_db_subnet_group.lab.name
   vpc_security_group_ids      = [aws_security_group.tier["db"].id]
   # This disposable lab contains only synthetic booking records.

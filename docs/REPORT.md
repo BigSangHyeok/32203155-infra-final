@@ -85,7 +85,7 @@ flowchart LR
 |---|---|---|
 | 앱 태스크 한 개 | 두 AZ에서 동시에 요청을 받는다. ALB는 앱 준비 상태 경로 `/ready`를 5초 간격으로 확인하고 2회 연속 실패한 대상을 제외한다. ECS는 태스크를 보충하고 AZ 간 균형을 복원한다. | 전환 중 요청이 실패할 수 있다. **30초는 남은 태스크에서 조회·예약이 재개되는 목표**다. 새 태스크 기동 시간은 따로 기록한다. [ALB 상태 확인](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html) · [ECS AZ 재분배](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-rebalancing.html) |
 | 진입 경로 또는 AZ 하나 | VPC Link와 내부 ALB를 두 AZ에 걸쳐 구성한다. 한 AZ를 잃으면 다른 AZ의 앱이 요청을 받는다. 주 DB까지 영향을 받으면 DB 전환도 필요하다. | 남은 AZ의 앱 용량이 한계다. 전체 리전 장애는 복구 범위 밖이다. |
-| DB 호스트 또는 데이터 손상 | RDS Multi-AZ DB 인스턴스는 다른 AZ에 동기식 대기 DB를 둔다. 장애 시 대기 DB가 승격되면 앱은 같은 엔드포인트로 새 연결을 맺는다. 오삭제는 7일 보존하는 자동 백업에서 별도 DB로 시점 복원한 뒤 전환한다. | 대기 DB는 조회를 분담하지 않는다. DB 전환 중에는 조회 캐시가 남아도 신규 예약을 확정할 수 없다. [RDS Multi-AZ](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html) · [시점 복원](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html) |
+| DB 호스트 또는 데이터 손상 | RDS Multi-AZ DB 인스턴스는 다른 AZ에 동기식 대기 DB를 둔다. 장애 시 대기 DB가 승격되면 앱은 같은 엔드포인트로 새 연결을 맺는다. 오삭제는 자동 백업(무료 실습 1일, 기본 설계 7일)에서 별도 DB로 시점 복원한 뒤 전환한다. | 대기 DB는 조회를 분담하지 않는다. DB 전환 중에는 조회 캐시가 남아도 신규 예약을 확정할 수 없다. [RDS Multi-AZ](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html) · [시점 복원](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html) |
 
 ### 배포 흐름과 구현 대조
 
@@ -121,14 +121,14 @@ flowchart TD
 
 ## Terraform 구축과 코드 점검
 
-서비스 인프라는 [terraform](../terraform), CD 상태 버킷은 [bootstrap](../bootstrap)에서 관리한다. 각 루트에 입력 변수·출력·예시 설정·Provider 잠금 파일을 분리했다. 서비스 루트는 기반 → 마이그레이션 → 서비스 순서로 적용하도록 구성했다. 현재 AWS 배포는 보류 상태이며, 아래 결과는 GitHub 러너와 오프라인 plan 검증에서 얻었다.
+서비스 인프라는 [terraform](../terraform), CD 상태 버킷은 [bootstrap](../bootstrap)에서 관리한다. 각 루트에 입력 변수·출력·예시 설정·Provider 잠금 파일을 분리했다. 서비스 루트는 기반 → 마이그레이션 → 서비스 순서로 적용한다.
 
 | 평가 항목 | 결과와 증빙 |
 |---|---|
 | 서비스 동작 | Linux 러너에서 앱 이미지를 빌드하고 PostgreSQL 16에 스키마를 두 번 적용했다. 학생 가입, 담당자 행사 등록·수정, 일반 학생의 수정 권한 제한, 캐시 HIT, 마지막 한 자리에 대한 동시 신청(201 한 건·409 한 건), 중복 재시도, 개인 내역 분리가 통과했다. 빌드한 컨테이너의 준비 응답과 첫 화면도 확인했다. [서비스 테스트](../tests/service.py) · [실행 로그](https://github.com/BigSangHyeok/32203155-infra-final/actions/runs/48831469732) |
 | 변수·형식·유효성 | Terraform 1.11.4로 fmt·validate 통과. 실제 tfvars·state·저장 plan은 Git 제외 대상이다. [validate 결과](../evidence/build/validate.txt) |
 | 정적 분석 및 조치 | TFLint 0.55.1의 기본 Terraform 규칙으로 두 루트를 검사했다. 성공 실행의 지적·미조치 항목은 0건이다. 첫 Linux CI에서 Provider 체크섬 불일치가 별도로 발견되어 Linux·Windows 해시를 잠금 파일에 추가했다. 이후 읽기 전용 잠금 파일로 초기화·검증이 통과했다. [검사 출력](../evidence/build/tflint.txt) |
-| Policy as Code | 저장 plan을 `terraform show -json`으로 변환해 P1 비공개·암호화 DB, P2 Multi-AZ·백업 7일 이상, P3 내부 ALB·태스크 공인 IP 금지, P4 앱 확장 범위 2~4개를 검사했다. 빈 상태에서 기반 54개, 마이그레이션 55개, 전체 서비스 60개 생성 계획이 각각 통과했다. 전체 plan의 복사본에서 7개 위반 조건을 각각 주입했고 모두 거절됐다. [정책 코드](../terraform/policy/check_plan.py) · [정책 시험 결과](../evidence/build/service.txt) |
-| 배포와 재현성 | 수동 CD는 성공한 CI 커밋, 검토된 plan, 마이그레이션 종료 코드를 확인하도록 작성했다. 계정 연결 후 AWS 최초 배포와 destroy → 재생성을 수행하여 두 HTTPS 예약 결과를 추가할 예정이다. 실제 AWS 권한·무료 플랜 제한·자원 생성 성공 여부는 미검증이다. [재현 절차](DEPLOY.md) |
+| Policy as Code | 저장 plan을 `terraform show -json`으로 변환해 P1 비공개·암호화 DB, P2 Multi-AZ·자동 백업(초기 설계 7일, 무료 실습 1일), P3 내부 ALB·태스크 공인 IP 금지, P4 앱 확장 범위 2~4개를 검사했다. 빈 상태에서 기반 54개, 마이그레이션 55개, 전체 서비스 60개 생성 계획이 각각 통과했다. 전체 plan의 복사본에서 7개 위반 조건을 각각 주입했고 모두 거절됐다. [정책 코드](../terraform/policy/check_plan.py) · [정책 시험 결과](../evidence/build/service.txt) |
+| 배포와 재현성 | 시드니에서 승인된 상태 버킷 plan 6건을 적용했다. 기반 plan은 54건 추가였고, RDS가 백업 7일을 거부해 서비스 루트에 51건이 기록됐다. 첫 HTTPS 예약과 destroy 후 재예약은 미검증이다. [실제 실행 기록](../evidence/build/aws-live.md) · [재현 절차](DEPLOY.md) |
 
 ![GitHub Actions에서 실행한 TFLint 결과](../evidence/build/tflint.png)

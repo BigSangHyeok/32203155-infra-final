@@ -12,4 +12,4 @@ AWS 시드니 리전의 두 가용 영역에서 ECS Fargate 앱이 요청을 나
 
 ## 구축과 검증
 
-push 시 Terraform 형식·유효성, TFLint, 세 단계의 AWS plan 정책, PostgreSQL 예약 동작을 검사한다. 실제 AWS 변경은 운영자가 plan을 확인하고 수동 CD를 실행할 때 적용된다. 현재 AWS 배포와 재생성은 보류 중이다. [실행·재생성 방법](docs/DEPLOY.md) · [push 검사](https://github.com/BigSangHyeok/32203155-infra-final/actions/workflows/ci.yml)
+push 시 Terraform 형식·유효성, TFLint, 세 단계의 AWS plan 정책, PostgreSQL 예약 동작을 검사한다. 시드니에서 상태 버킷과 서비스 기반을 일부 구축했다. 무료 플랜이 RDS 백업 7일을 거부해 실제 AWS 예약과 재생성 검증은 진행 중이다. [실제 실행 기록](evidence/build/aws-live.md) · [실행·재생성 방법](docs/DEPLOY.md) · [push 검사](https://github.com/BigSangHyeok/32203155-infra-final/actions/workflows/ci.yml)

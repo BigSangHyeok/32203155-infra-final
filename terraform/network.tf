@@ -69,7 +69,7 @@ resource "aws_vpc_security_group_egress_rule" "image_layers" {
   to_port           = 443
 }
 resource "aws_vpc_endpoint" "private" {
-  depends_on          = [aws_budgets_budget.lab]
+  depends_on          = [aws_db_instance.events]
   for_each            = toset(["ecr.api", "ecr.dkr", "logs", "secretsmanager"])
   vpc_id              = aws_vpc.lab.id
   service_name        = "com.amazonaws.ap-southeast-2.${each.key}"

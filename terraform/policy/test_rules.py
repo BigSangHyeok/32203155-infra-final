@@ -10,7 +10,7 @@ cases = [
     ("P1", "aws_db_instance", "publicly_accessible", True),
     ("P1", "aws_db_instance", "storage_encrypted", False),
     ("P2", "aws_db_instance", "multi_az", False),
-    ("P2", "aws_db_instance", "backup_retention_period", 1),
+    ("P2", "aws_db_instance", "backup_retention_period", 0),
     ("P3", "aws_lb", "internal", False),
     ("P3", "aws_ecs_service", "network_configuration", [{"assign_public_ip": True}]),
     ("P4", "aws_appautoscaling_target", "max_capacity", 20),
