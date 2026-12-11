@@ -1,3 +1,8 @@
+output "database_resource_id" {
+  description = "Identifies the DB generation for migration verification."
+  value       = aws_db_instance.events.resource_id
+}
+
 output "service_url" {
   description = "Public HTTPS URL; ready after service deployment."
   value       = aws_apigatewayv2_api.web.api_endpoint

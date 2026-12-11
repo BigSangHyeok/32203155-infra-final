@@ -33,3 +33,6 @@ __pycache__/
 .local-tools/
 *.plan.json
 *.plan.txt
+backend_override.tf
+*.tfplan.txt
+.evidence-work/

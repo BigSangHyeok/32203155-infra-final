@@ -7,6 +7,10 @@ export AWS_ACCESS_KEY_ID=offline-example AWS_SECRET_ACCESS_KEY=offline-example
 unset AWS_PROFILE AWS_SESSION_TOKEN
 evidence="${RUNNER_TEMP:-$(mktemp -d)}/infra-checks"
 mkdir -p "$evidence"
+terraform -chdir=../bootstrap fmt -check
+terraform -chdir=../bootstrap init -input=false -lockfile=readonly
+terraform -chdir=../bootstrap validate -no-color
+tflint --chdir=../bootstrap --format compact --no-color
 terraform fmt -check -recursive
 terraform init -input=false -lockfile=readonly
 terraform validate -no-color | tee "$evidence/validate.txt"
