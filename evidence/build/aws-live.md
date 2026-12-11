@@ -13,3 +13,12 @@
 | 앱 이미지 | Linux 러너에서 예약 동작을 검사하고 같은 컨테이너 이미지를 아티팩트로 내보냈다. 내려받은 파일의 SHA-256이 GitHub의 아티팩트 해시와 일치했다. [CI 실행](https://github.com/BigSangHyeok/32203155-infra-final/actions/runs/48836605349) |
 | ECR 및 RDS | 앱 이미지를 시드니 ECR에 게시했다. digest는 `sha256:4436271228072673ddfedb4c3b46f824c63e63d014e5ea0a6f87a1b128ceb838`이다. RDS API에서 PostgreSQL 16.13, Multi-AZ, 20 GiB gp3, 암호화, 비공개 접근, 자동 백업 1일을 확인했다. |
 | 상태 복구 | DB 생성 대기 중 임시 인증 만료로 S3 쓰기가 실패했다. 종료된 작업의 잠금 소유자와 상태 계보를 대조하고 최신 로컬 복구 상태를 S3에 복원했다. 실제 DB 고유 ID를 대조한 뒤 교체 표시를 해제했다. 자동 갱신 프로필로 만든 재개 plan `7729A63E`는 추가 11건, 변경·삭제 0건이며 DB를 유지한다. |
+
+## 첫 서비스 배포
+
+- 재개 plan 적용으로 11건을 추가했다. 시드니 Fargate 마이그레이션 태스크가 종료 코드 0으로 끝난 뒤 웹 서비스 plan `D182EC74`로 5건을 추가했다.
+- AWS API에서 웹 태스크 2개가 각각 `ap-southeast-2a`, `ap-southeast-2c`에 배치됐고 ALB 대상 2개가 모두 `healthy`임을 확인했다. RDS는 `available`, Multi-AZ, 백업 1일이었다. DB 고유 ID의 SHA-256 앞 12자리는 `6D134A9E0DF6`이다.
+- [HTTPS 검사](../../scripts/verify-live.py)에서 준비·행사 목록 200, 학생 가입 201, 영화 상영회 예약 201, 같은 예약 재시도 200, 내 예약 1건을 확인했다.
+- 검증 후 작성한 삭제 plan `17D34F7F`의 서비스 관리 항목은 60건이다. 추가 및 변경은 0건이다.
+
+![첫 AWS 배포의 실제 캠퍼스 행사 예약 화면](live-one.png)
