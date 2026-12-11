@@ -9,3 +9,7 @@
 ## 인프라 설계
 
 AWS 서울 리전의 두 가용 영역에서 ECS Fargate 앱이 요청을 나눠 받는다. 공개 행사 설명은 앱에서 캐시하고, 선착순 예약과 잔여석은 RDS PostgreSQL에서 함께 갱신한다. [전체 구성도와 요청·배포 흐름](docs/REPORT.md#인프라-설계)
+
+## 구축과 검증
+
+push 시 Terraform 형식·유효성, TFLint, 세 단계의 AWS plan 정책, PostgreSQL 예약 동작을 검사한다. 실제 AWS 변경은 운영자가 plan을 확인하고 수동 CD를 실행할 때 적용된다. 현재 AWS 배포와 재생성은 보류 중이다. [실행·재생성 방법](docs/DEPLOY.md) · [push 검사](https://github.com/BigSangHyeok/32203155-infra-final/actions/workflows/ci.yml)

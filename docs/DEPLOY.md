@@ -1,0 +1,44 @@
+# AWS 구축과 재생성
+
+현재 검증 범위는 AWS Provider의 빈 상태 plan과 GitHub 러너의 실제 PostgreSQL 예약 서비스다. AWS 계정 연결·배포는 보류 중이다. 아래는 계정 준비 후 운영자가 실행할 순서다.
+
+## 1. 계정 없이 다시 검사하기
+
+push마다 [Infrastructure checks](../.github/workflows/ci.yml)가 실행된다. Ubuntu와 Terraform 1.11.4, TFLint 0.55.1, Python 3 환경에서는 저장소 루트에서 `bash scripts/check-infra.sh`로 같은 인프라 검사를 실행할 수 있다. **빈 작업 사본**을 사용한다. CI는 예시 변수와 가짜 자격값으로 새 plan을 만들며, 검사 결과와 TFLint 캡처만 아티팩트로 올린다. 서비스 테스트는 PostgreSQL 16과 앱 이미지를 러너 안에서 실행한다.
+
+## 2. 실제 배포 전 준비
+
+- 서울 리전을 사용할 실습 계정에서 무료 플랜 상태·남은 크레딧·허용 인스턴스·Multi-AZ 및 사설 연결 가능 여부를 확인한다. 예산 알림은 지출을 알려주며 강제 정지 기능은 제공하지 않는다. 무료 플랜에서 필요한 옵션이 제한되면 해당 오류를 기록하고 설계 변경을 먼저 검토한다. [무료 플랜 FAQ](https://aws.amazon.com/ko/free/free-tier-faqs/) · [지원 서비스](https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html)
+- AWS CLI의 임시 자격 증명으로 계정을 확인한다. 장기 키를 GitHub에 등록할 필요는 없다. GitHub Actions에서 AWS를 사용할 때에는 해당 계정의 배포 역할과 GitHub OIDC 신뢰가 필요하다. 신뢰 주체는 해당 저장소의 `aws-lab` 환경, audience는 `sts.amazonaws.com`으로 한정한다. 역할에는 과제 자원 관리, 과제용 ECS 역할의 PassRole, 상태 버킷의 과제 경로 접근과 예산 관리 권한이 필요하다. 계정에 역할·OIDC 구성이 준비되어 있는지는 아직 확인하지 않았다. [GitHub의 AWS OIDC 연결](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)
+- 상태 저장소는 최초 한 번 [bootstrap](../bootstrap)에서 만든다. 예시를 `bootstrap/terraform.tfvars`에 복사해 실제 계정 번호를 넣고 아래 명령을 실행한다. 버킷은 버전 관리·저장 암호화·공개 접근 차단·TLS 전용으로 구성한다. 이 루트의 로컬 상태는 개인 보관하고 과제 제출에서 제외한다.
+
+```sh
+terraform -chdir=bootstrap init -lockfile=readonly
+terraform -chdir=bootstrap plan -out=bootstrap.tfplan
+terraform -chdir=bootstrap show bootstrap.tfplan
+# 위 plan에 대한 운영자 확인 후
+terraform -chdir=bootstrap apply bootstrap.tfplan
+terraform -chdir=bootstrap output -raw bucket_name
+```
+
+- 저장소 환경 `aws-lab`에 변수 `AWS_DEPLOY_ROLE_ARN`, `AWS_ACCOUNT_ID`, `TF_STATE_BUCKET`, `BUDGET_USD`와 시크릿 `BUDGET_EMAIL`을 설정한다. 허용 브랜치는 main으로 제한한다. 지출 한도와 이메일은 운영자가 정한다.
+
+## 3. 수동 CD
+
+[Reviewed AWS release](../.github/workflows/release.yml)에서 main을 선택한다. 해당 커밋의 push 검사가 성공해야 한다. **plan 실행 로그에서 변경 대상을 사람이 확인한 다음**, 같은 커밋·단계·digest를 선택해 `action=apply`와 검토한 `plan_run` 번호를 입력한다. apply는 비공개 상태 버킷에 저장한 그 plan을 사용한다. plan과 상태에는 민감한 값이 포함될 수 있어 다운로드본을 보고서나 Git에 넣지 않는다.
+
+| 순서 | 워크플로 입력 | 완료 기준 |
+|---|---|---|
+| 1 | `stage=foundation`, plan → 검토 → apply | 예산 알림, 네트워크·보안 그룹, ECR, 내부 ALB, RDS Multi-AZ, 시크릿과 역할 생성 |
+| 2 | `action=image` | 해당 Git 커밋의 이미지를 ECR에 게시. 실행 요약의 `sha256:…` digest를 기록 |
+| 3 | `stage=migration`, digest 입력, plan → 검토 → apply | 같은 이미지의 일회성 태스크가 스키마·테스트 행사를 준비하고 종료 코드 0 반환 |
+| 4 | `stage=service`, 같은 digest, plan → 검토 → apply | DB 세대와 이미지의 마이그레이션 완료 표식 확인, Fargate 서비스 안정화, HTTPS `/ready`와 행사 목록 확인 |
+
+기존 서비스의 새 버전도 이미지 → 마이그레이션 → 서비스 순서로 진행한다. 마이그레이션만 갱신할 때는 기존 앱을 유지한다. 서비스는 같은 이미지 digest로 롤링 교체한다. 리소스 변경·잠금 충돌로 plan이 오래됐으면 새로 plan을 생성해 검토한다.
+
+## 4. 동작과 재생성 증빙
+
+1. AWS에서 첫 배포가 성공하면 루트 URL에서 테스트 학생 가입 → 행사 예약 → 내역 확인까지 실행한다. 담당자 계정명은 `organizer`이며 해당 비밀번호는 실습 계정의 Secrets Manager에서 조회한다. 빈 신청 좌석, 타 학생 내역 분리, 정상 태스크 수와 두 AZ 배치를 기록한다. 캡처의 IP·계정·시크릿은 가린다.
+2. 테스트 데이터만 있는지 확인하고 필요한 증빙을 보관한다. main의 같은 커밋에서 `stage=destroy`의 plan을 검토한 뒤 apply한다. RDS·백업·저장된 예약·ECR 이미지까지 삭제하는 실습 구성이다. bootstrap 상태 버킷은 재현 실험 사이에 유지된다. 워크플로는 서비스 루트의 state가 비었는지 확인한다.
+3. 같은 커밋으로 3절을 반복한다. ECR도 새로 만들므로 이미지를 다시 게시하고 반환된 digest를 쓴다. 두 번째 HTTPS 준비 응답과 새 예약 확인, 두 실행 번호를 보관한다. 이전 데이터 복구는 별도의 백업·복구 실험에서 검증한다.
+4. 검증이 끝난 실습 인프라는 검토한 destroy plan으로 정리한다. 재생성 성공 여부와 비용은 실제 실행 결과로 기록한다.

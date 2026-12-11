@@ -1,0 +1,2 @@
+Plan: 55 to add, 0 to change, 0 to destroy.
+PASS P1 private encrypted DB / P2 Multi-AZ backup / P3 private ingress and tasks / P4 scaling limits

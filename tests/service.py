@@ -31,6 +31,7 @@ for client in clients:
     assert client.post("/api/register", json={"username": secrets.token_hex(8), "password": secrets.token_urlsafe(20),
                                               "department": "테스트학과"}).status_code == 201
     assert client.post("/api/events", json=event).status_code == 403
+    assert client.put(f"/api/events/{event_id}", json=event).status_code == 403
 url = f"/api/events/{event_id}/reserve"
 with ThreadPoolExecutor(max_workers=2) as executor:
     result = list(executor.map(lambda client: client.post(url, json={}).status_code, clients))

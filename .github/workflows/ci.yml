@@ -64,3 +64,6 @@ jobs:
           docker run -d --network host --name booking-web -e PGHOST -e PGUSER -e PGPASSWORD -e PGDATABASE -e ORGANIZER_PASSWORD campus-web:check
           curl --retry 15 --retry-delay 1 --retry-connrefused --fail http://127.0.0.1:8080/ready
           curl --fail -s http://127.0.0.1:8080/ | grep -q '캠퍼스 행사 예약'
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --virtual-time-budget=5000 \
+            --dump-dom http://127.0.0.1:8080/ > "$RUNNER_TEMP/campus-home.html"
+          grep -q '캠퍼스 영화 상영회' "$RUNNER_TEMP/campus-home.html"

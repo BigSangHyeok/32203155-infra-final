@@ -116,3 +116,17 @@ flowchart TD
 | 단일 AZ DB + 백업 | 비용을 줄일 수 있지만 주 DB 장애 시 복원이 끝날 때까지 접수가 중단될 수 있다. 예약의 연속성을 위해 동기식 대기 DB를 선택하고 추가 인스턴스 비용과 커밋 지연을 감수한다. |
 
 강의 내용은 **W1 환경·구성 선택, W2 서브넷·포트·접근 경로, W3 장애 영역과 DB 이중화, W4 L7 분산·상태 확인, W5 캐시·수평 확장, W6 로그·지표·롤링 배포·백업, W7 최소 권한·망 분리·시크릿 관리**에 반영했다. 시나리오 카드와 상세 측정 절차는 기본 환경을 구축한 뒤 4단계에서 작성한다.
+
+## Terraform 구축과 코드 점검
+
+서비스 인프라는 [terraform](../terraform), CD 상태 버킷은 [bootstrap](../bootstrap)에서 관리한다. 각 루트에 입력 변수·출력·예시 설정·Provider 잠금 파일을 분리했다. 서비스 루트는 기반 → 마이그레이션 → 서비스 순서로 적용하도록 구성했다. 현재 AWS 배포는 보류 상태이며, 아래 결과는 GitHub 러너와 오프라인 plan 검증에서 얻었다.
+
+| 평가 항목 | 결과와 증빙 |
+|---|---|
+| 서비스 동작 | Linux 러너에서 앱 이미지를 빌드하고 PostgreSQL 16에 스키마를 두 번 적용했다. 학생 가입, 담당자 행사 등록·수정, 일반 학생의 수정 권한 제한, 캐시 HIT, 마지막 한 자리에 대한 동시 신청(201 한 건·409 한 건), 중복 재시도, 개인 내역 분리가 통과했다. 빌드한 컨테이너의 준비 응답과 첫 화면도 확인했다. [서비스 테스트](../tests/service.py) · [실행 로그](https://github.com/BigSangHyeok/32203155-infra-final/actions/runs/48831469732) |
+| 변수·형식·유효성 | Terraform 1.11.4로 fmt·validate 통과. 실제 tfvars·state·저장 plan은 Git 제외 대상이다. [validate 결과](../evidence/build/validate.txt) |
+| 정적 분석 및 조치 | TFLint 0.55.1의 기본 Terraform 규칙으로 두 루트를 검사했다. 성공 실행의 지적·미조치 항목은 0건이다. 첫 Linux CI에서 Provider 체크섬 불일치가 별도로 발견되어 Linux·Windows 해시를 잠금 파일에 추가했다. 이후 읽기 전용 잠금 파일로 초기화·검증이 통과했다. [검사 출력](../evidence/build/tflint.txt) |
+| Policy as Code | 저장 plan을 `terraform show -json`으로 변환해 P1 비공개·암호화 DB, P2 Multi-AZ·백업 7일 이상, P3 내부 ALB·태스크 공인 IP 금지, P4 앱 확장 범위 2~4개를 검사했다. 빈 상태에서 기반 54개, 마이그레이션 55개, 전체 서비스 60개 생성 계획이 각각 통과했다. 전체 plan의 복사본에서 7개 위반 조건을 각각 주입했고 모두 거절됐다. [정책 코드](../terraform/policy/check_plan.py) · [정책 시험 결과](../evidence/build/service.txt) |
+| 배포와 재현성 | 수동 CD는 성공한 CI 커밋, 검토된 plan, 마이그레이션 종료 코드를 확인하도록 작성했다. 계정 연결 후 AWS 최초 배포와 destroy → 재생성을 수행하여 두 HTTPS 예약 결과를 추가할 예정이다. 실제 AWS 권한·무료 플랜 제한·자원 생성 성공 여부는 미검증이다. [재현 절차](DEPLOY.md) |
+
+![GitHub Actions에서 실행한 TFLint 결과](../evidence/build/tflint.png)
