@@ -1,0 +1,66 @@
+name: Infrastructure checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.11.4
+          terraform_wrapper: false
+      - uses: terraform-linters/setup-tflint@v4
+        with:
+          tflint_version: v0.55.1
+      - name: fmt, validate, TFLint, saved plans and negative policy controls
+        run: bash scripts/check-infra.sh
+      - name: Capture static analysis output
+        run: |
+          cd "$RUNNER_TEMP/infra-checks"
+          python -c 'import html,pathlib; p=pathlib.Path; p("lint.html").write_text("<h1>Terraform static analysis</h1><pre>"+html.escape(p("tflint.txt").read_text())+"</pre>")'
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --window-size=880,360 --screenshot="$PWD/tflint.png" "file://$PWD/lint.html"
+          cat validate.txt tflint.txt foundation.txt migration.txt service.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: code-check-evidence
+          path: |
+            ${{ runner.temp }}/infra-checks/tflint.png
+            ${{ runner.temp }}/infra-checks/tflint.txt
+            ${{ runner.temp }}/infra-checks/validate.txt
+            ${{ runner.temp }}/infra-checks/foundation.txt
+            ${{ runner.temp }}/infra-checks/migration.txt
+            ${{ runner.temp }}/infra-checks/service.txt
+  booking:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PGHOST: 127.0.0.1
+      PGDATABASE: events
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build deployable image
+        run: docker build -t campus-web:check app
+      - name: Check migrations and concurrent reservations on PostgreSQL
+        run: |
+          python -m pip install -r app/requirements.txt
+          export POSTGRES_PASSWORD=$(openssl rand -hex 24)
+          export BOOKING_PASSWORD=$(openssl rand -hex 24)
+          export ORGANIZER_PASSWORD=$(openssl rand -hex 24)
+          docker run -d --name booking-db -e POSTGRES_PASSWORD -e POSTGRES_DB=events -p 127.0.0.1:5432:5432 postgres:16-alpine
+          for attempt in {1..45}; do
+            docker exec booking-db pg_isready -h 127.0.0.1 -U postgres && break
+            sleep 1
+          done
+          PGUSER=postgres PGPASSWORD="$POSTGRES_PASSWORD" python app/migrate.py
+          PGUSER=postgres PGPASSWORD="$POSTGRES_PASSWORD" python app/migrate.py
+          PGUSER=booking PGPASSWORD="$BOOKING_PASSWORD" python tests/service.py
+          export PGUSER=booking PGPASSWORD="$BOOKING_PASSWORD"
+          docker run -d --network host --name booking-web -e PGHOST -e PGUSER -e PGPASSWORD -e PGDATABASE -e ORGANIZER_PASSWORD campus-web:check
+          curl --retry 15 --retry-delay 1 --retry-connrefused --fail http://127.0.0.1:8080/ready
+          curl --fail -s http://127.0.0.1:8080/ | grep -q '캠퍼스 행사 예약'

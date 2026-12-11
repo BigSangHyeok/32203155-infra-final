@@ -30,3 +30,6 @@ node_modules/
 .venv/
 __pycache__/
 /32203155_이상혁_최종과제.zip
+.local-tools/
+*.plan.json
+*.plan.txt

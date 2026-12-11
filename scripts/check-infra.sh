@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/../terraform"
+export TF_IN_AUTOMATION=1 AWS_EC2_METADATA_DISABLED=true TF_VAR_offline_plan=true
+# Deliberately invalid credentials. These plans start from empty CI state.
+export AWS_ACCESS_KEY_ID=offline-example AWS_SECRET_ACCESS_KEY=offline-example
+unset AWS_PROFILE AWS_SESSION_TOKEN
+evidence="${RUNNER_TEMP:-$(mktemp -d)}/infra-checks"
+mkdir -p "$evidence"
+terraform fmt -check -recursive
+terraform init -input=false -lockfile=readonly
+terraform validate -no-color | tee "$evidence/validate.txt"
+{
+  tflint --version
+  tflint --format compact --no-color
+  echo "PASS: tflint completed with 0 findings."
+} | tee "$evidence/tflint.txt"
+for stage in foundation migration service; do
+  saved="$evidence/$stage.tfplan"
+  terraform plan -input=false -refresh=false -no-color -var-file=terraform.tfvars.example \
+    -var="stage=$stage" -var="image_digest=sha256:$(printf '%064d' 0)" -out="$saved" > "$saved.txt"
+  grep '^Plan:' "$saved.txt" | tee "$evidence/$stage.txt"
+  terraform show -json "$saved" | python policy/check_plan.py | tee -a "$evidence/$stage.txt"
+  if [[ "$stage" == service ]]; then
+    terraform show -json "$saved" | python policy/test_rules.py | tee -a "$evidence/$stage.txt"
+  fi
+done

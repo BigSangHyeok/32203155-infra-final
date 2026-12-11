@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>캠퍼스 행사 예약</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:56rem;padding:2rem 1.2rem;background:#f6f8fa;color:#173041;font:1rem/1.6 system-ui,sans-serif}h1{color:#13394c}section{background:white;border:1px solid #d8e1e5;border-radius:.8rem;margin:1rem 0;padding:1.2rem}form,.filters{display:flex;gap:.6rem;align-items:end;flex-wrap:wrap}label{display:grid;font-size:.9rem}input,select,button{padding:.5rem .7rem;font:inherit;border:1px solid #aebfc7;border-radius:.4rem}button{background:#176352;color:white;cursor:pointer}li{margin:.65rem 0}li button{margin-left:.8rem}output{display:block;color:#155646}
+</style>
+<h1>캠퍼스 행사 예약</h1>
+<section><h2>실습 계정</h2><form id="auth">
+<label>아이디<input name="username" required maxlength="40"></label>
+<label>비밀번호<input type="password" name="password" required></label>
+<label>학과 (가입 시)<input name="department"></label>
+<button value="login">로그인</button><button value="register">학생 가입</button>
+</form><output id="account" aria-live="polite"></output></section>
+<section><h2>행사 목록</h2><form id="filter"><label>주최 단위<select name="unit"><option value="">전체</option><option>학과</option><option>단과대</option><option>학교</option></select></label>
+<label>행사 날짜<input type="date" name="date"></label><button>조회</button></form><ul id="events"></ul>
+<output id="notice" aria-live="polite"></output></section>
+<section><h2>내 예약</h2><button id="mine">내역 조회</button><ul id="bookings"></ul></section>
+<script>
+const byId = id => document.getElementById(id);
+async function api(path, body) {
+  const options = body === undefined ? {} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)};
+  const r = await fetch('/api/'+path, options);
+  if (!r.ok) {
+    const problem = await r.json().catch(() => ({}));
+    const labels = {400:'입력값을 확인하세요. 가입 비밀번호는 10자 이상입니다.',401:'로그인을 확인하세요.',403:'신청 대상 또는 권한을 확인하세요.',409:'이미 사용 중인 정보입니다.'};
+    throw Error(problem.error || labels[r.status] || '요청을 처리할 수 없습니다.');
+  }
+  return r.json();
+}
+async function showEvents() {
+  const items = await api('events?'+new URLSearchParams(new FormData(byId('filter'))));
+  byId('events').replaceChildren(...items.map(event => {
+    const li=document.createElement('li'), button=document.createElement('button');
+    li.textContent=event.title+' · '+event.unit+' · '+event.event_date+' · 정원 '+event.capacity+'명 · '+(event.audience || '전체 학생');
+    button.textContent='예약'; button.onclick=async()=>{try{await api('events/'+event.id+'/reserve',{});byId('notice').textContent='예약이 확정되었습니다.';}catch(e){byId('notice').textContent=e.message;}};
+    li.append(button); return li;
+  }));
+  if (!items.length) byId('notice').textContent='조건에 맞는 행사가 없습니다.';
+}
+byId('auth').onsubmit=async e=>{e.preventDefault();try{const u=await api(e.submitter.value,Object.fromEntries(new FormData(e.target)));byId('account').textContent=u.username+' 계정으로 접속했습니다.';e.target.password.value='';}catch(err){byId('account').textContent=err.message;}};
+byId('filter').onsubmit=e=>{e.preventDefault();byId('notice').textContent='';showEvents().catch(err=>byId('notice').textContent=err.message);};
+byId('mine').onclick=async()=>{try{const rows=await api('me/reservations');byId('bookings').replaceChildren(...rows.map(row=>{const li=document.createElement('li');li.textContent=row.title;return li;}));if(!rows.length)byId('notice').textContent='예약 내역이 없습니다.';}catch(e){byId('notice').textContent=e.message;}};
+showEvents().catch(err=>byId('notice').textContent=err.message);
+</script>
+</html>
