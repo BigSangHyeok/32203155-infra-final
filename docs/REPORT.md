@@ -28,3 +28,91 @@
 | 신청 시도 학생 600명 | 6개 학과에 각각 200명씩 공지가 도달하고, 그중 절반이 신청한다고 가정한다. 6 × 200 × 50% = 600명이다. |
 | 학생당 API 요청 5건 | 행사 목록 조회 1회, 상세 조회 1회, 접수 전 상세 새로고침 2회, 예약 신청 1회로 잡는다. 총 3,000건 중 조회는 2,400건, 예약은 600건이다. |
 | 분산 접속 5 RPS, 접수 피크 50 RPS | 같은 3,000건이 10분에 고르게 들어오면 초당 5건이다. 선착순 접수 첫 1분에 집중되는 조건에서는 초당 50건이며, 조회 40건과 예약 10건으로 나누어 시험한다. |
+
+## 인프라 설계
+
+**AWS 서울 리전의 두 가용 영역(AZ)에 같은 웹 앱을 한 개씩 배치한다.** ECS Fargate 컨테이너 하나가 웹 화면과 예약 API를 함께 제공한다. 접수 첫 1분에 필요한 용량은 미리 확보하고, 확정된 예약은 앱 교체와 무관하게 RDS PostgreSQL에 보관한다. 아래 그림은 구축 기준이며 태스크 수와 캐시 만료 시간은 초기 설계값이다.
+
+### 전체 구성과 접근 경로
+
+```mermaid
+flowchart TB
+    U["학생 · 행사 담당자"] -->|HTTPS 443| GW["API Gateway HTTP API"]
+    subgraph VPC["서울 VPC · 가용 영역 2개"]
+        LINK["VPC Link · 두 AZ"] -->|HTTP 80| LB["내부 ALB · 두 AZ"]
+        LB -->|HTTP 8080| A["AZ A · 앱 태스크 + 조회 캐시"]
+        LB -->|HTTP 8080| B["AZ B · 앱 태스크 + 조회 캐시"]
+        A -->|TLS 5432| DB["RDS 쓰기 엔드포인트"]
+        B -->|TLS 5432| DB
+        DB --> P["AZ A · PostgreSQL 주 DB"]
+        P -->|동기 복제| S["AZ B · 대기 DB"]
+    end
+    GW --> LINK
+    OP["운영자 · MFA 임시 자격 증명"] -.-> CTRL["AWS 관리 API · Terraform"]
+    A -.-> OBS["CloudWatch · 로그와 지표"]
+    B -.-> OBS
+```
+
+| 경로 | 구축 기준 |
+|---|---|
+| 학생·담당자 → 서비스 | 브라우저는 API Gateway의 기본 HTTPS 주소로 접속한다. 공개 행사 조회, 로그인, 예약은 같은 출처를 쓴다. 앱은 테스트 계정으로 인증하고 예약 소유자와 행사 담당 권한을 서버에서 검사한다. 로그인 세션은 DB에 두어 두 태스크가 공유한다. |
+| 진입점 → 앱 → DB | VPC Link 지원 AZ 두 곳을 골라 각 AZ에 진입·앱·DB용 사설 서브넷을 둔다. 보안 그룹의 수신 출처를 ALB는 VPC Link 그룹(80), 앱은 ALB 그룹(8080), DB는 앱 그룹(5432)으로 한정한다. 앱과 DB에는 공인 IP를 할당하지 않는다. 브라우저 TLS는 API Gateway에서 종료하고, VPC 내부 HTTP 구간은 보안 그룹으로 제한한다. DB 연결은 서버 인증서를 검증한다. [사설 통합](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-private.html) · [지원 AZ](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-vpc-links-v2.html) |
+| 운영·배포 → AWS | 운영자는 별도 IAM 역할로 AWS 관리 API에 접속한다. 앱에 SSH 포트를 열지 않는다. 이미지 가져오기·로그 전송용 실행 역할과 앱의 런타임 역할을 분리한다. ECR API·ECR DKR·CloudWatch Logs·Secrets Manager의 인터페이스 엔드포인트를 두 AZ에 두고, S3 게이트웨이 엔드포인트를 앱 라우팅 테이블에 연결한다. 앱은 NAT 없이 이미지와 필요한 시크릿을 받는다. [ECR 사설 연결](https://docs.aws.amazon.com/AmazonECR/latest/userguide/vpc-endpoints.html) |
+
+### 요청 처리와 예약 정합성
+
+```mermaid
+flowchart LR
+    R["ALB가 선택한 앱"] --> F{"요청 종류"}
+    F -->|공개 목록·상세| C{"로컬 캐시 적중?"}
+    C -->|예| H["캐시 응답"]
+    C -->|아니요| M["DB 조회 → 캐시 저장 → 응답"]
+    F -->|예약 신청| T["인증 → DB 트랜잭션"]
+    T --> G{"대상·기간·정원·중복 검사"}
+    G -->|통과| OK["예약과 잔여석 변경을 함께 커밋 → 확정"]
+    G -->|거절| NO["변경 취소 → 사유 또는 기존 예약 반환"]
+```
+
+- **조회 40 RPS** — 앱마다 공개 행사 목록과 설명을 최대 30초 캐시한다. 목록 키에는 주최 단위·날짜·페이지를 포함한다. 잔여석·개인 예약 내역은 별도로 DB에서 읽는다. 담당자가 설명을 수정하면 다른 태스크에는 최대 30초 뒤 반영될 수 있다. 캐시가 비거나 태스크가 교체되면 첫 요청이 DB에서 다시 채운다.
+- **예약 10 RPS** — 한 트랜잭션에서 행사 행을 잠그고 신청 자격·기간과 기존 예약을 확인한다. 신규 신청은 잔여석이 있을 때만 예약 추가와 잔여석 차감을 함께 커밋한다. `UNIQUE(event_id, student_id)`로 중복을 막고, 응답 유실 후 재신청하면 기존 확정 결과를 돌려준다. 마지막 좌석을 두 태스크가 동시에 받아도 같은 행사 행에서 순서가 정해진다.
+- **분산과 확장** — 내부 ALB가 정상 태스크에 라운드로빈으로 분배한다. 초기값은 태스크당 0.5 vCPU·1 GiB, 최소 2개·최대 4개, 평균 CPU 목표 60%다. 시작 시각이 정해진 인기 행사는 미리 최소 수를 올리고 접수 후 원복한다. DB 연결 풀은 태스크당 5개로 제한한다. 동일 행사 행의 잠금 대기는 앱을 늘려도 남으므로 별도 관측한다. [ECS 목표 추적](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/target-tracking-create-policy.html)
+
+### 단일 장애점과 복구 범위
+
+| 장애 지점 | 정상 경로가 유지되거나 복구되는 방식 | 남는 제약 |
+|---|---|---|
+| 앱 태스크 한 개 | 두 AZ에서 동시에 요청을 받는다. ALB는 앱 준비 상태 경로 `/ready`를 5초 간격으로 확인하고 2회 연속 실패한 대상을 제외한다. ECS는 태스크를 보충하고 AZ 간 균형을 복원한다. | 전환 중 요청이 실패할 수 있다. **30초는 남은 태스크에서 조회·예약이 재개되는 목표**다. 새 태스크 기동 시간은 따로 기록한다. [ALB 상태 확인](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html) · [ECS AZ 재분배](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-rebalancing.html) |
+| 진입 경로 또는 AZ 하나 | VPC Link와 내부 ALB를 두 AZ에 걸쳐 구성한다. 한 AZ를 잃으면 다른 AZ의 앱이 요청을 받는다. 주 DB까지 영향을 받으면 DB 전환도 필요하다. | 남은 AZ의 앱 용량이 한계다. 전체 리전 장애는 복구 범위 밖이다. |
+| DB 호스트 또는 데이터 손상 | RDS Multi-AZ DB 인스턴스는 다른 AZ에 동기식 대기 DB를 둔다. 장애 시 대기 DB가 승격되면 앱은 같은 엔드포인트로 새 연결을 맺는다. 오삭제는 7일 보존하는 자동 백업에서 별도 DB로 시점 복원한 뒤 전환한다. | 대기 DB는 조회를 분담하지 않는다. DB 전환 중에는 조회 캐시가 남아도 신규 예약을 확정할 수 없다. [RDS Multi-AZ](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html) · [시점 복원](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html) |
+
+### 배포 흐름과 구현 대조
+
+```mermaid
+flowchart TD
+    SRC["Git 커밋"] --> CHECK["Terraform fmt · validate · 정적 분석"]
+    CHECK --> BASE["기반 plan 검토 → apply · 네트워크 / ECR / RDS"]
+    BASE --> IMG["앱 이미지 빌드 → ECR에 push"]
+    IMG --> MIG["같은 이미지로 일회성 DB 마이그레이션"]
+    MIG --> PLAN["성공 시 이미지 digest로 서비스 plan 검토 → apply"]
+    PLAN --> NEW["새 태스크 기동 → ALB 상태 확인"]
+    NEW -->|정상| ROLL["기존 태스크 순차 종료"]
+    NEW -->|배포 실패| BACK["직전 정상 배포로 롤백"]
+```
+
+최초 구축은 기반과 서비스 Terraform 구성을 나눠 빈 ECR에서 이미지를 가져오는 문제를 피한다. 이미지 발행 후에는 해당 digest를 쓰는 마이그레이션 태스크 정의를 Terraform으로 등록하고 한 번 실행한다. 이후 배포에서는 기존 앱과 호환되는 스키마 변경을 먼저 적용하고, ECS 롤링 배포의 최소 정상 비율 100%와 배포 회로 차단기·롤백을 사용한다. GitHub 푸시는 소스를 기록하고, 운영자가 검토한 Terraform plan으로 인프라 변경을 적용한다.
+
+| 도식과 대조할 대상 | 구축 후 남길 근거 |
+|---|---|
+| 진입·분산 경로 | Terraform의 API 통합 대상, ALB 리스너·대상 그룹, 보안 그룹 간 참조와 실제 대상 상태를 대조한다. |
+| 앱·예약·DB | 실행 중인 태스크의 AZ·이미지 digest, RDS의 Multi-AZ 설정, 앱의 캐시 키와 TTL, 예약 트랜잭션·고유 제약을 확인한다. |
+| 관측·보안 | CloudWatch에 경로별 지연·5xx, 정상 대상 수, 태스크 CPU·메모리, DB 연결 수, 캐시 적중·미스, 예약 트랜잭션 소요시간을 모은다. 정상 대상 수가 2개 미만이면 경보를 낸다. 요청 ID로 로그를 연결하고 토큰·학생 식별정보는 기록에서 제외한다. DB·백업은 암호화하고 앱 계정의 DB 권한은 필요한 테이블 작업으로 한정한다. |
+
+### 대안과 선택 근거
+
+| 검토한 대안 | 선택과 감수한 점 |
+|---|---|
+| Solid Cloud VM에 웹·LB·DB 직접 구성 | 수업 환경과 같아 호스트를 직접 관찰하기 쉽다. 이번 설계는 독립 AZ 두 곳의 배치와 DB 자동 전환을 Terraform으로 명시할 수 있는 AWS를 선택했다. Fargate로 호스트 패치 부담을 줄이는 대신 호스트 수준 제어가 줄고, ALB·Multi-AZ DB·사설 엔드포인트의 운영 시간만큼 비용이 든다. 구축 전에 예산 알림을 설정하고 실습 종료 후 자원을 정리한다. |
+| 공유 Redis 캐시 | 공유 캐시는 태스크 간 중복 조회와 캐시 무효화를 줄이는 데 유리하다. 초기 피크의 조회 40 RPS에는 로컬 캐시를 먼저 적용한다. 캐시 서비스 운영 비용을 줄이는 대신 태스크마다 첫 조회가 발생하고 갱신 반영 시각에 차이가 생긴다. |
+| 단일 AZ DB + 백업 | 비용을 줄일 수 있지만 주 DB 장애 시 복원이 끝날 때까지 접수가 중단될 수 있다. 예약의 연속성을 위해 동기식 대기 DB를 선택하고 추가 인스턴스 비용과 커밋 지연을 감수한다. |
+
+강의 내용은 **W1 환경·구성 선택, W2 서브넷·포트·접근 경로, W3 장애 영역과 DB 이중화, W4 L7 분산·상태 확인, W5 캐시·수평 확장, W6 로그·지표·롤링 배포·백업, W7 최소 권한·망 분리·시크릿 관리**에 반영했다. 시나리오 카드와 상세 측정 절차는 기본 환경을 구축한 뒤 4단계에서 작성한다.
