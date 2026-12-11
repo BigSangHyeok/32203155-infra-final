@@ -1,6 +1,6 @@
 # AWS 구축과 재생성
 
-2026-12-12 시드니 무료 프로젝트에서 S3 상태 버킷을 만든 뒤 기반 plan을 적용했다. RDS가 백업 7일을 거부해 첫 AWS 예약과 재생성 검증은 아직 완료하지 못했다. 아래는 배포 및 재현 절차다. [실제 실행 기록](../evidence/build/aws-live.md)
+2026-12-12 시드니 무료 프로젝트에서 첫 배포와 destroy 후 재생성을 실행했다. 서로 다른 두 DB에서 같은 앱 이미지로 학생 가입·예약·내역 조회를 검증했다. [실제 실행 기록](../evidence/build/aws-live.md)
 
 ## 1. 계정 없이 다시 검사하기
 
@@ -10,7 +10,7 @@ push마다 [Infrastructure checks](../.github/workflows/ci.yml)가 실행된다.
 
 새 AWS 경험의 프로젝트 리전은 AWS Settings → 프로젝트 → Additional info에서 확인한다. 이 과제의 AWS CLI 프로필은 `dku-infra`, 프로젝트 리전은 시드니(`ap-southeast-2`)다. 브라우저 로그인은 `aws login --profile dku-infra --region ap-southeast-2`로 갱신한다. AWS Agent Toolkit의 설치와 스킬 카탈로그 조회에는 서비스 리전 `us-east-1`을 사용한다. GitHub의 OIDC 인증은 로컬 CLI 로그인과 별도로 준비한다. [리전 배정](https://docs.aws.amazon.com/accounts/latest/reference/project-regions.html) · [툴킷 설정](https://raw.githubusercontent.com/aws/agent-toolkit-for-aws/refs/heads/main/setup-instructions/setup.md)
 
-2026-12-12에 이 프로필로 조회한 결과, `apse2-az1`과 `apse2-az2`는 모두 `available`이었다. 시드니 RDS 카탈로그에도 PostgreSQL 16·`db.t4g.micro`·gp3·Multi-AZ 조합이 있었다. 무료 플랜에서의 실제 생성 권한과 비용은 배포 전 별도 확인 대상이다.
+이 프로젝트에서 PostgreSQL 16·`db.t4g.micro`·gp3·Multi-AZ를 실제 생성했다. 무료 실습 설정 `free_plan_lab=true`는 자동 백업을 1일 보존한다. 7일 보존을 요구하는 환경은 `false`로 지정한다. Terraform은 DB 생성 이후에 시간 요금이 발생하는 ALB와 인터페이스 엔드포인트를 생성한다.
 
 - 시드니 리전을 사용할 실습 계정에서 무료 플랜 상태·남은 크레딧·허용 인스턴스·Multi-AZ 및 사설 연결 가능 여부를 확인한다. 예산 알림은 지출을 알려주며 강제 정지 기능은 제공하지 않는다. 무료 플랜에서 필요한 옵션이 제한되면 해당 오류를 기록하고 설계 변경을 먼저 검토한다. [무료 플랜 FAQ](https://aws.amazon.com/ko/free/free-tier-faqs/) · [지원 서비스](https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html)
 - AWS CLI의 임시 자격 증명으로 계정을 확인한다. 장기 키를 GitHub에 등록할 필요는 없다. GitHub Actions에서 AWS를 사용할 때에는 해당 계정의 배포 역할과 GitHub OIDC 신뢰가 필요하다. 신뢰 주체는 해당 저장소의 `aws-lab` 환경, audience는 `sts.amazonaws.com`으로 한정한다. 역할에는 과제 자원 관리, 과제용 ECS 역할의 PassRole, 상태 버킷의 과제 경로 접근과 예산 관리 권한이 필요하다. 이번 실습에서는 GitHub OIDC 공급자가 없어 로컬 프로필로 Terraform을 실행했다. [GitHub의 AWS OIDC 연결](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)
@@ -43,6 +43,20 @@ terraform -chdir=bootstrap output -raw bucket_name
 ## 4. 동작과 재생성 증빙
 
 각 배포 직후 `python scripts/verify-live.py <HTTPS-URL>`로 준비 상태, 행사 목록, 테스트 학생 가입, 예약, 같은 예약 재시도, 내 예약 1건을 확인한다. 실행마다 새 실습 학생이 한 좌석을 사용한다.
+
+### 이 실습의 로컬 실행 환경
+
+Windows에서는 AWS CLI의 브라우저 로그인 프로필 `dku-infra`를 사용했다. Terraform 1.11.4의 S3 backend에서 로그인 세션을 갱신하도록 AWS 설정 파일에 아래 보조 프로필을 두고 PowerShell에서 `$env:AWS_PROFILE='tf-dku-live'`로 실행한다. `aws.exe`는 PATH에 있거나 실제 설치 경로를 사용해야 한다. 원격 상태 키는 `campus/terraform.tfstate`, 리전은 `ap-southeast-2`, backend 옵션은 `encrypt=true`와 `use_lockfile=true`다.
+
+```ini
+[profile tf-dku-live]
+region = ap-southeast-2
+credential_process = aws.exe configure export-credentials --profile dku-infra --format process
+```
+
+GitHub OIDC 없이 이미지를 준비할 때는 `Infrastructure checks`를 수동 실행한다. 성공한 실행의 `campus-web-<Git SHA>` 아티팩트를 내려받아 GitHub의 SHA-256을 대조한다. 압축을 풀면 Docker 이미지 `campus-web.tar`가 들어 있다. 시드니 ECR에 로그인한 뒤 `crane push campus-web.tar <ECR 저장소>:<Git SHA>`로 게시하고 `crane digest`로 확인한 값을 마이그레이션·서비스 plan에 사용한다. 재생성할 때도 같은 아티팩트를 새 ECR에 게시한다.
+
+### 검증 순서
 
 1. AWS에서 첫 배포가 성공하면 루트 URL에서 테스트 학생 가입 → 행사 예약 → 내역 확인까지 실행한다. 담당자 계정명은 `organizer`이며 해당 비밀번호는 실습 계정의 Secrets Manager에서 조회한다. 빈 신청 좌석, 타 학생 내역 분리, 정상 태스크 수와 두 AZ 배치를 기록한다. 캡처의 IP·계정·시크릿은 가린다.
 2. 테스트 데이터만 있는지 확인하고 필요한 증빙을 보관한다. main의 같은 커밋에서 `stage=destroy`의 plan을 검토한 뒤 apply한다. RDS·백업·저장된 예약·ECR 이미지까지 삭제하는 실습 구성이다. bootstrap 상태 버킷은 재현 실험 사이에 유지된다. 워크플로는 서비스 루트의 state가 비었는지 확인한다.

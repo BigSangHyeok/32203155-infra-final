@@ -3,7 +3,7 @@ PASS P1 private encrypted DB / P2 Multi-AZ backup / P3 private ingress and tasks
 PASS P1: rejected aws_db_instance.publicly_accessible=True
 PASS P1: rejected aws_db_instance.storage_encrypted=False
 PASS P2: rejected aws_db_instance.multi_az=False
-PASS P2: rejected aws_db_instance.backup_retention_period=1
+PASS P2: rejected aws_db_instance.backup_retention_period=0
 PASS P3: rejected aws_lb.internal=False
 PASS P3: rejected aws_ecs_service.network_configuration=[{'assign_public_ip': True}]
 PASS P4: rejected aws_appautoscaling_target.max_capacity=20

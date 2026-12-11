@@ -129,6 +129,8 @@ flowchart TD
 | 변수·형식·유효성 | Terraform 1.11.4로 fmt·validate 통과. 실제 tfvars·state·저장 plan은 Git 제외 대상이다. [validate 결과](../evidence/build/validate.txt) |
 | 정적 분석 및 조치 | TFLint 0.55.1의 기본 Terraform 규칙으로 두 루트를 검사했다. 성공 실행의 지적·미조치 항목은 0건이다. 첫 Linux CI에서 Provider 체크섬 불일치가 별도로 발견되어 Linux·Windows 해시를 잠금 파일에 추가했다. 이후 읽기 전용 잠금 파일로 초기화·검증이 통과했다. [검사 출력](../evidence/build/tflint.txt) |
 | Policy as Code | 저장 plan을 `terraform show -json`으로 변환해 P1 비공개·암호화 DB, P2 Multi-AZ·자동 백업(초기 설계 7일, 무료 실습 1일), P3 내부 ALB·태스크 공인 IP 금지, P4 앱 확장 범위 2~4개를 검사했다. 빈 상태에서 기반 54개, 마이그레이션 55개, 전체 서비스 60개 생성 계획이 각각 통과했다. 전체 plan의 복사본에서 7개 위반 조건을 각각 주입했고 모두 거절됐다. [정책 코드](../terraform/policy/check_plan.py) · [정책 시험 결과](../evidence/build/service.txt) |
-| 배포와 재현성 | 시드니에서 승인된 상태 버킷 plan 6건을 적용했다. 기반 plan은 54건 추가였고, RDS가 백업 7일을 거부해 서비스 루트에 51건이 기록됐다. 첫 HTTPS 예약과 destroy 후 재예약은 미검증이다. [실제 실행 기록](../evidence/build/aws-live.md) · [재현 절차](DEPLOY.md) |
+| 배포와 재현성 | 시드니 첫 배포의 서비스 관리 항목 60건을 삭제하고 빈 상태를 확인했다. 같은 Terraform으로 54+1+5건을 재생성했다. DB 고유 ID는 달라졌고 앱 이미지 digest는 같았다. 두 배포 모두 학생 가입·예약 201, 중복 재시도 200, 내역 1건이었다. 웹 태스크 2개가 서로 다른 AZ에서 실행됐고 ALB 대상 2개가 정상이었다. [실제 실행 기록과 두 화면](../evidence/build/aws-live.md) · [재현 절차](DEPLOY.md) |
 
 ![GitHub Actions에서 실행한 TFLint 결과](../evidence/build/tflint.png)
+
+재예약 증빙을 저장한 뒤 두 번째 환경의 60건도 삭제했다. 서비스 루트의 원격 상태는 비었고 시드니 S3 상태 버킷을 보존했다.
