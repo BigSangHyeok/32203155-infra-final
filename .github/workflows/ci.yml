@@ -67,3 +67,12 @@ jobs:
           google-chrome --headless --no-sandbox --disable-dev-shm-usage --virtual-time-budget=5000 \
             --dump-dom http://127.0.0.1:8080/ > "$RUNNER_TEMP/campus-home.html"
           grep -q '캠퍼스 영화 상영회' "$RUNNER_TEMP/campus-home.html"
+      - name: Export the tested image for a local AWS release
+        if: github.event_name == 'workflow_dispatch'
+        run: docker save campus-web:check -o "$RUNNER_TEMP/campus-web.tar"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: campus-web-${{ github.sha }}
+          path: ${{ runner.temp }}/campus-web.tar
+          retention-days: 1
