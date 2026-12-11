@@ -12,4 +12,4 @@
 | AWS / Random Terraform Provider | 6.25.0 / 3.7.2 | MPL-2.0. [AWS](https://github.com/hashicorp/terraform-provider-aws/blob/v6.25.0/LICENSE) · [Random](https://github.com/hashicorp/terraform-provider-random/blob/v3.7.2/LICENSE) |
 | TFLint | 0.55.1 | MPL-2.0 및 일부 BUSL-1.1. [프로젝트 라이선스](https://github.com/terraform-linters/tflint/tree/v0.55.1#license) |
 
-AWS 연결에는 서울 리전의 공식 [RDS 신뢰 인증서 번들](https://truststore.pki.rds.amazonaws.com/ap-northeast-2/ap-northeast-2-bundle.pem)을 이미지 빌드 시 내려받는다. GitHub Actions의 실행 구성과 액션 버전은 [CI](.github/workflows/ci.yml)와 [수동 CD](.github/workflows/release.yml)에 기록했다.
+AWS 연결에는 시드니 리전의 공식 [RDS 신뢰 인증서 번들](https://truststore.pki.rds.amazonaws.com/ap-southeast-2/ap-southeast-2-bundle.pem)을 이미지 빌드 시 내려받는다. GitHub Actions의 실행 구성과 액션 버전은 [CI](.github/workflows/ci.yml)와 [수동 CD](.github/workflows/release.yml)에 기록했다.

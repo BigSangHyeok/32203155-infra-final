@@ -31,14 +31,16 @@
 
 ## 인프라 설계
 
-**AWS 서울 리전의 두 가용 영역(AZ)에 같은 웹 앱을 한 개씩 배치한다.** ECS Fargate 컨테이너 하나가 웹 화면과 예약 API를 함께 제공한다. 접수 첫 1분에 필요한 용량은 미리 확보하고, 확정된 예약은 앱 교체와 무관하게 RDS PostgreSQL에 보관한다. 아래 그림은 구축 기준이며 태스크 수와 캐시 만료 시간은 초기 설계값이다.
+**AWS 시드니 리전의 두 가용 영역(AZ)에 같은 웹 앱을 한 개씩 배치한다.** ECS Fargate 컨테이너 하나가 웹 화면과 예약 API를 함께 제공한다. 접수 첫 1분에 필요한 용량은 미리 확보하고, 확정된 예약은 앱 교체와 무관하게 RDS PostgreSQL에 보관한다. 아래 그림은 구축 기준이며 태스크 수와 캐시 만료 시간은 초기 설계값이다.
 
 ### 전체 구성과 접근 경로
+
+새 AWS 경험에서는 한국 연락처로 만든 프로젝트의 리전이 아시아 태평양(시드니, `ap-southeast-2`)으로 지정된다. VPC Link를 지원하는 `apse2-az1`과 `apse2-az2`를 사용한다. 국내 학생의 응답시간 목표에는 한국에서 시드니까지의 왕복 지연도 포함되므로, 추후 한국 클라이언트의 종단 간 지연과 서버 처리시간을 구분해 기록한다. [프로젝트 리전](https://docs.aws.amazon.com/accounts/latest/reference/project-regions.html) · [VPC Link 지원 영역](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-vpc-links-v2.html)
 
 ```mermaid
 flowchart TB
     U["학생 · 행사 담당자"] -->|HTTPS 443| GW["API Gateway HTTP API"]
-    subgraph VPC["서울 VPC · 가용 영역 2개"]
+    subgraph VPC["시드니 VPC · 가용 영역 2개"]
         LINK["VPC Link · 두 AZ"] -->|HTTP 80| LB["내부 ALB · 두 AZ"]
         LB -->|HTTP 8080| A["AZ A · 앱 태스크 + 조회 캐시"]
         LB -->|HTTP 8080| B["AZ B · 앱 태스크 + 조회 캐시"]

@@ -70,7 +70,7 @@ resource "aws_ecs_task_definition" "task" {
       { name = "ORGANIZER_PASSWORD", valueFrom = aws_secretsmanager_secret.demo["organizer"].arn }
     ]
     logConfiguration = { logDriver = "awslogs", options = {
-      awslogs-group = aws_cloudwatch_log_group.app.name, awslogs-region = "ap-northeast-2", awslogs-stream-prefix = each.key
+      awslogs-group = aws_cloudwatch_log_group.app.name, awslogs-region = "ap-southeast-2", awslogs-stream-prefix = each.key
     } }
   }])
 }

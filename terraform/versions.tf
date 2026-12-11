@@ -13,7 +13,7 @@ terraform {
 }
 
 provider "aws" {
-  region                      = "ap-northeast-2"
+  region                      = "ap-southeast-2"
   skip_credentials_validation = var.offline_plan
   skip_requesting_account_id  = var.offline_plan
   skip_metadata_api_check     = var.offline_plan

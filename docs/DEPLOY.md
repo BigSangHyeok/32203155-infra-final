@@ -1,6 +1,6 @@
 # AWS 구축과 재생성
 
-현재 검증 범위는 AWS Provider의 빈 상태 plan과 GitHub 러너의 실제 PostgreSQL 예약 서비스다. AWS 계정 연결·배포는 보류 중이다. 아래는 계정 준비 후 운영자가 실행할 순서다.
+현재 검증 범위는 AWS Provider의 빈 상태 plan과 GitHub 러너의 실제 PostgreSQL 예약 서비스다. 실제 AWS 배포는 보류 중이다. 아래는 프로젝트 인증과 배포 준비가 끝난 뒤 운영자가 실행할 순서다.
 
 ## 1. 계정 없이 다시 검사하기
 
@@ -8,7 +8,11 @@ push마다 [Infrastructure checks](../.github/workflows/ci.yml)가 실행된다.
 
 ## 2. 실제 배포 전 준비
 
-- 서울 리전을 사용할 실습 계정에서 무료 플랜 상태·남은 크레딧·허용 인스턴스·Multi-AZ 및 사설 연결 가능 여부를 확인한다. 예산 알림은 지출을 알려주며 강제 정지 기능은 제공하지 않는다. 무료 플랜에서 필요한 옵션이 제한되면 해당 오류를 기록하고 설계 변경을 먼저 검토한다. [무료 플랜 FAQ](https://aws.amazon.com/ko/free/free-tier-faqs/) · [지원 서비스](https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html)
+새 AWS 경험의 프로젝트 리전은 AWS Settings → 프로젝트 → Additional info에서 확인한다. 이 과제의 AWS CLI 프로필은 `dku-infra`, 프로젝트 리전은 시드니(`ap-southeast-2`)다. 브라우저 로그인은 `aws login --profile dku-infra --region ap-southeast-2`로 갱신한다. AWS Agent Toolkit의 설치와 스킬 카탈로그 조회에는 서비스 리전 `us-east-1`을 사용한다. GitHub의 OIDC 인증은 로컬 CLI 로그인과 별도로 준비한다. [리전 배정](https://docs.aws.amazon.com/accounts/latest/reference/project-regions.html) · [툴킷 설정](https://raw.githubusercontent.com/aws/agent-toolkit-for-aws/refs/heads/main/setup-instructions/setup.md)
+
+2026-12-12에 이 프로필로 조회한 결과, `apse2-az1`과 `apse2-az2`는 모두 `available`이었다. 시드니 RDS 카탈로그에도 PostgreSQL 16·`db.t4g.micro`·gp3·Multi-AZ 조합이 있었다. 무료 플랜에서의 실제 생성 권한과 비용은 배포 전 별도 확인 대상이다.
+
+- 시드니 리전을 사용할 실습 계정에서 무료 플랜 상태·남은 크레딧·허용 인스턴스·Multi-AZ 및 사설 연결 가능 여부를 확인한다. 예산 알림은 지출을 알려주며 강제 정지 기능은 제공하지 않는다. 무료 플랜에서 필요한 옵션이 제한되면 해당 오류를 기록하고 설계 변경을 먼저 검토한다. [무료 플랜 FAQ](https://aws.amazon.com/ko/free/free-tier-faqs/) · [지원 서비스](https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html)
 - AWS CLI의 임시 자격 증명으로 계정을 확인한다. 장기 키를 GitHub에 등록할 필요는 없다. GitHub Actions에서 AWS를 사용할 때에는 해당 계정의 배포 역할과 GitHub OIDC 신뢰가 필요하다. 신뢰 주체는 해당 저장소의 `aws-lab` 환경, audience는 `sts.amazonaws.com`으로 한정한다. 역할에는 과제 자원 관리, 과제용 ECS 역할의 PassRole, 상태 버킷의 과제 경로 접근과 예산 관리 권한이 필요하다. 계정에 역할·OIDC 구성이 준비되어 있는지는 아직 확인하지 않았다. [GitHub의 AWS OIDC 연결](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)
 - 상태 저장소는 최초 한 번 [bootstrap](../bootstrap)에서 만든다. 예시를 `bootstrap/terraform.tfvars`에 복사해 실제 계정 번호를 넣고 아래 명령을 실행한다. 버킷은 버전 관리·저장 암호화·공개 접근 차단·TLS 전용으로 구성한다. 이 루트의 로컬 상태는 개인 보관하고 과제 제출에서 제외한다.
 

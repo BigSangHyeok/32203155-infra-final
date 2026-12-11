@@ -2,5 +2,5 @@ account_id   = "000000000000"
 budget_email = "student@example.invalid"
 budget_usd   = 10
 project      = "dku-events"
-az_ids       = ["apne2-az1", "apne2-az2"]
+az_ids       = ["apse2-az1", "apse2-az2"]
 stage        = "foundation"

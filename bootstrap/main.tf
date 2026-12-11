@@ -1,5 +1,5 @@
 resource "aws_s3_bucket" "state" {
-  bucket = "dku-events-tfstate-${var.account_id}-apne2"
+  bucket = "dku-events-tfstate-${var.account_id}-apse2"
   lifecycle {
     prevent_destroy = true
   }

@@ -16,12 +16,12 @@ variable "account_id" {
   }
 }
 variable "az_ids" {
-  description = "Two Seoul availability zone IDs supported by HTTP API VPC Link."
+  description = "Two Sydney availability zone IDs supported by HTTP API VPC Link."
   type        = list(string)
-  default     = ["apne2-az1", "apne2-az2"]
+  default     = ["apse2-az1", "apse2-az2"]
   validation {
-    condition     = length(distinct(var.az_ids)) == 2 && length(var.az_ids) == 2 && alltrue([for az in var.az_ids : contains(["apne2-az1", "apne2-az2", "apne2-az3"], az)])
-    error_message = "Choose two distinct VPC Link-compatible Seoul AZ IDs."
+    condition     = length(distinct(var.az_ids)) == 2 && length(var.az_ids) == 2 && alltrue([for az in var.az_ids : contains(["apse2-az1", "apse2-az2", "apse2-az3"], az)])
+    error_message = "Choose two distinct VPC Link-compatible Sydney AZ IDs."
   }
 }
 variable "stage" {

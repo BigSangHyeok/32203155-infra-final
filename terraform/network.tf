@@ -57,7 +57,7 @@ resource "aws_vpc_security_group_egress_rule" "flow" {
 }
 resource "aws_vpc_endpoint" "s3" {
   vpc_id            = aws_vpc.lab.id
-  service_name      = "com.amazonaws.ap-northeast-2.s3"
+  service_name      = "com.amazonaws.ap-southeast-2.s3"
   vpc_endpoint_type = "Gateway"
   route_table_ids   = [aws_route_table.app.id]
 }
@@ -72,7 +72,7 @@ resource "aws_vpc_endpoint" "private" {
   depends_on          = [aws_budgets_budget.lab]
   for_each            = toset(["ecr.api", "ecr.dkr", "logs", "secretsmanager"])
   vpc_id              = aws_vpc.lab.id
-  service_name        = "com.amazonaws.ap-northeast-2.${each.key}"
+  service_name        = "com.amazonaws.ap-southeast-2.${each.key}"
   vpc_endpoint_type   = "Interface"
   private_dns_enabled = true
   subnet_ids          = local.app_subnets
