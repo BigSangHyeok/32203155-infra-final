@@ -18,8 +18,14 @@
 
 ## 인프라 설계
 
-AWS 시드니 리전의 두 가용 영역에서 ECS Fargate 앱이 요청을 나눠 받는다. 공개 행사 설명은 앱에서 캐시하고, 선착순 예약과 잔여석은 RDS PostgreSQL에서 함께 갱신한다. [전체 구성도와 요청·배포 흐름](docs/REPORT.md#인프라-설계)
+AWS 시드니의 두 가용 영역에 ECS Fargate 앱을 배치한다. API Gateway와 내부 ALB를 통해 요청을 분산하고, 공개 행사 정보는 태스크별로 30초간 캐시한다. 예약은 RDS PostgreSQL에서 행사 행을 잠그고 확정한다. [초기 계획과 구현 비교](docs/REPORT.md#초기-계획과-구현의-차이)
+
+![단국티켓의 요청 경로와 두 가용 영역의 웹·DB 구성](docs/diagrams/service.png)
+
+[draw.io 원본(XML)](docs/architecture.xml) · [조회와 예약](docs/diagrams/reservation.png) · [배포와 재생성](docs/diagrams/release.png)
+
+XML 파일을 내려받아 [draw.io](https://app.diagrams.net/)의 **File → Open From → Device**에서 열면 하단의 세 탭에서 도형과 연결선을 편집할 수 있다.
 
 ## 구축과 검증
 
-시드니에서 Terraform으로 배포한 뒤 서비스 자원 60건을 삭제하고 빈 상태에서 재생성했다. 두 배포 모두 실제 HTTPS에서 학생 가입·예약·내역 조회에 성공했고, 두 AZ의 웹 태스크가 정상 응답했다. push 시 Terraform 형식·유효성, TFLint, plan 정책, PostgreSQL 예약 동작을 검사한다. [두 배포의 실행 기록과 화면](evidence/build/aws-live.md) · [재현 방법](docs/DEPLOY.md) · [push 검사](https://github.com/BigSangHyeok/32203155-infra-final/actions/workflows/ci.yml)
+시드니에서 화면 개편 전 버전을 배포한 뒤 서비스 자원 60건을 삭제하고 빈 상태에서 재생성했다. 두 배포 모두 HTTPS에서 학생 가입·예약·내역 조회에 성공했고, 두 AZ의 웹 태스크가 정상 응답했다. 검증 후 서비스 자원을 정리했다. 이후 React 화면은 로컬에서 확인했고, 새 이미지는 CI에서 검사했다. [두 배포의 실행 기록과 화면](evidence/build/aws-live.md) · [재현 방법](docs/DEPLOY.md) · [push 검사](https://github.com/BigSangHyeok/32203155-infra-final/actions/workflows/ci.yml)

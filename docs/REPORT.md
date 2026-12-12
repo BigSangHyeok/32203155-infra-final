@@ -15,13 +15,13 @@
 
 ## 요구사항
 
-- **학생**은 주최 단위(학과·단과대·학교)와 날짜로 행사를 찾고 예약 결과와 본인의 예약 내역을 확인할 수 있어야 한다.
+- **학생**은 행사명·주최 단위(학과·단과대·학교)와 날짜로 행사를 찾고 예약 결과와 본인의 예약 내역을 확인할 수 있어야 한다.
 - **행사 담당자**는 본인이 담당하는 행사의 일정·참여 대상·정원·접수 기간을 등록하고 수정할 수 있어야 한다. 학생은 다른 학생의 예약 내역을 열람할 수 없어야 한다.
-- **예약 처리**는 접수 기간 안에 행사별로 학생당 한 건만 확정한다. 마지막 한 자리에 여러 명이 동시에 신청해도 확정 인원은 정원을 넘지 않아야 한다. 매진·중복 신청은 학생에게 사유를 안내하고 성능 시험에서 서버 오류와 구분한다.
+- **예약 처리**는 접수 기간 안에 행사별로 학생당 한 건만 확정한다. 마지막 한 자리에 여러 명이 동시에 신청해도 확정 인원은 정원을 넘지 않아야 한다. 매진이면 사유를 안내하고 동일한 예약을 재시도하면 기존 확정 결과를 반환한다.
 
 ## 규모 가정과 산정 근거
 
-부하 시험은 여러 학과에 동시에 공지한 선착순 행사 한 건을 기준으로 한다. 아래 인원과 이용 패턴은 접수 시작 시점의 부하를 재현하기 위해 설정한 시험용 가정이다.
+부하 시험은 여러 학과에 동시에 공지한 선착순 행사 한 건을 기준으로 한다. 아래는 로그인과 정적 파일 전송을 제외하고 행사 API에만 부하를 주는 시험용 가정이다.
 
 | 가정 | 산정 근거 |
 |---|---|
@@ -31,83 +31,71 @@
 
 ## 인프라 설계
 
-**AWS 시드니 리전의 두 가용 영역(AZ)에 같은 웹 앱을 한 개씩 배치한다.** ECS Fargate 컨테이너 하나가 웹 화면과 예약 API를 함께 제공한다. 접수 첫 1분에 필요한 용량은 미리 확보하고, 확정된 예약은 앱 교체와 무관하게 RDS PostgreSQL에 보관한다. 아래 그림은 구축 기준이며 태스크 수와 캐시 만료 시간은 초기 설계값이다.
+**단국티켓은 AWS 시드니의 두 가용 영역(AZ)에 웹 태스크를 분산하고, 모든 예약을 하나의 RDS PostgreSQL 쓰기 경로에서 확정한다.** [초기 설계](https://github.com/BigSangHyeok/32203155-infra-final/blob/8cd73bdd2e47ca6817324a07c599e6aab7ccc729/docs/REPORT.md#인프라-설계)의 API Gateway → VPC Link → 내부 ALB → ECS Fargate → RDS Multi-AZ 구조를 유지했다.
+
+[draw.io 편집 원본(XML)](architecture.xml)에는 **서비스 구성**, **조회와 예약**, **배포와 재생성** 세 탭이 있다. 아래 그림은 같은 파일에서 내보냈다.
+
+### 초기 계획과 구현의 차이
+
+| 항목 | 초기 계획 | 구현과 이유 |
+|---|---|---|
+| 리전 | 서울 | 프로젝트에 지정된 시드니(`ap-southeast-2`)를 사용했다. 한국에서 측정할 때는 클라이언트 왕복 시간과 서버 처리 시간을 구분한다. |
+| DB와 생성 순서 | 자동 백업 7일, 기반 자원 함께 생성 | 무료 플랜에서 7일 설정이 거절되어 실습은 1일로 조정했다(`free_plan_lab=true`). Multi-AZ와 암호화는 유지했다. DB 생성 실패 시 불필요한 비용을 줄이기 위해 RDS가 준비된 뒤 ALB와 인터페이스 엔드포인트 4개를 만든다. |
+| 웹 화면 | 앱 컨테이너가 화면과 API 제공 | React·TypeScript 화면을 Vite로 빌드해 같은 Flask 이미지에 포함한다. Node.js는 빌드 단계에서만 쓴다. 웹 서버나 공개 주소는 추가하지 않았다. |
+| 확장 | 접수 전 최소 태스크 수를 미리 올리고 접수 후 복구 | 현재는 2개로 시작해 평균 CPU 60%를 목표로 2~4개 사이에서 자동 확장한다. 예약 시각에 맞춘 사전 확장은 구현하지 않았다. |
+| 배포 | 기반 생성 후 이미지 빌드·게시, DB 준비 후 서비스 배포 | GitHub Actions에서 이미지를 미리 검증하고 로컬에서 ECR에 게시했다. 운영자가 단계별 Terraform plan을 검토한 뒤 적용했다. |
+
+**검증 범위** — [시드니 배포·삭제·재생성 기록](../evidence/build/aws-live.md)은 화면 개편 전 이미지 기준이다. 이후 추가한 [React 화면](../README.md#예약-화면)은 로컬 브라우저에서, 새 앱 이미지와 예약 동작은 [CI](https://github.com/BigSangHyeok/32203155-infra-final/actions/runs/48920936153)에서 확인했다. 두 번째 실습도 종료해 서비스 자원을 삭제했고 별도 S3 상태 버킷을 보존했다.
 
 ### 전체 구성과 접근 경로
 
-새 AWS 경험에서는 한국 연락처로 만든 프로젝트의 리전이 아시아 태평양(시드니, `ap-southeast-2`)으로 지정된다. VPC Link를 지원하는 `apse2-az1`과 `apse2-az2`를 사용한다. 국내 학생의 응답시간 목표에는 한국에서 시드니까지의 왕복 지연도 포함되므로, 추후 한국 클라이언트의 종단 간 지연과 서버 처리시간을 구분해 기록한다. [프로젝트 리전](https://docs.aws.amazon.com/accounts/latest/reference/project-regions.html) · [VPC Link 지원 영역](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-vpc-links-v2.html)
+![시드니의 사설 서브넷 6개와 두 AZ의 Fargate 태스크, RDS 주 DB 및 대기 DB, 모니터링과 사설 연결](diagrams/service.png)
 
-```mermaid
-flowchart TB
-    U["학생 · 행사 담당자"] -->|HTTPS 443| GW["API Gateway HTTP API"]
-    subgraph VPC["시드니 VPC · 가용 영역 2개"]
-        LINK["VPC Link · 두 AZ"] -->|HTTP 80| LB["내부 ALB · 두 AZ"]
-        LB -->|HTTP 8080| A["AZ A · 앱 태스크 + 조회 캐시"]
-        LB -->|HTTP 8080| B["AZ B · 앱 태스크 + 조회 캐시"]
-        A -->|TLS 5432| DB["RDS 쓰기 엔드포인트"]
-        B -->|TLS 5432| DB
-        DB --> P["AZ A · PostgreSQL 주 DB"]
-        P -->|동기 복제| S["AZ B · 대기 DB"]
-    end
-    GW --> LINK
-    OP["운영자 · MFA 임시 자격 증명"] -.-> CTRL["AWS 관리 API · Terraform"]
-    A -.-> OBS["CloudWatch · 로그와 지표"]
-    B -.-> OBS
-```
-
-| 경로 | 구축 기준 |
+| 경로 | 구현 |
 |---|---|
-| 학생·담당자 → 서비스 | 브라우저는 API Gateway의 기본 HTTPS 주소로 접속한다. 공개 행사 조회, 로그인, 예약은 같은 출처를 쓴다. 앱은 테스트 계정으로 인증하고 예약 소유자와 행사 담당 권한을 서버에서 검사한다. 로그인 세션은 DB에 두어 두 태스크가 공유한다. |
-| 진입점 → 앱 → DB | VPC Link 지원 AZ 두 곳을 골라 각 AZ에 진입·앱·DB용 사설 서브넷을 둔다. 보안 그룹의 수신 출처를 ALB는 VPC Link 그룹(80), 앱은 ALB 그룹(8080), DB는 앱 그룹(5432)으로 한정한다. 앱과 DB에는 공인 IP를 할당하지 않는다. 브라우저 TLS는 API Gateway에서 종료하고, VPC 내부 HTTP 구간은 보안 그룹으로 제한한다. DB 연결은 서버 인증서를 검증한다. [사설 통합](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-private.html) · [지원 AZ](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-vpc-links-v2.html) |
-| 운영·배포 → AWS | 운영자는 별도 IAM 역할로 AWS 관리 API에 접속한다. 앱에 SSH 포트를 열지 않는다. 이미지 가져오기·로그 전송용 실행 역할과 앱의 런타임 역할을 분리한다. ECR API·ECR DKR·CloudWatch Logs·Secrets Manager의 인터페이스 엔드포인트를 두 AZ에 두고, S3 게이트웨이 엔드포인트를 앱 라우팅 테이블에 연결한다. 앱은 NAT 없이 이미지와 필요한 시크릿을 받는다. [ECR 사설 연결](https://docs.aws.amazon.com/AmazonECR/latest/userguide/vpc-endpoints.html) |
+| 학생·담당자 → 서비스 | 공개 진입점은 API Gateway HTTP API의 기본 HTTPS 주소다. 브라우저는 같은 출처에서 화면과 API를 사용한다. Flask는 DB에 저장된 세션 해시와 만료 시각을 검사하므로 다른 태스크에서도 로그인이 유지된다. 행사 수정과 개인 예약 조회는 요청자의 권한을 확인한다. |
+| 진입점 → 앱 → DB | `10.42.0.0/16` VPC의 두 AZ(기본값 `apse2-az1`, `apse2-az2`)에 진입·앱·DB용 사설 서브넷을 각각 둔다. 외부 TLS는 API Gateway에서 종료한다. 보안 그룹은 직전 계층에서 오는 VPC Link → ALB(80), ALB → 앱(8080), 앱 → DB(5432) 통신을 허용한다. DB 연결은 `verify-full`로 인증서와 호스트 이름을 검사한다. |
+| 태스크 → AWS 서비스 | 웹·마이그레이션용 실행 역할과 앱 런타임 역할을 분리한다. ECR API·ECR DKR·CloudWatch Logs·Secrets Manager에는 두 앱 서브넷의 인터페이스 엔드포인트(443)로 접근한다. 이미지 계층은 S3 게이트웨이 엔드포인트를 거친다. 태스크와 DB에 공인 IP가 없고 NAT도 쓰지 않는다. |
+| 운영자 → AWS 관리 API | 운영자는 과제용 프로필의 임시 자격 증명으로 Terraform을 실행한다. 앱에 SSH 포트를 열지 않는다. 암호화·버전 관리·잠금이 적용된 S3 상태 저장소는 서비스와 분리한다. |
+
+**구현 코드** — [네트워크와 보안 그룹](../terraform/network.tf) · [API와 ALB](../terraform/ingress.tf) · [ECS와 실행 역할](../terraform/service.tf) · [RDS](../terraform/data.tf) · [상태 저장소](../bootstrap)
+
+**설계 참고** — [프로젝트 리전](https://docs.aws.amazon.com/accounts/latest/reference/project-regions.html) · [VPC Link 지원 AZ](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-vpc-links-v2.html) · [사설 통합](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-private.html) · [ECR 사설 연결](https://docs.aws.amazon.com/AmazonECR/latest/userguide/vpc-endpoints.html) · [ECS 목표 추적](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/target-tracking-create-policy.html)
 
 ### 요청 처리와 예약 정합성
 
-```mermaid
-flowchart LR
-    R["ALB가 선택한 앱"] --> F{"요청 종류"}
-    F -->|공개 목록·상세| C{"로컬 캐시 적중?"}
-    C -->|예| H["캐시 응답"]
-    C -->|아니요| M["DB 조회 → 캐시 저장 → 응답"]
-    F -->|예약 신청| T["인증 → DB 트랜잭션"]
-    T --> G{"대상·기간·정원·중복 검사"}
-    G -->|통과| OK["예약과 잔여석 변경을 함께 커밋 → 확정"]
-    G -->|거절| NO["변경 취소 → 사유 또는 기존 예약 반환"]
-```
+![공개 조회 캐시, 잔여석과 개인 내역 조회, 기존 예약과 신규 신청을 구분하는 처리 순서](diagrams/reservation.png)
 
-- **조회 40 RPS** — 앱마다 공개 행사 목록과 설명을 최대 30초 캐시한다. 목록 키에는 주최 단위·날짜·페이지를 포함한다. 잔여석·개인 예약 내역은 별도로 DB에서 읽는다. 담당자가 설명을 수정하면 다른 태스크에는 최대 30초 뒤 반영될 수 있다. 캐시가 비거나 태스크가 교체되면 첫 요청이 DB에서 다시 채운다.
-- **예약 10 RPS** — 한 트랜잭션에서 행사 행을 잠그고 신청 자격·기간과 기존 예약을 확인한다. 신규 신청은 잔여석이 있을 때만 예약 추가와 잔여석 차감을 함께 커밋한다. `UNIQUE(event_id, student_id)`로 중복을 막고, 응답 유실 후 재신청하면 기존 확정 결과를 돌려준다. 마지막 좌석을 두 태스크가 동시에 받아도 같은 행사 행에서 순서가 정해진다.
-- **분산과 확장** — 내부 ALB가 정상 태스크에 라운드로빈으로 분배한다. 초기값은 태스크당 0.5 vCPU·1 GiB, 최소 2개·최대 4개, 평균 CPU 목표 60%다. 시작 시각이 정해진 인기 행사는 미리 최소 수를 올리고 접수 후 원복한다. DB 연결 풀은 태스크당 5개로 제한한다. 동일 행사 행의 잠금 대기는 앱을 늘려도 남으므로 별도 관측한다. [ECS 목표 추적](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/target-tracking-create-policy.html)
+- **조회 목표 40 RPS** — 공개 목록과 상세 설명을 태스크별로 최대 256개, 30초간 캐시한다. 목록 키는 주최 단위·날짜·검색어·정렬·페이지, 상세 키는 행사 ID다. 행사 등록·수정 시 처리한 태스크의 캐시를 비운다. 다른 태스크에는 최대 30초 동안 이전 정보가 남을 수 있다. 잔여석과 내 예약은 매번 DB에서 읽는다.
+- **예약 목표 10 RPS** — 로그인 확인 후 `SELECT … FOR UPDATE`로 행사 행을 잠근다. 기존 예약이면 확정 결과를 다시 돌려준다(200). 신규 신청자가 대상 학과에 속하지 않으면 403, 접수 기간이 아니거나 매진이면 409를 반환한다. 통과하면 예약 추가와 확정 인원 증가를 한 트랜잭션으로 커밋한다(201). 복합 기본 키 `(event_id, student_id)`가 중복을 막고 `reserved BETWEEN 0 AND capacity` 제약이 초과 예약을 방지한다.
+- **분산과 확장** — 내부 ALB는 정상 태스크에 라운드로빈으로 요청을 분산한다. 태스크당 0.5 vCPU·1 GiB와 최대 5개의 DB 연결을 사용한다. 태스크를 늘리면 동시에 처리할 수 있는 조회가 늘지만, 같은 행사에 대한 예약은 하나의 행 잠금을 기다린다. 접수 첫 1분의 처리량과 p95는 부하 시험에서 검증할 목표다.
+
+[화면 빌드](../app/Dockerfile) · [조회·예약 API](../app/server.py) · [DB 제약과 권한](../app/schema.sql) · [동시 예약 시험](../tests/service.py)
 
 ### 단일 장애점과 복구 범위
 
 | 장애 지점 | 정상 경로가 유지되거나 복구되는 방식 | 남는 제약 |
 |---|---|---|
-| 앱 태스크 한 개 | 두 AZ에서 동시에 요청을 받는다. ALB는 앱 준비 상태 경로 `/ready`를 5초 간격으로 확인하고 2회 연속 실패한 대상을 제외한다. ECS는 태스크를 보충하고 AZ 간 균형을 복원한다. | 전환 중 요청이 실패할 수 있다. **30초는 남은 태스크에서 조회·예약이 재개되는 목표**다. 새 태스크 기동 시간은 따로 기록한다. [ALB 상태 확인](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html) · [ECS AZ 재분배](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-rebalancing.html) |
+| 앱 태스크 한 개 | 두 AZ에서 동시에 요청을 받는다. ALB는 행사 테이블 조회까지 수행하는 `/ready`를 5초 간격으로 확인하고 2회 연속 실패한 대상을 제외한다. ECS는 태스크를 보충하고 AZ 간 균형을 복원한다. | 전환 중 요청이 실패할 수 있다. **30초는 남은 태스크에서 조회·예약이 재개되는 목표**다. 새 태스크 기동 시간은 따로 기록한다. [ALB 상태 확인](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html) · [ECS AZ 재분배](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-rebalancing.html) |
 | 진입 경로 또는 AZ 하나 | VPC Link와 내부 ALB를 두 AZ에 걸쳐 구성한다. 한 AZ를 잃으면 다른 AZ의 앱이 요청을 받는다. 주 DB까지 영향을 받으면 DB 전환도 필요하다. | 남은 AZ의 앱 용량이 한계다. 전체 리전 장애는 복구 범위 밖이다. |
-| DB 호스트 또는 데이터 손상 | RDS Multi-AZ DB 인스턴스는 다른 AZ에 동기식 대기 DB를 둔다. 장애 시 대기 DB가 승격되면 앱은 같은 엔드포인트로 새 연결을 맺는다. 오삭제는 자동 백업(무료 실습 1일, 기본 설계 7일)에서 별도 DB로 시점 복원한 뒤 전환한다. | 대기 DB는 조회를 분담하지 않는다. DB 전환 중에는 조회 캐시가 남아도 신규 예약을 확정할 수 없다. [RDS Multi-AZ](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html) · [시점 복원](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html) |
+| DB 호스트 또는 데이터 손상 | RDS Multi-AZ DB 인스턴스는 다른 AZ에 동기식 대기 DB를 둔다. 장애 시 대기 DB가 승격되면 앱은 같은 엔드포인트로 새 연결을 맺는다. 데이터 오삭제 시에는 자동 백업(무료 실습 1일, 일반 설정 7일)으로 별도 DB에 시점 복원하는 방안을 둔다. | 대기 DB는 조회를 분담하지 않으며 전환 중에는 새 예약을 확정할 수 없다. 실습의 `destroy`는 자동 백업도 삭제하므로 재생성 시험에서는 빈 DB를 사용했다. [RDS Multi-AZ](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html) · [시점 복원](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html) |
 
 ### 배포 흐름과 구현 대조
 
-```mermaid
-flowchart TD
-    SRC["Git 커밋"] --> CHECK["Terraform fmt · validate · 정적 분석"]
-    CHECK --> BASE["기반 plan 검토 → apply · 네트워크 / ECR / RDS"]
-    BASE --> IMG["앱 이미지 빌드 → ECR에 push"]
-    IMG --> MIG["같은 이미지로 일회성 DB 마이그레이션"]
-    MIG --> PLAN["성공 시 이미지 digest로 서비스 plan 검토 → apply"]
-    PLAN --> NEW["새 태스크 기동 → ALB 상태 확인"]
-    NEW -->|정상| ROLL["기존 태스크 순차 종료"]
-    NEW -->|배포 실패| BACK["직전 정상 배포로 롤백"]
-```
+![GitHub Actions 검사, 로컬 Terraform 배포, 서비스 삭제와 재생성 후 예약 재검증](diagrams/release.png)
 
-최초 구축은 기반과 서비스 Terraform 구성을 나눠 빈 ECR에서 이미지를 가져오는 문제를 피한다. 이미지 발행 후에는 해당 digest를 쓰는 마이그레이션 태스크 정의를 Terraform으로 등록하고 한 번 실행한다. 이후 배포에서는 기존 앱과 호환되는 스키마 변경을 먼저 적용하고, ECS 롤링 배포의 최소 정상 비율 100%와 배포 회로 차단기·롤백을 사용한다. GitHub 푸시는 소스를 기록하고, 운영자가 검토한 Terraform plan으로 인프라 변경을 적용한다.
+1. **검사와 이미지 준비** — [GitHub Actions CI](../.github/workflows/ci.yml)가 push마다 Terraform 형식·유효성, TFLint, 단계별 plan 정책, PostgreSQL 예약 동작과 컨테이너를 검사한다. 수동 실행 시 검증한 이미지도 저장한다. 실습에서는 내려받은 아티팩트의 SHA-256을 확인했다.
+2. **기반과 DB 준비** — `foundation`으로 ECR과 RDS 등 기반을 생성하고 검증한 이미지를 ECR에 게시한다. `migration`에서는 해당 이미지의 digest로 일회성 Fargate 태스크를 등록해 [migrate.py](../app/migrate.py)를 실행한다. 현재 버전은 기존 행사에 장소 열(`venue`)도 추가한다.
+3. **웹 배포** — DB 준비 태스크의 종료 코드가 0이면 같은 digest로 `service`를 적용한다. 이후 버전 교체 시 ECS는 정상 태스크 최소 100%, 전체 최대 200%로 롤링 배포한다. 배포 회로 차단기가 실패를 감지하면 직전 성공 배포가 있을 때 롤백한다.
 
-| 도식과 대조할 대상 | 구축 후 남길 근거 |
+실습에서는 GitHub OIDC가 구성되지 않아 로컬 Terraform으로 배포했다. [수동 CD 워크플로](../.github/workflows/release.yml)를 사용하는 경우에는 [배포 스크립트](../scripts/release.sh)가 DB 고유 ID·커밋·이미지 digest가 일치하는 S3 마이그레이션 완료 표식을 추가로 확인한다.
+
+| 도식의 항목 | 확인한 근거 |
 |---|---|
-| 진입·분산 경로 | Terraform의 API 통합 대상, ALB 리스너·대상 그룹, 보안 그룹 간 참조와 실제 대상 상태를 대조한다. |
-| 앱·예약·DB | 실행 중인 태스크의 AZ·이미지 digest, RDS의 Multi-AZ 설정, 앱의 캐시 키와 TTL, 예약 트랜잭션·고유 제약을 확인한다. |
-| 관측·보안 | CloudWatch에 경로별 지연·5xx, 정상 대상 수, 태스크 CPU·메모리, DB 연결 수, 캐시 적중·미스, 예약 트랜잭션 소요시간을 모은다. 정상 대상 수가 2개 미만이면 경보를 낸다. 요청 ID로 로그를 연결하고 토큰·학생 식별정보는 기록에서 제외한다. DB·백업은 암호화하고 앱 계정의 DB 권한은 필요한 테이블 작업으로 한정한다. |
+| 두 AZ와 부하 분산 | [두 배포 기록](../evidence/build/aws-live.md)에서 웹 태스크가 서로 다른 AZ에 1개씩 배치됐고 ALB의 두 대상 모두 `healthy`였다. |
+| 예약과 재생성 | 첫 배포의 서비스 자원 60건을 삭제하고 기반 54건, DB 준비 1건, 웹 서비스 5건을 다시 생성했다. DB 고유 ID는 바뀌었고 이미지 digest는 같았다. 두 번 모두 예약 201, 재시도 200, 내역 1건을 확인했다. |
+| 모니터링 | 앱은 요청 ID·경로·상태 코드·캐시 적중 여부·요청 처리 시간(`elapsed_ms`)을 기록하고 CloudWatch Logs에 7일간 보관한다. ALB의 1분간 `HealthyHostCount` 최솟값이 2 미만이면 경보 상태가 된다. 외부 알림과 DB 트랜잭션만의 시간 측정은 설정하지 않았다. |
+| 데이터 보호 | 실습 DB는 암호화한 gp3 20 GiB와 Multi-AZ를 사용했다. 웹 앱은 전용 DB 사용자 `booking`으로 접속하며, 스키마 변경 권한이 필요한 마이그레이션만 별도 자격 증명을 쓴다. |
 
 ### 대안과 선택 근거
 
