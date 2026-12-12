@@ -1,0 +1,162 @@
+{
+  "N1": {
+    "POST": {
+      "requests": 60,
+      "log_chars": 9902,
+      "p95_ms": 12.66,
+      "mean_ms": 8.5587,
+      "max_ms": 33.45
+    },
+    "GET": {
+      "requests": 240,
+      "log_chars": 36759,
+      "p95_ms": 0.41,
+      "mean_ms": 0.3461,
+      "max_ms": 6.57
+    }
+  },
+  "A1": {
+    "POST": {
+      "requests": 600,
+      "log_chars": 98967,
+      "p95_ms": 9.7851,
+      "mean_ms": 8.2674,
+      "max_ms": 263.39
+    },
+    "GET": {
+      "requests": 2400,
+      "log_chars": 367543,
+      "p95_ms": 0.4,
+      "mean_ms": 0.2455,
+      "max_ms": 6.84
+    }
+  },
+  "C1": {
+    "GET": {
+      "requests": 2400,
+      "log_chars": 367440,
+      "p95_ms": 0.4302,
+      "mean_ms": 0.2548,
+      "max_ms": 6.93
+    },
+    "POST": {
+      "requests": 600,
+      "log_chars": 98956,
+      "p95_ms": 8.9076,
+      "mean_ms": 7.3478,
+      "max_ms": 63.52
+    }
+  },
+  "A2": {
+    "POST": {
+      "requests": 600,
+      "log_chars": 98976,
+      "p95_ms": 10.3795,
+      "mean_ms": 8.725,
+      "max_ms": 302.15
+    },
+    "GET": {
+      "requests": 2400,
+      "log_chars": 367458,
+      "p95_ms": 0.42,
+      "mean_ms": 0.2504,
+      "max_ms": 4.89
+    }
+  },
+  "C2": {
+    "POST": {
+      "requests": 600,
+      "log_chars": 98997,
+      "p95_ms": 12.3264,
+      "mean_ms": 9.2706,
+      "max_ms": 166.9
+    },
+    "GET": {
+      "requests": 2400,
+      "log_chars": 367503,
+      "p95_ms": 0.4802,
+      "mean_ms": 0.2919,
+      "max_ms": 22.01
+    }
+  },
+  "A3": {
+    "POST": {
+      "requests": 600,
+      "log_chars": 98962,
+      "p95_ms": 9.3735,
+      "mean_ms": 7.7449,
+      "max_ms": 34.5
+    },
+    "GET": {
+      "requests": 2400,
+      "log_chars": 367433,
+      "p95_ms": 0.6403,
+      "mean_ms": 0.3004,
+      "max_ms": 10.7
+    }
+  },
+  "C3": {
+    "POST": {
+      "requests": 600,
+      "log_chars": 98974,
+      "p95_ms": 10.9551,
+      "mean_ms": 8.2351,
+      "max_ms": 76.15
+    },
+    "GET": {
+      "requests": 2400,
+      "log_chars": 367540,
+      "p95_ms": 1.009,
+      "mean_ms": 0.3547,
+      "max_ms": 8.09
+    }
+  },
+  "B1": {
+    "POST": {
+      "requests": 600,
+      "log_chars": 99088,
+      "p95_ms": 11.3792,
+      "mean_ms": 8.7841,
+      "max_ms": 71.52
+    },
+    "GET": {
+      "requests": 2400,
+      "log_chars": 367447,
+      "p95_ms": 0.4003,
+      "mean_ms": 0.2704,
+      "max_ms": 12.66
+    }
+  },
+  "B2": {
+    "POST": {
+      "requests": 600,
+      "log_chars": 99029,
+      "p95_ms": 10.3795,
+      "mean_ms": 8.6497,
+      "max_ms": 69.14
+    },
+    "GET": {
+      "requests": 2400,
+      "log_chars": 367445,
+      "p95_ms": 0.4,
+      "mean_ms": 0.2593,
+      "max_ms": 8.58
+    }
+  },
+  "B3": {
+    "GET": {
+      "requests": 2400,
+      "log_chars": 367473,
+      "p95_ms": 0.38,
+      "mean_ms": 0.269,
+      "max_ms": 12.24
+    },
+    "POST": {
+      "requests": 600,
+      "log_chars": 99037,
+      "p95_ms": 11.505,
+      "mean_ms": 8.6829,
+      "max_ms": 65.44
+    }
+  }
+}

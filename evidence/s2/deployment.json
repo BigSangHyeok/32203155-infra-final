@@ -1,0 +1,204 @@
+{
+  "region": "ap-southeast-2",
+  "image_commit": "95001ca",
+  "experiment_commit": "8fe6956",
+  "plans": {
+    "foundation": "68B4C18E",
+    "migration": "A0449EF0",
+    "web": "683B013A",
+    "scale": "596F8D89"
+  },
+  "migration": {
+    "status": "STOPPED",
+    "started": "2026-12-12T07:46:31.240000+00:00",
+    "stopped": "2026-12-12T07:46:54.973000+00:00",
+    "containers": [
+      {
+        "image": "sha256:a1316ef0ff98e8d48b4ec4029a9c2f1966655d4542b151f0ef5e542ec3b81c00",
+        "status": "STOPPED",
+        "exit": 0
+      }
+    ]
+  },
+  "change": {
+    "resource": "aws_appautoscaling_target.web[0]",
+    "min_capacity": [
+      2,
+      3
+    ],
+    "max_capacity": 4,
+    "target_cpu": 60
+  },
+  "before_a": {
+    "db": {
+      "DBInstanceStatus": "available",
+      "MultiAZ": true,
+      "BackupRetentionPeriod": 1,
+      "StorageEncrypted": true,
+      "AvailabilityZone": "ap-southeast-2c",
+      "SecondaryAvailabilityZone": "ap-southeast-2a",
+      "EngineVersion": "16.13"
+    },
+    "web": {
+      "status": "ACTIVE",
+      "runningCount": 2,
+      "pendingCount": 0,
+      "desiredCount": 2
+    },
+    "web_tasks": [
+      {
+        "az": "ap-southeast-2a",
+        "status": "RUNNING",
+        "image": "sha256:a1316ef0ff98e8d48b4ec4029a9c2f1966655d4542b151f0ef5e542ec3b81c00"
+      },
+      {
+        "az": "ap-southeast-2c",
+        "status": "RUNNING",
+        "image": "sha256:a1316ef0ff98e8d48b4ec4029a9c2f1966655d4542b151f0ef5e542ec3b81c00"
+      }
+    ],
+    "targets": [
+      "healthy",
+      "healthy"
+    ],
+    "capacity": [
+      {
+        "minimum": 2,
+        "maximum": 4
+      }
+    ],
+    "checked_utc": "2026-12-12 07:49:12.404768+00:00"
+  },
+  "after_a": {
+    "db": {
+      "DBInstanceStatus": "available",
+      "MultiAZ": true,
+      "BackupRetentionPeriod": 1,
+      "StorageEncrypted": true,
+      "AvailabilityZone": "ap-southeast-2c",
+      "SecondaryAvailabilityZone": "ap-southeast-2a",
+      "EngineVersion": "16.13"
+    },
+    "web": {
+      "status": "ACTIVE",
+      "runningCount": 2,
+      "pendingCount": 0,
+      "desiredCount": 2
+    },
+    "web_tasks": [
+      {
+        "az": "ap-southeast-2a",
+        "status": "RUNNING",
+        "image": "sha256:a1316ef0ff98e8d48b4ec4029a9c2f1966655d4542b151f0ef5e542ec3b81c00"
+      },
+      {
+        "az": "ap-southeast-2c",
+        "status": "RUNNING",
+        "image": "sha256:a1316ef0ff98e8d48b4ec4029a9c2f1966655d4542b151f0ef5e542ec3b81c00"
+      }
+    ],
+    "targets": [
+      "healthy",
+      "healthy"
+    ],
+    "capacity": [
+      {
+        "minimum": 2,
+        "maximum": 4
+      }
+    ],
+    "checked_utc": "2026-12-12 08:05:33.251426+00:00"
+  },
+  "before_b": {
+    "db": {
+      "DBInstanceStatus": "available",
+      "MultiAZ": true,
+      "BackupRetentionPeriod": 1,
+      "StorageEncrypted": true,
+      "AvailabilityZone": "ap-southeast-2c",
+      "SecondaryAvailabilityZone": "ap-southeast-2a",
+      "EngineVersion": "16.13"
+    },
+    "web": {
+      "status": "ACTIVE",
+      "runningCount": 3,
+      "pendingCount": 0,
+      "desiredCount": 3
+    },
+    "web_tasks": [
+      {
+        "az": "ap-southeast-2a",
+        "status": "RUNNING",
+        "image": "sha256:a1316ef0ff98e8d48b4ec4029a9c2f1966655d4542b151f0ef5e542ec3b81c00"
+      },
+      {
+        "az": "ap-southeast-2c",
+        "status": "RUNNING",
+        "image": "sha256:a1316ef0ff98e8d48b4ec4029a9c2f1966655d4542b151f0ef5e542ec3b81c00"
+      },
+      {
+        "az": "ap-southeast-2a",
+        "status": "RUNNING",
+        "image": "sha256:a1316ef0ff98e8d48b4ec4029a9c2f1966655d4542b151f0ef5e542ec3b81c00"
+      }
+    ],
+    "targets": [
+      "healthy",
+      "healthy",
+      "healthy"
+    ],
+    "capacity": [
+      {
+        "minimum": 3,
+        "maximum": 4
+      }
+    ],
+    "checked_utc": "2026-12-12 08:07:32.005957+00:00"
+  },
+  "after_b": {
+    "db": {
+      "DBInstanceStatus": "available",
+      "MultiAZ": true,
+      "BackupRetentionPeriod": 1,
+      "StorageEncrypted": true,
+      "AvailabilityZone": "ap-southeast-2c",
+      "SecondaryAvailabilityZone": "ap-southeast-2a",
+      "EngineVersion": "16.13"
+    },
+    "web": {
+      "status": "ACTIVE",
+      "runningCount": 3,
+      "pendingCount": 0,
+      "desiredCount": 3
+    },
+    "web_tasks": [
+      {
+        "az": "ap-southeast-2a",
+        "status": "RUNNING",
+        "image": "sha256:a1316ef0ff98e8d48b4ec4029a9c2f1966655d4542b151f0ef5e542ec3b81c00"
+      },
+      {
+        "az": "ap-southeast-2c",
+        "status": "RUNNING",
+        "image": "sha256:a1316ef0ff98e8d48b4ec4029a9c2f1966655d4542b151f0ef5e542ec3b81c00"
+      },
+      {
+        "az": "ap-southeast-2a",
+        "status": "RUNNING",
+        "image": "sha256:a1316ef0ff98e8d48b4ec4029a9c2f1966655d4542b151f0ef5e542ec3b81c00"
+      }
+    ],
+    "targets": [
+      "healthy",
+      "healthy",
+      "healthy"
+    ],
+    "capacity": [
+      {
+        "minimum": 3,
+        "maximum": 4
+      }
+    ],
+    "checked_utc": "2026-12-12 08:15:59.440829+00:00"
+  }
+}

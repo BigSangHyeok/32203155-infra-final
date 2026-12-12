@@ -1,0 +1,83 @@
+{
+  "http_request": {
+    "service": "AmazonApiGateway",
+    "sku": "GHZQQPU8NMGFKBQZ",
+    "usage": "APS2-ApiGatewayHttpRequest",
+    "unit": "Requests",
+    "usd": 1.29e-06,
+    "version": "20261210175445",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonApiGateway/20261210175445/ap-southeast-2/index.json"
+  },
+  "log_gb": {
+    "service": "AmazonCloudWatch",
+    "sku": "VSJ57WXDQXM2VKQK",
+    "usage": "APS2-DataProcessing-Bytes",
+    "unit": "GB",
+    "usd": 0.67,
+    "version": "20261211174547",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/20261211174547/ap-southeast-2/index.json"
+  },
+  "fargate_gb": {
+    "service": "AmazonECS",
+    "sku": "RWBFR84TYF5JT44P",
+    "usage": "APS2-Fargate-GB-Hours",
+    "unit": "hours",
+    "usd": 0.00532,
+    "version": "20261210175500",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECS/20261210175500/ap-southeast-2/index.json"
+  },
+  "fargate_vcpu": {
+    "service": "AmazonECS",
+    "sku": "MMQG9GMCKV4JUBKW",
+    "usage": "APS2-Fargate-vCPU-Hours:perCPU",
+    "unit": "hours",
+    "usd": 0.04856,
+    "version": "20261210175500",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECS/20261210175500/ap-southeast-2/index.json"
+  },
+  "db_hour": {
+    "service": "AmazonRDS",
+    "sku": "7BNNBY7JBGFA8ZQJ",
+    "usage": "APS2-Multi-AZUsage:db.t4g.micro",
+    "unit": "Hrs",
+    "usd": 0.051,
+    "version": "20261211215908",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/20261211215908/ap-southeast-2/index.json"
+  },
+  "db_gp3_gb_month": {
+    "service": "AmazonRDS",
+    "sku": "26GFBMYETW3FNUDC",
+    "usage": "APS2-RDS:Multi-AZ-GP3-Storage",
+    "unit": "GB-Mo",
+    "usd": 0.276,
+    "version": "20261211215908",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/20261211215908/ap-southeast-2/index.json"
+  },
+  "endpoint_az_hour": {
+    "service": "AmazonVPC",
+    "sku": "QXSR7BJCHWCXBRSN",
+    "usage": "APS2-VpcEndpoint-Hours",
+    "unit": "Hrs",
+    "usd": 0.013,
+    "version": "20261210175546",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonVPC/20261210175546/ap-southeast-2/index.json"
+  },
+  "alb_hour": {
+    "service": "AWSELB",
+    "sku": "M84CYHYUVJ4USFHD",
+    "usage": "APS2-LoadBalancerUsage",
+    "unit": "Hrs",
+    "usd": 0.0252,
+    "version": "20261210175411",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSELB/20261210175411/ap-southeast-2/index.json"
+  },
+  "secret_month": {
+    "service": "AWSSecretsManager",
+    "sku": "9V3KJ6GA4S2MWX7F",
+    "usage": "APS2-AWSSecretsManager-Secrets",
+    "unit": "Secrets",
+    "usd": 0.4,
+    "version": "20261210175428",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSSecretsManager/20261210175428/ap-southeast-2/index.json"
+  }
+}

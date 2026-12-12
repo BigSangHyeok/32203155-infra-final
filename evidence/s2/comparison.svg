@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 702" width="1100" height="702" role="img" aria-label="단국티켓 S2 증설과 연결 대조군의 지연 시간과 비용 비교">
+<rect width="1100" height="702" fill="#ffffff"/>
+<g font-family="Malgun Gothic,Noto Sans KR,Arial,sans-serif">
+<text x="36" y="51" font-size="27" fill="#122a4c" font-weight="700" text-anchor="start">S2    /    같은 50 RPS에서 달라진 성능과 비용</text>
+<text x="36" y="84" font-size="17" fill="#425974" font-weight="400" text-anchor="start">시드니  ·  더미 학생 600명  ·  회당 60초에 3,000건  ·  구성별 3회 측정값의 중앙값</text>
+<path stroke="#ccd6e6" stroke-width="2" d="M36 105 L1064 105"/>
+<rect x="40" y="130" width="29" height="26" rx="5" fill="#2058bc"/>
+<text x="54.5" y="149" font-size="16" fill="white" font-weight="700" text-anchor="middle">A</text>
+<text x="80" y="149" font-size="18" fill="#122a4c" font-weight="700" text-anchor="start">기준  ·  웹 2개</text>
+<rect x="375" y="130" width="29" height="26" rx="5" fill="#007766"/>
+<text x="389.5" y="149" font-size="16" fill="white" font-weight="700" text-anchor="middle">B</text>
+<text x="415" y="149" font-size="18" fill="#122a4c" font-weight="700" text-anchor="start">증설  ·  웹 3개</text>
+<rect x="710" y="130" width="29" height="26" rx="5" fill="#885521"/>
+<text x="724.5" y="149" font-size="16" fill="white" font-weight="700" text-anchor="middle">C</text>
+<text x="750" y="149" font-size="18" fill="#122a4c" font-weight="700" text-anchor="start">연결 준비  ·  웹 2개</text>
+<rect x="36" y="182" width="505" height="195" rx="12" fill="#f4f7fb"/>
+<text x="57" y="217" font-size="19" fill="#122a4c" font-weight="700" text-anchor="start">전체 조회 p95</text>
+<text x="516" y="217" font-size="16" fill="#425974" font-weight="700" text-anchor="end">ms</text>
+<text x="60" y="261" font-size="16" fill="#2058bc" font-weight="700" text-anchor="start">A</text>
+<rect x="92" y="245" width="310" height="20" rx="5" fill="#e4eaf2"/>
+<rect x="92" y="245" width="214.63" height="20" rx="5" fill="#2058bc"/>
+<text x="516" y="261" font-size="18" fill="#2058bc" font-weight="700" text-anchor="end">207.7</text>
+<text x="60" y="301" font-size="16" fill="#007766" font-weight="700" text-anchor="start">B</text>
+<rect x="92" y="285" width="310" height="20" rx="5" fill="#e4eaf2"/>
+<rect x="92" y="285" width="213.96" height="20" rx="5" fill="#007766"/>
+<text x="516" y="301" font-size="18" fill="#007766" font-weight="700" text-anchor="end">207.1</text>
+<text x="60" y="341" font-size="16" fill="#885521" font-weight="700" text-anchor="start">C</text>
+<rect x="92" y="325" width="310" height="20" rx="5" fill="#e4eaf2"/>
+<rect x="92" y="325" width="216.67" height="20" rx="5" fill="#885521"/>
+<text x="516" y="341" font-size="18" fill="#885521" font-weight="700" text-anchor="end">209.7</text>
+<rect x="559" y="182" width="505" height="195" rx="12" fill="#f4f7fb"/>
+<text x="580" y="217" font-size="19" fill="#122a4c" font-weight="700" text-anchor="start">예약 p95</text>
+<text x="1039" y="217" font-size="16" fill="#425974" font-weight="700" text-anchor="end">ms</text>
+<text x="583" y="261" font-size="16" fill="#2058bc" font-weight="700" text-anchor="start">A</text>
+<rect x="615" y="245" width="310" height="20" rx="5" fill="#e4eaf2"/>
+<rect x="615" y="245" width="226.17" height="20" rx="5" fill="#2058bc"/>
+<text x="1039" y="261" font-size="18" fill="#2058bc" font-weight="700" text-anchor="end">218.9</text>
+<text x="583" y="301" font-size="16" fill="#007766" font-weight="700" text-anchor="start">B</text>
+<rect x="615" y="285" width="310" height="20" rx="5" fill="#e4eaf2"/>
+<rect x="615" y="285" width="224.83" height="20" rx="5" fill="#007766"/>
+<text x="1039" y="301" font-size="18" fill="#007766" font-weight="700" text-anchor="end">217.6</text>
+<text x="583" y="341" font-size="16" fill="#885521" font-weight="700" text-anchor="start">C</text>
+<rect x="615" y="325" width="310" height="20" rx="5" fill="#e4eaf2"/>
+<rect x="615" y="325" width="226.81" height="20" rx="5" fill="#885521"/>
+<text x="1039" y="341" font-size="18" fill="#885521" font-weight="700" text-anchor="end">219.5</text>
+<rect x="36" y="392" width="505" height="195" rx="12" fill="#f4f7fb"/>
+<text x="57" y="427" font-size="19" fill="#122a4c" font-weight="700" text-anchor="start">첫 1초에 시작한 조회 p95</text>
+<text x="516" y="427" font-size="16" fill="#425974" font-weight="700" text-anchor="end">ms</text>
+<text x="60" y="471" font-size="16" fill="#2058bc" font-weight="700" text-anchor="start">A</text>
+<rect x="92" y="455" width="310" height="20" rx="5" fill="#e4eaf2"/>
+<rect x="92" y="455" width="277.08" height="20" rx="5" fill="#2058bc"/>
+<text x="516" y="471" font-size="18" fill="#2058bc" font-weight="700" text-anchor="end">625.7</text>
+<text x="60" y="511" font-size="16" fill="#007766" font-weight="700" text-anchor="start">B</text>
+<rect x="92" y="495" width="310" height="20" rx="5" fill="#e4eaf2"/>
+<rect x="92" y="495" width="275.36" height="20" rx="5" fill="#007766"/>
+<text x="516" y="511" font-size="18" fill="#007766" font-weight="700" text-anchor="end">621.8</text>
+<text x="60" y="551" font-size="16" fill="#885521" font-weight="700" text-anchor="start">C</text>
+<rect x="92" y="535" width="310" height="20" rx="5" fill="#e4eaf2"/>
+<rect x="92" y="535" width="92.84" height="20" rx="5" fill="#885521"/>
+<text x="516" y="551" font-size="18" fill="#885521" font-weight="700" text-anchor="end">209.6</text>
+<rect x="559" y="392" width="505" height="195" rx="12" fill="#f4f7fb"/>
+<text x="580" y="427" font-size="19" fill="#122a4c" font-weight="700" text-anchor="start">확정 1,000건당 추정 비용</text>
+<text x="1039" y="427" font-size="16" fill="#425974" font-weight="700" text-anchor="end">USD</text>
+<text x="583" y="471" font-size="16" fill="#2058bc" font-weight="700" text-anchor="start">A</text>
+<rect x="615" y="455" width="310" height="20" rx="5" fill="#e4eaf2"/>
+<rect x="615" y="455" width="214.53" height="20" rx="5" fill="#2058bc"/>
+<text x="1039" y="471" font-size="18" fill="#2058bc" font-weight="700" text-anchor="end">0.01384</text>
+<text x="583" y="511" font-size="16" fill="#007766" font-weight="700" text-anchor="start">B</text>
+<rect x="615" y="495" width="310" height="20" rx="5" fill="#e4eaf2"/>
+<rect x="615" y="495" width="227.28" height="20" rx="5" fill="#007766"/>
+<text x="1039" y="511" font-size="18" fill="#007766" font-weight="700" text-anchor="end">0.01466</text>
+<text x="583" y="551" font-size="16" fill="#885521" font-weight="700" text-anchor="start">C</text>
+<rect x="615" y="535" width="310" height="20" rx="5" fill="#e4eaf2"/>
+<rect x="615" y="535" width="214.53" height="20" rx="5" fill="#885521"/>
+<text x="1039" y="551" font-size="18" fill="#885521" font-weight="700" text-anchor="end">0.01384</text>
+<text x="38" y="636" font-size="16" fill="#425974" font-weight="400" text-anchor="start">A와 B는 태스크 수만 바꿨다. C에서는 요청을 보내기 전 부하 PC에서 HTTPS 연결 12개를 열었다.</text>
+<text x="38" y="667" font-size="16" fill="#425974" font-weight="400" text-anchor="start">비용은 60초간의 주요 항목을 나눠 계산했다. 무료 크레딧과 실습 준비·정리 시간은 제외했다.</text>
+</g></svg>

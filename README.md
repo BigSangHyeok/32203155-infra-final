@@ -32,6 +32,8 @@ XML 파일을 내려받아 [draw.io](https://app.diagrams.net/)의 **File → Op
 
 ## 기본 성능
 
-새 React 화면을 시드니에 재배포하고 정상 상태에서 7회 측정했다. **피크 3회 모두 60초 동안 보낸 3,000건이 성공했다.** 회차마다 2,990건은 60초 안에, 10건은 직후에 완료됐다. 피크 중 가장 느린 회차의 p95는 조회 211ms, 예약 224ms였다. 측정 후 실습 서비스를 정리해 현재는 [배포 당시 화면](evidence/measurements/aws-desktop.png)으로 확인할 수 있다.
+새 React 화면을 시드니에 재배포하고 정상 상태에서 7회 측정했다. **피크 3회 모두 60초 동안 보낸 3,000건이 성공했다.** 회차마다 2,990건은 60초 안에, 10건은 직후에 완료됐다. 피크 중 가장 느린 회차의 p95는 조회 211ms, 예약 224ms였다.
+
+이어서 [S2 성장 실험](scenarios/S2.md)에서 웹 태스크를 2개에서 3개로 늘렸다. 예약 p95 중앙값은 1.3ms 줄고 추정 비용은 5.9% 늘어 다음 배포의 기본값은 2개로 유지한다. [성능·비용 비교 그래프](evidence/s2/comparison.svg) · [검산 화면](evidence/s2/verification.png)
 
 [AWS 화면과 측정 결과](evidence/measurements/README.md) · [실험 방법과 복구 계획](docs/EXPERIMENTS.md)

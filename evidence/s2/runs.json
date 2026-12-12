@@ -1,0 +1,645 @@
+{
+  "N1": {
+    "seconds": 60,
+    "planned": 300,
+    "sent": 300,
+    "sent_in_window": 300,
+    "completed_in_window": 300,
+    "after_window": 0,
+    "valid_schedule": true,
+    "sent_rps": 5.0,
+    "completed_rps": 5.0,
+    "success_rps": 5.0,
+    "max_sent_per_second": 5,
+    "max_success_per_second": 6,
+    "dispatch_lag_p95_ms": 0.803,
+    "read_ok": 240,
+    "reserve_ok": 60,
+    "new_reservations_tps": 1.0,
+    "read_p95_ms": 147.214,
+    "reserve_p95_ms": 156.455,
+    "server_errors_and_timeouts": 0,
+    "server_error_pct": 0.0,
+    "success_pct": 100.0,
+    "status": {
+      "200": 240,
+      "201": 60
+    },
+    "cache_hit": 232,
+    "cache_miss": 8,
+    "cache_hit_pct": 96.667,
+    "requests_by_instance": {
+      "task-1": 150,
+      "task-2": 150
+    },
+    "limits": {
+      "target_rate": true,
+      "read_p95": true,
+      "reserve_p95": true,
+      "server_error": true,
+      "success": true
+    },
+    "start_utc": "2026-12-12T07:52:06.219666+00:00",
+    "profile": "01-normal",
+    "stopped": false,
+    "last_seat": {
+      "attempts": [
+        201,
+        409
+      ],
+      "retry": 200,
+      "confirmed": 1,
+      "remaining": 0
+    },
+    "preconnected": 0,
+    "preparation_ms": 0,
+    "target": "sydney",
+    "audit": {
+      "confirmed": 60,
+      "lost": 0,
+      "unacknowledged": 0,
+      "duplicate": 0,
+      "remaining": 940,
+      "consistent": true
+    }
+  },
+  "A1": {
+    "seconds": 60,
+    "planned": 3000,
+    "sent": 3000,
+    "sent_in_window": 3000,
+    "completed_in_window": 2990,
+    "after_window": 10,
+    "valid_schedule": true,
+    "sent_rps": 50.0,
+    "completed_rps": 49.833,
+    "success_rps": 50.0,
+    "max_sent_per_second": 50,
+    "max_success_per_second": 62,
+    "dispatch_lag_p95_ms": 0.801,
+    "read_ok": 2400,
+    "reserve_ok": 600,
+    "new_reservations_tps": 10.0,
+    "read_p95_ms": 207.71,
+    "reserve_p95_ms": 215.588,
+    "server_errors_and_timeouts": 0,
+    "server_error_pct": 0.0,
+    "success_pct": 100.0,
+    "status": {
+      "200": 2400,
+      "201": 600
+    },
+    "cache_hit": 2392,
+    "cache_miss": 8,
+    "cache_hit_pct": 99.667,
+    "requests_by_instance": {
+      "task-2": 1500,
+      "task-1": 1500
+    },
+    "limits": {
+      "target_rate": true,
+      "read_p95": true,
+      "reserve_p95": true,
+      "server_error": true,
+      "success": true
+    },
+    "start_utc": "2026-12-12T07:53:40.230774+00:00",
+    "profile": "02-peak",
+    "stopped": false,
+    "last_seat": {
+      "attempts": [
+        201,
+        409
+      ],
+      "retry": 200,
+      "confirmed": 1,
+      "remaining": 0
+    },
+    "preconnected": 0,
+    "preparation_ms": 0,
+    "target": "sydney",
+    "audit": {
+      "confirmed": 600,
+      "lost": 0,
+      "unacknowledged": 0,
+      "duplicate": 0,
+      "remaining": 400,
+      "consistent": true
+    }
+  },
+  "C1": {
+    "seconds": 60,
+    "planned": 3000,
+    "sent": 3000,
+    "sent_in_window": 3000,
+    "completed_in_window": 2989,
+    "after_window": 11,
+    "valid_schedule": true,
+    "sent_rps": 50.0,
+    "completed_rps": 49.817,
+    "success_rps": 50.0,
+    "max_sent_per_second": 50,
+    "max_success_per_second": 51,
+    "dispatch_lag_p95_ms": 0.834,
+    "read_ok": 2400,
+    "reserve_ok": 600,
+    "new_reservations_tps": 10.0,
+    "read_p95_ms": 207.807,
+    "reserve_p95_ms": 216.007,
+    "server_errors_and_timeouts": 0,
+    "server_error_pct": 0.0,
+    "success_pct": 100.0,
+    "status": {
+      "200": 2400,
+      "201": 600
+    },
+    "cache_hit": 2390,
+    "cache_miss": 10,
+    "cache_hit_pct": 99.583,
+    "requests_by_instance": {
+      "task-2": 1501,
+      "task-1": 1499
+    },
+    "limits": {
+      "target_rate": true,
+      "read_p95": true,
+      "reserve_p95": true,
+      "server_error": true,
+      "success": true
+    },
+    "start_utc": "2026-12-12T07:55:42.446040+00:00",
+    "profile": "03-preconnect",
+    "stopped": false,
+    "last_seat": {
+      "attempts": [
+        201,
+        409
+      ],
+      "retry": 200,
+      "confirmed": 1,
+      "remaining": 0
+    },
+    "preconnected": 12,
+    "preparation_ms": 622.294,
+    "target": "sydney",
+    "audit": {
+      "confirmed": 600,
+      "lost": 0,
+      "unacknowledged": 0,
+      "duplicate": 0,
+      "remaining": 400,
+      "consistent": true
+    }
+  },
+  "A2": {
+    "seconds": 60,
+    "planned": 3000,
+    "sent": 3000,
+    "sent_in_window": 3000,
+    "completed_in_window": 2989,
+    "after_window": 11,
+    "valid_schedule": true,
+    "sent_rps": 50.0,
+    "completed_rps": 49.817,
+    "success_rps": 50.0,
+    "max_sent_per_second": 50,
+    "max_success_per_second": 64,
+    "dispatch_lag_p95_ms": 0.812,
+    "read_ok": 2400,
+    "reserve_ok": 600,
+    "new_reservations_tps": 10.0,
+    "read_p95_ms": 207.542,
+    "reserve_p95_ms": 219.636,
+    "server_errors_and_timeouts": 0,
+    "server_error_pct": 0.0,
+    "success_pct": 100.0,
+    "status": {
+      "200": 2400,
+      "201": 600
+    },
+    "cache_hit": 2392,
+    "cache_miss": 8,
+    "cache_hit_pct": 99.667,
+    "requests_by_instance": {
+      "task-1": 1499,
+      "task-2": 1501
+    },
+    "limits": {
+      "target_rate": true,
+      "read_p95": true,
+      "reserve_p95": true,
+      "server_error": true,
+      "success": true
+    },
+    "start_utc": "2026-12-12T07:57:44.324715+00:00",
+    "profile": "04-peak",
+    "stopped": false,
+    "last_seat": {
+      "attempts": [
+        201,
+        409
+      ],
+      "retry": 200,
+      "confirmed": 1,
+      "remaining": 0
+    },
+    "preconnected": 0,
+    "preparation_ms": 0,
+    "target": "sydney",
+    "audit": {
+      "confirmed": 600,
+      "lost": 0,
+      "unacknowledged": 0,
+      "duplicate": 0,
+      "remaining": 400,
+      "consistent": true
+    }
+  },
+  "C2": {
+    "seconds": 60,
+    "planned": 3000,
+    "sent": 3000,
+    "sent_in_window": 3000,
+    "completed_in_window": 2990,
+    "after_window": 10,
+    "valid_schedule": true,
+    "sent_rps": 50.0,
+    "completed_rps": 49.833,
+    "success_rps": 50.0,
+    "max_sent_per_second": 50,
+    "max_success_per_second": 51,
+    "dispatch_lag_p95_ms": 0.852,
+    "read_ok": 2400,
+    "reserve_ok": 600,
+    "new_reservations_tps": 10.0,
+    "read_p95_ms": 211.664,
+    "reserve_p95_ms": 226.668,
+    "server_errors_and_timeouts": 0,
+    "server_error_pct": 0.0,
+    "success_pct": 100.0,
+    "status": {
+      "200": 2400,
+      "201": 600
+    },
+    "cache_hit": 2392,
+    "cache_miss": 8,
+    "cache_hit_pct": 99.667,
+    "requests_by_instance": {
+      "task-1": 1501,
+      "task-2": 1499
+    },
+    "limits": {
+      "target_rate": true,
+      "read_p95": true,
+      "reserve_p95": true,
+      "server_error": true,
+      "success": true
+    },
+    "start_utc": "2026-12-12T07:59:46.476572+00:00",
+    "profile": "05-preconnect",
+    "stopped": false,
+    "last_seat": {
+      "attempts": [
+        201,
+        409
+      ],
+      "retry": 200,
+      "confirmed": 1,
+      "remaining": 0
+    },
+    "preconnected": 12,
+    "preparation_ms": 643.827,
+    "target": "sydney",
+    "audit": {
+      "confirmed": 600,
+      "lost": 0,
+      "unacknowledged": 0,
+      "duplicate": 0,
+      "remaining": 400,
+      "consistent": true
+    }
+  },
+  "A3": {
+    "seconds": 60,
+    "planned": 3000,
+    "sent": 3000,
+    "sent_in_window": 3000,
+    "completed_in_window": 2990,
+    "after_window": 10,
+    "valid_schedule": true,
+    "sent_rps": 50.0,
+    "completed_rps": 49.833,
+    "success_rps": 50.0,
+    "max_sent_per_second": 50,
+    "max_success_per_second": 63,
+    "dispatch_lag_p95_ms": 0.888,
+    "read_ok": 2400,
+    "reserve_ok": 600,
+    "new_reservations_tps": 10.0,
+    "read_p95_ms": 209.803,
+    "reserve_p95_ms": 218.871,
+    "server_errors_and_timeouts": 0,
+    "server_error_pct": 0.0,
+    "success_pct": 100.0,
+    "status": {
+      "200": 2400,
+      "201": 600
+    },
+    "cache_hit": 2392,
+    "cache_miss": 8,
+    "cache_hit_pct": 99.667,
+    "requests_by_instance": {
+      "task-2": 1501,
+      "task-1": 1499
+    },
+    "limits": {
+      "target_rate": true,
+      "read_p95": true,
+      "reserve_p95": true,
+      "server_error": true,
+      "success": true
+    },
+    "start_utc": "2026-12-12T08:01:48.053318+00:00",
+    "profile": "06-peak",
+    "stopped": false,
+    "last_seat": {
+      "attempts": [
+        201,
+        409
+      ],
+      "retry": 200,
+      "confirmed": 1,
+      "remaining": 0
+    },
+    "preconnected": 0,
+    "preparation_ms": 0,
+    "target": "sydney",
+    "audit": {
+      "confirmed": 600,
+      "lost": 0,
+      "unacknowledged": 0,
+      "duplicate": 0,
+      "remaining": 400,
+      "consistent": true
+    }
+  },
+  "C3": {
+    "seconds": 60,
+    "planned": 3000,
+    "sent": 3000,
+    "sent_in_window": 3000,
+    "completed_in_window": 2989,
+    "after_window": 11,
+    "valid_schedule": true,
+    "sent_rps": 50.0,
+    "completed_rps": 49.817,
+    "success_rps": 50.0,
+    "max_sent_per_second": 50,
+    "max_success_per_second": 51,
+    "dispatch_lag_p95_ms": 0.829,
+    "read_ok": 2400,
+    "reserve_ok": 600,
+    "new_reservations_tps": 10.0,
+    "read_p95_ms": 209.682,
+    "reserve_p95_ms": 219.493,
+    "server_errors_and_timeouts": 0,
+    "server_error_pct": 0.0,
+    "success_pct": 100.0,
+    "status": {
+      "200": 2400,
+      "201": 600
+    },
+    "cache_hit": 2392,
+    "cache_miss": 8,
+    "cache_hit_pct": 99.667,
+    "requests_by_instance": {
+      "task-2": 1500,
+      "task-1": 1500
+    },
+    "limits": {
+      "target_rate": true,
+      "read_p95": true,
+      "reserve_p95": true,
+      "server_error": true,
+      "success": true
+    },
+    "start_utc": "2026-12-12T08:03:50.399288+00:00",
+    "profile": "07-preconnect",
+    "stopped": false,
+    "last_seat": {
+      "attempts": [
+        201,
+        409
+      ],
+      "retry": 200,
+      "confirmed": 1,
+      "remaining": 0
+    },
+    "preconnected": 12,
+    "preparation_ms": 626.87,
+    "target": "sydney",
+    "audit": {
+      "confirmed": 600,
+      "lost": 0,
+      "unacknowledged": 0,
+      "duplicate": 0,
+      "remaining": 400,
+      "consistent": true
+    }
+  },
+  "B1": {
+    "seconds": 60,
+    "planned": 3000,
+    "sent": 3000,
+    "sent_in_window": 3000,
+    "completed_in_window": 2989,
+    "after_window": 11,
+    "valid_schedule": true,
+    "sent_rps": 50.0,
+    "completed_rps": 49.817,
+    "success_rps": 50.0,
+    "max_sent_per_second": 50,
+    "max_success_per_second": 63,
+    "dispatch_lag_p95_ms": 0.923,
+    "read_ok": 2400,
+    "reserve_ok": 600,
+    "new_reservations_tps": 10.0,
+    "read_p95_ms": 207.06,
+    "reserve_p95_ms": 218.337,
+    "server_errors_and_timeouts": 0,
+    "server_error_pct": 0.0,
+    "success_pct": 100.0,
+    "status": {
+      "200": 2400,
+      "201": 600
+    },
+    "cache_hit": 2388,
+    "cache_miss": 12,
+    "cache_hit_pct": 99.5,
+    "requests_by_instance": {
+      "task-1": 1001,
+      "task-2": 999,
+      "task-3": 1000
+    },
+    "limits": {
+      "target_rate": true,
+      "read_p95": true,
+      "reserve_p95": true,
+      "server_error": true,
+      "success": true
+    },
+    "start_utc": "2026-12-12T08:10:12.167030+00:00",
+    "profile": "01-peak",
+    "stopped": false,
+    "last_seat": {
+      "attempts": [
+        201,
+        409
+      ],
+      "retry": 200,
+      "confirmed": 1,
+      "remaining": 0
+    },
+    "preconnected": 0,
+    "preparation_ms": 0,
+    "target": "sydney",
+    "audit": {
+      "confirmed": 600,
+      "lost": 0,
+      "unacknowledged": 0,
+      "duplicate": 0,
+      "remaining": 400,
+      "consistent": true
+    }
+  },
+  "B2": {
+    "seconds": 60,
+    "planned": 3000,
+    "sent": 3000,
+    "sent_in_window": 3000,
+    "completed_in_window": 2990,
+    "after_window": 10,
+    "valid_schedule": true,
+    "sent_rps": 50.0,
+    "completed_rps": 49.833,
+    "success_rps": 50.0,
+    "max_sent_per_second": 50,
+    "max_success_per_second": 62,
+    "dispatch_lag_p95_ms": 0.873,
+    "read_ok": 2400,
+    "reserve_ok": 600,
+    "new_reservations_tps": 10.0,
+    "read_p95_ms": 207.955,
+    "reserve_p95_ms": 217.574,
+    "server_errors_and_timeouts": 0,
+    "server_error_pct": 0.0,
+    "success_pct": 100.0,
+    "status": {
+      "200": 2400,
+      "201": 600
+    },
+    "cache_hit": 2388,
+    "cache_miss": 12,
+    "cache_hit_pct": 99.5,
+    "requests_by_instance": {
+      "task-2": 1001,
+      "task-1": 1000,
+      "task-3": 999
+    },
+    "limits": {
+      "target_rate": true,
+      "read_p95": true,
+      "reserve_p95": true,
+      "server_error": true,
+      "success": true
+    },
+    "start_utc": "2026-12-12T08:12:13.794691+00:00",
+    "profile": "02-peak",
+    "stopped": false,
+    "last_seat": {
+      "attempts": [
+        201,
+        409
+      ],
+      "retry": 200,
+      "confirmed": 1,
+      "remaining": 0
+    },
+    "preconnected": 0,
+    "preparation_ms": 0,
+    "target": "sydney",
+    "audit": {
+      "confirmed": 600,
+      "lost": 0,
+      "unacknowledged": 0,
+      "duplicate": 0,
+      "remaining": 400,
+      "consistent": true
+    }
+  },
+  "B3": {
+    "seconds": 60,
+    "planned": 3000,
+    "sent": 3000,
+    "sent_in_window": 3000,
+    "completed_in_window": 2993,
+    "after_window": 7,
+    "valid_schedule": true,
+    "sent_rps": 50.0,
+    "completed_rps": 49.883,
+    "success_rps": 50.0,
+    "max_sent_per_second": 50,
+    "max_success_per_second": 53,
+    "dispatch_lag_p95_ms": 0.939,
+    "read_ok": 2400,
+    "reserve_ok": 600,
+    "new_reservations_tps": 10.0,
+    "read_p95_ms": 158.666,
+    "reserve_p95_ms": 190.928,
+    "server_errors_and_timeouts": 0,
+    "server_error_pct": 0.0,
+    "success_pct": 100.0,
+    "status": {
+      "200": 2400,
+      "201": 600
+    },
+    "cache_hit": 2388,
+    "cache_miss": 12,
+    "cache_hit_pct": 99.5,
+    "requests_by_instance": {
+      "task-3": 1000,
+      "task-1": 999,
+      "task-2": 1001
+    },
+    "limits": {
+      "target_rate": true,
+      "read_p95": true,
+      "reserve_p95": true,
+      "server_error": true,
+      "success": true
+    },
+    "start_utc": "2026-12-12T08:14:15.337862+00:00",
+    "profile": "03-peak",
+    "stopped": false,
+    "last_seat": {
+      "attempts": [
+        201,
+        409
+      ],
+      "retry": 200,
+      "confirmed": 1,
+      "remaining": 0
+    },
+    "preconnected": 0,
+    "preparation_ms": 0,
+    "target": "sydney",
+    "audit": {
+      "confirmed": 600,
+      "lost": 0,
+      "unacknowledged": 0,
+      "duplicate": 0,
+      "remaining": 400,
+      "consistent": true
+    }
+  }
+}

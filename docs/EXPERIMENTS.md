@@ -1,6 +1,6 @@
 # 단국티켓 실험 계획
 
-**2026-12-12 진행 상황** — 시드니에 새 화면을 배포하고 정상 상태의 기준 시험 7회를 마쳤다. [실측값과 판정 근거](../evidence/measurements/README.md)를 시험 조건과 구분해 기록했다. S2 개선 후 비교, S1 장애 주입과 별도 DB 복원은 다음 실험이다.
+**2026-12-12 진행 상황** — 시드니에서 [기본 성능 시험 7회](../evidence/measurements/README.md)와 [S2 성장·증설·연결 비교 10회](../scenarios/S2.md)를 마쳤다. S1 장애 주입과 별도 DB 복원은 다음 실험이다.
 
 [기획 목표](REPORT.md#우선순위와-수치-목표) · [구성도](REPORT.md#전체-구성과-접근-경로) · [배포 절차](DEPLOY.md) · [부하 일정 생성기](../scripts/experiment_schedule.py)
 
