@@ -10,13 +10,19 @@
 
 ## 예약 화면
 
-**단국티켓**에서 행사명·주최 단위·날짜로 행사를 찾고, 상세 화면에서 참여 대상과 잔여 좌석을 확인한다. 학생 가입이나 로그인 후 예약하면 ‘내 예약’에서 확인할 수 있다. 아래는 새 실습 DB의 예시 행사 8건으로 확인한 React·TypeScript 화면이다.
+**단국티켓**에서 행사명·주최 단위·날짜로 행사를 찾고, 상세 화면에서 참여 대상과 잔여 좌석을 확인한다. 학생 가입이나 로그인 후 예약하면 ‘내 예약’에서 확정 내역을 볼 수 있다. 예시 행사 8건의 일정은 실습 DB를 생성한 날을 기준으로 정해져 화면마다 날짜가 다를 수 있다.
 
 ![단국티켓 행사 탐색 화면](evidence/build/ui-desktop.png)
 
-[모바일 화면](evidence/build/ui-mobile.png) · [모바일 예약 확인](evidence/build/ui-confirmed.png)
+**데스크톱 예약 과정** — 로컬에서 학생 계정으로 캠퍼스 영화 상영회를 예약했다. 잔여 좌석이 30석에서 29석으로 줄었고, 새로고침 후에도 ‘내 예약’에 확정 내역 한 건이 남았다.
 
-앱 컨테이너를 빌드하면 Node.js 24에서 Vite를 실행하고 Flask가 완성된 화면과 API를 함께 제공한다. 개발 중에는 로컬 Flask API를 8080 포트에서 실행한 뒤 `app` 폴더에서 `npm ci`와 `npm run dev`를 실행한다. 기존 DB에는 `app/migrate.py`를 적용해 장소 필드를 추가한다.
+| 행사 상세 | 예약 확정 | 내 예약 |
+|:---:|:---:|:---:|
+| [![캠퍼스 영화 상영회 상세 정보와 잔여 좌석 30석](evidence/build/ui-desktop-detail.png)](evidence/build/ui-desktop-detail.png) | [![예약 확정 메시지와 잔여 좌석 29석](evidence/build/ui-desktop-confirmed.png)](evidence/build/ui-desktop-confirmed.png) | [![새로고침 후 내 예약에 표시된 영화 상영회 한 건](evidence/build/ui-desktop-history.png)](evidence/build/ui-desktop-history.png) |
+
+[모바일 행사 목록](evidence/build/ui-mobile.png) · [모바일 예약 확인](evidence/build/ui-mobile-confirmed.png)
+
+앱 컨테이너를 만들 때 Node.js 24에서 Vite로 React·TypeScript 화면을 빌드한다. Flask가 완성된 화면과 API를 함께 제공한다. 개발 중에는 로컬 Flask API를 8080 포트에서 실행한 뒤 `app` 폴더에서 `npm ci`와 `npm run dev`를 실행한다. 기존 DB에는 `app/migrate.py`를 적용해 장소 필드를 추가한다.
 
 ## 인프라 설계
 
