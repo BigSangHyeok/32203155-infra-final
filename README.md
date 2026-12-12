@@ -26,8 +26,6 @@ AWS 시드니의 두 가용 영역에 ECS Fargate 앱을 배치한다. API Gatew
 
 [draw.io 원본(XML)](docs/architecture.xml) · [조회와 예약](docs/diagrams/reservation.png) · [배포와 재생성](docs/diagrams/release.png)
 
-XML 파일을 내려받아 [draw.io](https://app.diagrams.net/)의 **File → Open From → Device**에서 열면 하단의 세 탭에서 도형과 연결선을 편집할 수 있다.
-
 ## 구축과 검증
 
 **AWS 자격 증명 없이 확인하기** — 제출본을 새 폴더에 풀고 저장소 루트에서 실행한다. 검산은 Python 3.12만 있으면 된다.
