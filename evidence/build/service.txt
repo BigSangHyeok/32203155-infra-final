@@ -7,3 +7,4 @@ PASS P2: rejected aws_db_instance.backup_retention_period=0
 PASS P3: rejected aws_lb.internal=False
 PASS P3: rejected aws_ecs_service.network_configuration=[{'assign_public_ip': True}]
 PASS P4: rejected aws_appautoscaling_target.max_capacity=20
+PASS P2: boolean and string inputs enforce 1 day in the free lab and 7 days otherwise

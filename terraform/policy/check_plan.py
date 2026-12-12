@@ -15,7 +15,9 @@ def evaluate(plan):
         raise ValueError("Expected terraform show -json output from a saved plan")
     root = plan["planned_values"]["root_module"]
     stage = plan["variables"]["stage"]["value"]
-    backup_days = 1 if plan["variables"].get("free_plan_lab", {}).get("value") is True else 7
+    # Terraform 1.11 preserves -var input as a string in the saved plan JSON.
+    lab = plan["variables"].get("free_plan_lab", {}).get("value")
+    backup_days = 1 if lab is True or lab == "true" else 7
     seen = set()
     errors = []
     for item in resources(root):

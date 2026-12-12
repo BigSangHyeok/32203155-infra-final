@@ -109,16 +109,22 @@
 
 ## Terraform 구축과 코드 점검
 
-서비스 인프라는 [terraform](../terraform), CD 상태 버킷은 [bootstrap](../bootstrap)에서 관리한다. 각 루트에 입력 변수·출력·예시 설정·Provider 잠금 파일을 분리했다. 서비스 루트는 기반 → 마이그레이션 → 서비스 순서로 적용한다.
+서비스 인프라는 [terraform](../terraform), S3 상태 버킷과 그 설정은 [bootstrap](../bootstrap)에서 관리한다. VPC·서브넷·보안 그룹·ALB·Fargate 서비스·RDS와 스토리지를 Terraform으로 정의했다. 컴퓨팅은 호스트를 직접 관리할 필요가 없는 Fargate를 사용한다. 콘솔에서 수동으로 생성한 인프라 예외는 없다.
 
 | 평가 항목 | 결과와 증빙 |
 |---|---|
-| 서비스 동작 | Linux 러너에서 앱 이미지를 빌드하고 PostgreSQL 16에 스키마를 두 번 적용했다. 학생 가입, 담당자 행사 등록·수정, 일반 학생의 수정 권한 제한, 캐시 HIT, 마지막 한 자리에 대한 동시 신청(201 한 건·409 한 건), 중복 재시도, 개인 내역 분리가 통과했다. 빌드한 컨테이너의 준비 응답과 첫 화면도 확인했다. [서비스 테스트](../tests/service.py) · [실행 로그](https://github.com/BigSangHyeok/32203155-infra-final/actions/runs/48831469732) |
-| 변수·형식·유효성 | Terraform 1.11.4로 fmt·validate 통과. 실제 tfvars·state·저장 plan은 Git 제외 대상이다. [validate 결과](../evidence/build/validate.txt) |
+| 서비스 동작 | Linux 러너에서 앱 이미지를 빌드하고 PostgreSQL 16에 스키마를 두 번 적용했다. 학생 가입, 담당자 행사 등록·수정, 일반 학생의 수정 권한 제한, 캐시 HIT, 마지막 한 자리에 대한 동시 신청(201 한 건·409 한 건), 중복 재시도, 개인 내역 분리가 통과했다. React 화면에서 예시 행사 표시도 확인했다. [서비스 테스트](../tests/service.py) · [실행 로그](https://github.com/BigSangHyeok/32203155-infra-final/actions/runs/48936893669) |
+| 변수·형식·유효성 | 두 루트 모두 Terraform 1.11.4로 `fmt -check -recursive`와 `validate`를 통과했다. 오류·경고는 각각 0건이다. 입력은 `variables.tf`, 출력은 `outputs.tf`로 분리하고 변수 파일은 `terraform.tfvars.example`만 제공한다. [검사 결과](../evidence/build/validate.txt) |
 | 정적 분석 및 조치 | TFLint 0.55.1의 기본 Terraform 규칙으로 두 루트를 검사했다. 성공 실행의 지적·미조치 항목은 0건이다. 첫 Linux CI에서 Provider 체크섬 불일치가 별도로 발견되어 Linux·Windows 해시를 잠금 파일에 추가했다. 이후 읽기 전용 잠금 파일로 초기화·검증이 통과했다. [검사 출력](../evidence/build/tflint.txt) |
 | Policy as Code | 저장 plan을 `terraform show -json`으로 변환해 P1 비공개·암호화 DB, P2 Multi-AZ·자동 백업(초기 설계 7일, 무료 실습 1일), P3 내부 ALB·태스크 공인 IP 금지, P4 앱 확장 범위 2~4개를 검사했다. 빈 상태에서 기반 54개, 마이그레이션 55개, 전체 서비스 60개 생성 계획이 각각 통과했다. 전체 plan의 복사본에서 7개 위반 조건을 각각 주입했고 모두 거절됐다. [정책 코드](../terraform/policy/check_plan.py) · [정책 시험 결과](../evidence/build/service.txt) |
+| 파이프라인 | [push CI](../.github/workflows/ci.yml)는 [검사 스크립트](../scripts/check-infra.sh)로 형식·유효성·TFLint·정책을 자동 검사한다. push로 인프라를 변경하지 않는다. 실습에서는 운영자가 plan을 확인한 뒤 로컬에서 적용했다. [수동 CD](../.github/workflows/release.yml)는 별도 실행 시 검토한 plan의 실행 번호가 필요하다. |
 | 배포와 재현성 | 시드니 첫 배포의 서비스 관리 항목 60건을 삭제하고 빈 상태를 확인했다. 같은 Terraform으로 54+1+5건을 재생성했다. DB 고유 ID는 달라졌고 앱 이미지 digest는 같았다. 두 배포 모두 학생 가입·예약 201, 중복 재시도 200, 내역 1건이었다. 웹 태스크 2개가 서로 다른 AZ에서 실행됐고 ALB 대상 2개가 정상이었다. [실제 실행 기록과 두 화면](../evidence/build/aws-live.md) · [재현 절차](DEPLOY.md) |
 
 ![GitHub Actions에서 실행한 TFLint 결과](../evidence/build/tflint.png)
 
-재예약 증빙을 저장한 뒤 두 번째 환경의 60건도 삭제했다. 서비스 루트의 원격 상태는 비었고 시드니 S3 상태 버킷을 보존했다.
+### 안내서 3쪽 재검증
+
+- **재현성** — 배포 기록의 plan 11건과 보관본의 SHA-256 앞 8자리가 일치했다. 두 웹 배포와 두 삭제 plan의 관리 대상 주소 60개가 동일했다. 두 삭제 plan에 남은 DB 고유 ID의 지문은 달랐고 웹·마이그레이션 이미지 digest는 같았다.
+- **정책 오류와 조치** — Terraform 1.11.4에서 `-var=free_plan_lab=true`로 만든 plan은 입력값을 문자열로 남겨 1일 백업을 잘못 거절했다. P2가 불리언과 문자열을 구분해 읽도록 수정했다. [입력 조합 6개](../terraform/policy/test_rules.py)로 두 표현 모두 무료 실습 1일을 허용하고 일반 설정 1일은 거절하며 7일은 허용하는지 검증했다.
+- **비용과 정리** — S3 상태 저장소를 먼저 만들고, 서비스에서는 월 예산의 80%를 초과할 때 알리는 설정을 RDS보다 먼저 적용했다. 두 번째 환경도 검증 후 60건을 삭제했다. 시드니에서 과제 VPC·RDS·ALB·ECS 클러스터·ECR·HTTP API와 예산이 각각 0건임을 재확인했다. 다음 실습용 S3 상태 버킷은 보존했다.
+- **제출 파일** — [Git 제외 규칙](../.gitignore)과 Git 추적 파일로 만든 시험용 압축본에서 실제 tfvars·state·저장 plan·백엔드 설정 파일이 제외됨을 확인했다. 최종 제출 ZIP은 제작 시 다시 검사한다.
