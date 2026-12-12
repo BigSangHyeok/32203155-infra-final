@@ -51,6 +51,7 @@ jobs:
           python scripts/s2_report.py
           python tests/test_s1.py -v
           python scripts/s1_report.py
+          python tests/test_recovery.py -v
       - name: Build deployable image
         run: |
           docker build -t campus-web:check app

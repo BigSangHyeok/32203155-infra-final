@@ -30,7 +30,17 @@ for stage in foundation migration service; do
   fi
 done
 
-# Validate the second, pre-scaled configuration without contacting AWS.
+# PITR uses a fixed example timestamp and an isolated probe in this offline plan.
+saved="$evidence/service-recovery.tfplan"
+terraform plan -input=false -refresh=false -no-color -var-file=terraform.tfvars.example \
+  -var=stage=service -var="image_digest=sha256:$(printf '%064d' 0)" \
+  -var='recovery={restore_time="2026-01-02T03:04:05Z",run="b8dca4fe1279",event=9,confirmed=48}' \
+  -out="$saved" > "$saved.txt"
+terraform show -json "$saved" | python policy/check_plan.py | tee -a "$evidence/service.txt"
+
+terraform show -json "$saved" | python policy/check_recovery.py | tee -a "$evidence/service.txt"
+
+# S2 minimum capacity.
 saved="$evidence/service-s2.tfplan"
 terraform plan -input=false -refresh=false -no-color -var-file=terraform.tfvars.example \
   -var=stage=service -var=web_min_tasks=3 -var="image_digest=sha256:$(printf '%064d' 0)" \
