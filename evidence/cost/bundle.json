@@ -1,0 +1,32 @@
+{
+  "image_commit": "95001ca",
+  "platform": "linux/amd64",
+  "config_sha256": "eadc9248b20737bd80592339f527b01a8d91dc031e6bb93f126925c47e1edc30",
+  "layer_bytes": 58410063,
+  "dist": {
+    "css": {
+      "files": 1,
+      "bytes": 59237
+    },
+    "html": {
+      "files": 1,
+      "bytes": 437
+    },
+    "js": {
+      "files": 1,
+      "bytes": 239968
+    },
+    "txt": {
+      "files": 1,
+      "bytes": 10993
+    },
+    "webp": {
+      "files": 9,
+      "bytes": 1223136
+    },
+    "woff2": {
+      "files": 92,
+      "bytes": 2957724
+    }
+  }
+}

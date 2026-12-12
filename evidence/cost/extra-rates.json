@@ -1,0 +1,101 @@
+{
+  "alb_lcu_hour": {
+    "service": "AWSELB",
+    "sku": "6CFSD9EDEA5XS33F",
+    "usage": "APS2-LCUUsage",
+    "unit": "LCU-Hrs",
+    "usd": 0.008,
+    "version": "20261210175411",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSELB/20261210175411/ap-southeast-2/index.json"
+  },
+  "endpoint_gb": {
+    "service": "AmazonVPC",
+    "sku": "88759X45TMYQG89Y",
+    "usage": "APS2-VpcEndpoint-Bytes",
+    "unit": "GB",
+    "usd": 0.01,
+    "version": "20261210175546",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonVPC/20261210175546/ap-southeast-2/index.json"
+  },
+  "log_store_gb_month": {
+    "service": "AmazonCloudWatch",
+    "sku": "SXS5MH23MB3SHA9C",
+    "usage": "APS2-TimedStorage-ByteHrs",
+    "unit": "GB-Mo",
+    "usd": 0.033,
+    "version": "20261211174547",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/20261211174547/ap-southeast-2/index.json"
+  },
+  "alarm_month": {
+    "service": "AmazonCloudWatch",
+    "sku": "9FZA8ZKS9CGQBUTK",
+    "usage": "APS2-CW:AlarmMonitorUsage",
+    "unit": "Alarms",
+    "usd": 0.1,
+    "version": "20261211174547",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/20261211174547/ap-southeast-2/index.json"
+  },
+  "secret_call": {
+    "service": "AWSSecretsManager",
+    "sku": "79UWV932AH7VMY2Z",
+    "usage": "APS2-AWSSecretsManagerAPIRequest",
+    "unit": "API Requests",
+    "usd": 5e-06,
+    "version": "20261210175428",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSSecretsManager/20261210175428/ap-southeast-2/index.json"
+  },
+  "ecr_gb_month": {
+    "service": "AmazonECR",
+    "sku": "YBDKSSGX2GMZ62JV",
+    "usage": "APS2-TimedStorage-ByteHrs",
+    "unit": "GB-Mo",
+    "usd": 0.1,
+    "version": "20261210175457",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECR/20261210175457/ap-southeast-2/index.json"
+  },
+  "s3_gb_month": {
+    "service": "AmazonS3",
+    "sku": "5QVJMK36NJC9G6DC",
+    "usage": "APS2-TimedStorage-ByteHrs",
+    "unit": "GB-Mo",
+    "usd": 0.025,
+    "version": "20261210175531",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/20261210175531/ap-southeast-2/index.json"
+  },
+  "s3_put": {
+    "service": "AmazonS3",
+    "sku": "U4DFWUZRRJK76GFK",
+    "usage": "APS2-Requests-Tier1",
+    "unit": "Requests",
+    "usd": 5.5e-06,
+    "version": "20261210175531",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/20261210175531/ap-southeast-2/index.json"
+  },
+  "s3_get": {
+    "service": "AmazonS3",
+    "sku": "ZE67FX933AEQ43H2",
+    "usage": "APS2-Requests-Tier2",
+    "unit": "Requests",
+    "usd": 4.4e-07,
+    "version": "20261210175531",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/20261210175531/ap-southeast-2/index.json"
+  },
+  "internet_gb": {
+    "service": "AWSDataTransfer",
+    "sku": "KRXM4TG87VW2NPHA",
+    "usage": "APS2-DataTransfer-Out-Bytes",
+    "unit": "GB",
+    "usd": 0.114,
+    "version": "20261210232859",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/20261210232859/ap-southeast-2/index.json"
+  },
+  "regional_gb": {
+    "service": "AWSDataTransfer",
+    "sku": "5D2MW78KPJPRV7WA",
+    "usage": "APS2-DataTransfer-Regional-Bytes",
+    "unit": "GB",
+    "usd": 0.01,
+    "version": "20261210232859",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/20261210232859/ap-southeast-2/index.json"
+  }
+}

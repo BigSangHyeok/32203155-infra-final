@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="462" viewBox="0 0 1100 462" role="img" aria-label="시드니 월간 인프라 비용 항목별 추정액과 비중">
+<rect width="1100" height="462" fill="white"/>
+<g font-family="Malgun Gothic, Noto Sans KR, Arial, sans-serif">
+<text x="34" y="43" font-size="28" fill="#142f50" font-weight="700" text-anchor="start">시드니 월간 인프라 비용</text>
+<text x="34" y="79" font-size="18" fill="#47627d" font-weight="400" text-anchor="start">월간 활성 사용자 3,000명  ·  웹 2개  ·  월 730시간</text>
+<text x="1064" y="44" font-size="29" fill="#164cd6" font-weight="700" text-anchor="end">월 183.04 USD</text>
+<text x="1064" y="79" font-size="18" fill="#47627d" font-weight="400" text-anchor="end">1명당 0.0610 USD</text>
+<path d="M34 101H1066 M34 395H1066" stroke="#cdd9e5"/>
+<text x="34" y="139" font-size="19" fill="#142f50" font-weight="400" text-anchor="start">VPC 인터페이스 엔드포인트</text>
+<rect x="316" y="123" width="510" height="17" rx="3" fill="#edf2f9"/>
+<rect x="316" y="123" width="510.00" height="17" rx="3" fill="#2157da"/>
+<text x="945" y="139" font-size="20" fill="#142f50" font-weight="700" text-anchor="end">75.92</text>
+<text x="1064" y="139" font-size="19" fill="#47627d" font-weight="400" text-anchor="end">41.5%</text>
+<text x="34" y="185" font-size="19" fill="#142f50" font-weight="400" text-anchor="start">웹 태스크 · Fargate</text>
+<rect x="316" y="169" width="510" height="17" rx="3" fill="#edf2f9"/>
+<rect x="316" y="169" width="290.31" height="17" rx="3" fill="#6189c9"/>
+<text x="945" y="185" font-size="20" fill="#142f50" font-weight="700" text-anchor="end">43.22</text>
+<text x="1064" y="185" font-size="19" fill="#47627d" font-weight="400" text-anchor="end">23.6%</text>
+<text x="34" y="231" font-size="19" fill="#142f50" font-weight="400" text-anchor="start">Multi-AZ DB · gp3</text>
+<rect x="316" y="215" width="510" height="17" rx="3" fill="#edf2f9"/>
+<rect x="316" y="215" width="287.18" height="17" rx="3" fill="#6189c9"/>
+<text x="945" y="231" font-size="20" fill="#142f50" font-weight="700" text-anchor="end">42.75</text>
+<text x="1064" y="231" font-size="19" fill="#47627d" font-weight="400" text-anchor="end">23.4%</text>
+<text x="34" y="277" font-size="19" fill="#142f50" font-weight="400" text-anchor="start">내부 ALB 기본료</text>
+<rect x="316" y="261" width="510" height="17" rx="3" fill="#edf2f9"/>
+<rect x="316" y="261" width="123.58" height="17" rx="3" fill="#6189c9"/>
+<text x="945" y="277" font-size="20" fill="#142f50" font-weight="700" text-anchor="end">18.40</text>
+<text x="1064" y="277" font-size="19" fill="#47627d" font-weight="400" text-anchor="end">10.0%</text>
+<text x="34" y="323" font-size="19" fill="#142f50" font-weight="400" text-anchor="start">기타 고정비</text>
+<rect x="316" y="307" width="510" height="17" rx="3" fill="#edf2f9"/>
+<rect x="316" y="307" width="10.13" height="17" rx="3" fill="#6189c9"/>
+<text x="945" y="323" font-size="20" fill="#142f50" font-weight="700" text-anchor="end">1.51</text>
+<text x="1064" y="323" font-size="19" fill="#47627d" font-weight="400" text-anchor="end">0.8%</text>
+<text x="34" y="369" font-size="19" fill="#142f50" font-weight="400" text-anchor="start">사용량 비용</text>
+<rect x="316" y="353" width="510" height="17" rx="3" fill="#edf2f9"/>
+<rect x="316" y="353" width="8.43" height="17" rx="3" fill="#08796d"/>
+<text x="945" y="369" font-size="20" fill="#142f50" font-weight="700" text-anchor="end">1.26</text>
+<text x="1064" y="369" font-size="19" fill="#47627d" font-weight="400" text-anchor="end">0.7%</text>
+<text x="34" y="435" font-size="20" fill="#142f50" font-weight="700" text-anchor="start">고정비 비중 99.3%</text>
+<text x="1064" y="435" font-size="17" fill="#47627d" font-weight="400" text-anchor="end">무료 한도·크레딧·세금 적용 전  /  합계는 반올림 전 금액 기준</text>
+</g></svg>

@@ -43,3 +43,9 @@ XML 파일을 내려받아 [draw.io](https://app.diagrams.net/)의 **File → Op
 [백업·복구 실험](evidence/recovery/README.md)에서 RDS를 별도 DB로 시점 복원했다. **관측 RPO 7분 12.791초, RTO 19분 51.797초**로 각각 목표 10분과 60분을 충족했다. 원본 48건 중 복원 시점까지의 5건이 모두 보존됐고 이후 확정된 43건은 복원본에 없었다. 기존 예약 확인과 신규 신청·재시도까지 격리된 앱에서 검증했다.
 
 [AWS 화면과 측정 결과](evidence/measurements/README.md) · [실험 방법](docs/EXPERIMENTS.md) · [복구 검산 화면](evidence/recovery/verification.png)
+
+## 비용과 상용화
+
+각 학과가 공지 링크를 공유하고, 학생은 한곳에서 참여 조건과 잔여석을 확인한 뒤 신청 내역을 다시 볼 수 있다. [예약 전·후와 내역 화면](evidence/cost/README.md#학생이-이용하는-과정)
+
+시드니에서 웹 2개를 월 730시간 운영하고 3,000명이 이용한다고 가정하면 **월 183.04 USD, 1명당 0.0610 USD**다. 무료 한도·크레딧·세금 적용 전 추정치다. `python scripts/monthly_cost.py --check`로 검산할 수 있다. [도입 판단과 성장 위험](docs/REPORT.md#창의상용화-검토) · [비용 산정 근거](evidence/cost/README.md)

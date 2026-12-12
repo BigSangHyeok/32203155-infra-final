@@ -73,6 +73,8 @@ jobs:
           python tests/test_measurement.py -v
           python tests/test_baseline.py -v
           python scripts/s2_report.py
+          python tests/test_monthly_cost.py -v
+          python scripts/monthly_cost.py --check
           python tests/test_s1.py -v
           python scripts/s1_report.py
           python tests/test_recovery.py -v

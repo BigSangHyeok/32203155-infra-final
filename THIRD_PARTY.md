@@ -4,6 +4,7 @@
 |---|---|---|
 | Python / 공식 컨테이너 이미지 | 3.12-slim | Python은 PSF License. 기반 이미지에는 배포판 패키지 라이선스가 각각 적용된다. [Python](https://docs.python.org/3/license.html) · [컨테이너 이미지](https://hub.docker.com/_/python) |
 | PostgreSQL | 16, CI 이미지 16-alpine | [PostgreSQL License](https://www.postgresql.org/about/licence/) · [컨테이너 이미지](https://hub.docker.com/_/postgres) |
+| Playwright Core / @embedded-postgres/windows-x64 | 1.66.0 / 19.0.0-beta.20 | [Playwright, Apache-2.0](https://github.com/microsoft/playwright) · [embedded-postgres, MIT](https://github.com/leinelissen/embedded-postgres). 월 비용 산정용 모바일 화면 확인에만 로컬 PostgreSQL 19와 Chrome 158을 사용했다. |
 | Flask | 3.1.3 | [BSD-3-Clause](https://pypi.org/project/Flask/3.1.3/) |
 | Werkzeug | 3.1.9 (로컬 검증 환경) | [BSD-3-Clause](https://pypi.org/project/Werkzeug/3.1.9/). Flask 의존성으로 설치하며 앱과 복구 검증에서 암호 해시 함수를 직접 사용한다. |
 | Gunicorn | 23.0.0 | [MIT](https://pypi.org/project/gunicorn/23.0.0/) |

@@ -1,0 +1,74 @@
+{
+  "image_commit": "95001ca",
+  "browser": "Chrome 158.0.8127.108",
+  "viewport": "390x844",
+  "cold": {
+    "html": {
+      "count": 1,
+      "network": 1,
+      "body_bytes": 437
+    },
+    "js": {
+      "count": 1,
+      "network": 1,
+      "body_bytes": 239968
+    },
+    "css": {
+      "count": 1,
+      "network": 1,
+      "body_bytes": 59237
+    },
+    "woff2": {
+      "count": 10,
+      "network": 10,
+      "body_bytes": 259516
+    },
+    "api": {
+      "count": 2,
+      "network": 2,
+      "body_bytes": 2378
+    },
+    "ico": {
+      "count": 1,
+      "network": 1,
+      "body_bytes": 207
+    },
+    "webp": {
+      "count": 8,
+      "network": 8,
+      "body_bytes": 1125860
+    }
+  },
+  "warm": {
+    "html": {
+      "count": 1,
+      "network": 1,
+      "body_bytes": 437
+    },
+    "js": {
+      "count": 1,
+      "network": 0,
+      "body_bytes": 0
+    },
+    "css": {
+      "count": 1,
+      "network": 0,
+      "body_bytes": 0
+    },
+    "woff2": {
+      "count": 10,
+      "network": 0,
+      "body_bytes": 0
+    },
+    "api": {
+      "count": 2,
+      "network": 2,
+      "body_bytes": 2378
+    },
+    "webp": {
+      "count": 8,
+      "network": 8,
+      "body_bytes": 0
+    }
+  }
+}
