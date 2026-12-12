@@ -1,0 +1,48 @@
+{
+  "region": "ap-southeast-2",
+  "foundation": {
+    "sha256_prefix": "0C16AE00",
+    "added": 54,
+    "changed": 0,
+    "destroyed": 0
+  },
+  "initial_automated_backup": {
+    "utc": "2026-12-12 10:01:41.720108+00:00",
+    "status": "available",
+    "retention": 1,
+    "latest": "2026-12-12T09:58:29+00:00",
+    "snapshots": [
+      {
+        "created": "2026-12-12T09:57:31.332000+00:00",
+        "status": "available",
+        "encrypted": true
+      }
+    ],
+    "windows": [
+      {
+        "status": "active",
+        "earliest": "2026-12-12T09:57:31.332000+00:00",
+        "latest": "2026-12-12T09:58:29+00:00"
+      }
+    ]
+  },
+  "source_check": {
+    "utc": "2026-12-12 10:07:45.801618+00:00",
+    "db": {
+      "source": {
+        "DBInstanceStatus": "available",
+        "Engine": "postgres",
+        "EngineVersion": "16.13",
+        "DBInstanceClass": "db.t4g.micro",
+        "MultiAZ": true,
+        "StorageEncrypted": true,
+        "PubliclyAccessible": false,
+        "BackupRetentionPeriod": 1,
+        "AvailabilityZone": "ap-southeast-2a",
+        "SecondaryAvailabilityZone": "ap-southeast-2c",
+        "latest": "2026-12-12T10:03:30+00:00",
+        "created": "2026-12-12T09:49:14.742000+00:00"
+      }
+    }
+  }
+}
