@@ -734,7 +734,7 @@
         <mxCell id="n14" parent="checks" vertex="1" value="Terraform 검사" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontFamily=Arial;fontSize=19;fontStyle=1;fontColor=#2455BB;connectable=0;">
           <mxGeometry x="14" y="24" width="339" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="n15" parent="checks" vertex="1" value="fmt · validate · TFLint&#10;단계별 plan 정책 4개 · 위반 사례 7개" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#435975;connectable=0;">
+        <mxCell id="n15" parent="checks" vertex="1" value="fmt · validate · TFLint&#10;정책 4개 · 위반 7건과 접근 제어 2건" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#435975;connectable=0;">
           <mxGeometry x="14" y="53" width="339" height="44" as="geometry" />
         </mxCell>
         <mxCell id="build" parent="1" vertex="1" value="" style="group;recursiveResize=1;html=0;">
@@ -793,7 +793,7 @@
         <mxCell id="n32" parent="base" vertex="1" value="기반  ·  foundation" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontFamily=Arial;fontSize=19;fontStyle=1;fontColor=#6344A0;connectable=0;">
           <mxGeometry x="14" y="27" width="294" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="n33" parent="base" vertex="1" value="예산·네트워크·ECR과 RDS 생성&#10;DB 준비 후 ALB·엔드포인트 생성" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#435975;connectable=0;">
+        <mxCell id="n33" parent="base" vertex="1" value="예산·네트워크·ECR과 RDS 생성&#10;DB 준비 후 ALB·인터페이스 4개" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#435975;connectable=0;">
           <mxGeometry x="14" y="56" width="294" height="44" as="geometry" />
         </mxCell>
         <mxCell id="publish" parent="1" vertex="1" value="" style="group;recursiveResize=1;html=0;">
@@ -829,7 +829,7 @@
         <mxCell id="n44" parent="service" vertex="1" value="웹 서비스  ·  service" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontFamily=Arial;fontSize=19;fontStyle=1;fontColor=#6344A0;connectable=0;">
           <mxGeometry x="14" y="27" width="279" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="n45" parent="service" vertex="1" value="웹 태스크 2개와 확장 정책&#10;ALB 상태 확인과 경보 구성" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#435975;connectable=0;">
+        <mxCell id="n45" parent="service" vertex="1" value="웹 태스크 2개와 확장 정책&#10;정상 대상 수 경보 추가" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#435975;connectable=0;">
           <mxGeometry x="14" y="56" width="279" height="44" as="geometry" />
         </mxCell>
         <mxCell id="n46" parent="1" edge="1" source="base" target="publish" style="edgeStyle=none;rounded=1;html=0;endArrow=block;endSize=9;endFill=1;strokeWidth=2.3;strokeColor=#6344A0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;exitPerimeter=0;fontSize=16;fontFamily=Arial;fontStyle=1;fontColor=#6344A0;labelBackgroundColor=#ffffff;" value="">
@@ -863,7 +863,7 @@
         <mxCell id="n52" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=32;whiteSpace=wrap;html=0;fillColor=#E8F7F3;strokeColor=#83CABB;strokeWidth=1.5;connectable=0;">
           <mxGeometry x="40" y="694" width="1480" height="283" as="geometry" />
         </mxCell>
-        <mxCell id="n53" parent="1" vertex="1" value="예약 서비스 재현 시험    /    실습 기록" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontFamily=Arial;fontSize=21;fontStyle=1;fontColor=#08756D;connectable=0;">
+        <mxCell id="n53" parent="1" vertex="1" value="재생성 시험    /    개편 전 동일 이미지" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontFamily=Arial;fontSize=21;fontStyle=1;fontColor=#08756D;connectable=0;">
           <mxGeometry x="61" y="704" width="1442" height="34" as="geometry" />
         </mxCell>
         <mxCell id="first" parent="1" vertex="1" value="" style="group;recursiveResize=1;html=0;">
@@ -933,7 +933,7 @@
         <mxCell id="n73" parent="1" edge="1" source="repeat" target="second" style="edgeStyle=none;rounded=1;html=0;endArrow=block;endSize=9;endFill=1;strokeWidth=2.3;strokeColor=#08756D;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;exitPerimeter=0;fontSize=16;fontFamily=Arial;fontStyle=1;fontColor=#08756D;labelBackgroundColor=#ffffff;" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="n74" parent="1" vertex="1" value="AWS에서 두 번 검증한 이미지는 화면 개편 전 버전이다. React 화면은 로컬에서 확인했고, 새 컨테이너 이미지는 CI에서 검사했다." style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontFamily=Arial;fontSize=17;fontStyle=1;fontColor=#08756D;connectable=0;">
+        <mxCell id="n74" parent="1" vertex="1" value="화면 개편 후에도 시드니에 React 앱을 배포해 예약을 확인했다. 이후 추가한 ECS 역할 신뢰 조건은 오프라인 plan으로 검사했다." style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontFamily=Arial;fontSize=17;fontStyle=1;fontColor=#08756D;connectable=0;">
           <mxGeometry x="70" y="906" width="1425" height="44" as="geometry" />
         </mxCell>
       </root>

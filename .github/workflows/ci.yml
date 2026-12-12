@@ -60,9 +60,6 @@ jobs:
   booking:
     runs-on: ubuntu-latest
     timeout-minutes: 12
-    env:
-      PGHOST: 127.0.0.1
-      PGDATABASE: events
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -81,33 +78,9 @@ jobs:
           python scripts/recovery_report.py
           python scripts/verify_experiments.py
       - name: Build deployable image
-        run: |
-          docker build -t campus-web:check app
-          docker create --name campus-assets campus-web:check
-          docker cp campus-assets:/srv/dist app/dist
-          docker rm campus-assets
+        run: docker build -t campus-web:check app
       - name: Check migrations and concurrent reservations on PostgreSQL
-        run: |
-          python -m pip install -r app/requirements.txt
-          export POSTGRES_PASSWORD=$(openssl rand -hex 24)
-          export BOOKING_PASSWORD=$(openssl rand -hex 24)
-          export ORGANIZER_PASSWORD=$(openssl rand -hex 24)
-          docker run -d --name booking-db -e POSTGRES_PASSWORD -e POSTGRES_DB=events -p 127.0.0.1:5432:5432 postgres:16-alpine
-          for attempt in {1..45}; do
-            docker exec booking-db pg_isready -h 127.0.0.1 -U postgres && break
-            sleep 1
-          done
-          PGUSER=postgres PGPASSWORD="$POSTGRES_PASSWORD" python app/migrate.py
-          PGUSER=postgres PGPASSWORD="$POSTGRES_PASSWORD" python app/migrate.py
-          PGUSER=booking PGPASSWORD="$BOOKING_PASSWORD" python tests/service.py
-          export PGUSER=booking PGPASSWORD="$BOOKING_PASSWORD"
-          docker run -d --network host --name booking-web -e PGHOST -e PGUSER -e PGPASSWORD -e PGDATABASE -e ORGANIZER_PASSWORD campus-web:check
-          curl --retry 15 --retry-delay 1 --retry-connrefused --fail http://127.0.0.1:8080/ready
-          curl --fail -s http://127.0.0.1:8080/ | grep -q '캠퍼스 행사 예약'
-          google-chrome --headless --no-sandbox --disable-dev-shm-usage --virtual-time-budget=5000 \
-            --dump-dom http://127.0.0.1:8080/ > "$RUNNER_TEMP/campus-home.html"
-          grep -q '캠퍼스 영화 상영회' "$RUNNER_TEMP/campus-home.html"
-          python scripts/measure.py --local 8080 smoke
+        run: bash scripts/check-service.sh campus-web:check
       - name: Export the tested image for a local AWS release
         if: github.event_name == 'workflow_dispatch'
         run: docker save campus-web:check -o "$RUNNER_TEMP/campus-web.tar"

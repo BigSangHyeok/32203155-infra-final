@@ -16,7 +16,7 @@ export AWS_ACCESS_KEY_ID=offline-example AWS_SECRET_ACCESS_KEY=offline-example
 unset AWS_PROFILE AWS_SESSION_TOKEN
 evidence="${RUNNER_TEMP:-$(mktemp -d)}/infra-checks"
 mkdir -p "$evidence"
-terraform -chdir=../bootstrap fmt -check
+terraform -chdir=../bootstrap fmt -check -recursive
 terraform -chdir=../bootstrap init -input=false -lockfile=readonly
 terraform -chdir=../bootstrap validate -no-color
 tflint --chdir=../bootstrap --format compact --no-color
@@ -65,3 +65,5 @@ for capacity in 2 3; do
     -var="image_digest=sha256:$(printf '%064d' 0)" -out="$saved" > "$saved.txt"
   terraform show -json "$saved" | python policy/check_plan.py | tee -a "$evidence/service.txt"
 done
+
+python ../tests/test_architecture.py --plans "$evidence" | tee -a "$evidence/service.txt"
