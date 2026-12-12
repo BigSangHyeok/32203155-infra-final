@@ -30,7 +30,7 @@ AWS 시드니의 두 가용 영역에 ECS Fargate 앱을 배치한다. API Gatew
 
 ![단국티켓의 요청 경로와 두 가용 영역의 웹·DB 구성](docs/diagrams/service.png)
 
-[draw.io 원본(XML)](docs/architecture.xml) · [조회와 예약](docs/diagrams/reservation.png) · [배포와 재생성](docs/diagrams/release.png)
+[원본(XML)](docs/architecture.xml) · [조회와 예약](docs/diagrams/reservation.png) · [배포와 재생성](docs/diagrams/release.png)
 
 ## 구축과 검증
 

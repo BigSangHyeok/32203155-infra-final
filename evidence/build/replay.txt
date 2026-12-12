@@ -1,6 +1,7 @@
 2026-12-12  |  GitHub Actions  |  Infrastructure checks  |  085e817
 https://github.com/BigSangHyeok/32203155-infra-final/actions/runs/48973931118
 Selected output lines with timestamps removed. Only selected fields from the smoke JSON are included.
+The bracketed label [architecture XML] replaces the original diagram check label.
 
 [terraform / 150630860800]
 Success! The configuration is valid.
@@ -30,7 +31,7 @@ PASS fixed recovery point, distinct target, isolated additions and no replacemen
 PASS P1 private encrypted DB / P2 Multi-AZ backup / P3 private ingress and tasks / P4 scaling limits
 PASS P1 private encrypted DB / P2 Multi-AZ backup / P3 private ingress and tasks / P4 scaling limits
 PASS P1 private encrypted DB / P2 Multi-AZ backup / P3 private ingress and tasks / P4 scaling limits
-PASS draw.io: three pages, node references and expected request/release paths
+PASS [architecture XML]: three pages, node references and expected request/release paths
 PASS archived AWS checks: 12 observations, two AZs, one image digest, four cleanups
 PASS service: 60 creates, min=2, max=4, CPU=60%, insights=False
 PASS service-s2: 60 creates, min=3, max=4, CPU=60%, insights=False

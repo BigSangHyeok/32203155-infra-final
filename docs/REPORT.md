@@ -95,7 +95,7 @@
 
 **그림의 범위**는 기본 서비스다. 장애 실험(S1)에서는 성능 로그를 추가했고, 성장 실험(S2)과 S1에서 웹을 3개로 늘렸다. 별도 복원 DB는 복구 시험 중에만 생성했다.
 
-[draw.io 원본의 세 탭](architecture.xml) · [네트워크](../terraform/network.tf) · [진입점](../terraform/ingress.tf) · [웹과 역할](../terraform/service.tf) · [DB](../terraform/data.tf)
+[원본(XML)](architecture.xml) · [네트워크](../terraform/network.tf) · [진입점](../terraform/ingress.tf) · [웹과 역할](../terraform/service.tf) · [DB](../terraform/data.tf)
 
 <!-- page -->
 

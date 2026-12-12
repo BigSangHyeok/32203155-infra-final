@@ -14,7 +14,7 @@ python scripts/verify_experiments.py
 python scripts/monthly_cost.py --check
 ```
 
-draw.io의 세 탭과 배포 관측 12건, 부하 시험 21회와 복원 원장 48건, 월 비용 네 가지 경우를 검사한다. [수치별 원자료](../evidence/README.md)
+아키텍처 도식 3개의 연결 관계와 배포 관측 12건, 부하 시험 21회, 복원 원장 48건, 월 비용 네 가지 경우를 검사한다. [수치별 원자료](../evidence/README.md)
 
 **인프라와 서비스 검사**는 Ubuntu, Bash, Python 3.12, Terraform 1.11.4, TFLint 0.55.1, Docker Engine(리눅스 컨테이너), curl, OpenSSL을 사용한다. 최초 실행에는 공급자·이미지·패키지·인증서 다운로드를 위한 인터넷 연결이 필요하다. 실제 배포용 설정과 상태가 없는 별도 복사본에서 실행한다.
 

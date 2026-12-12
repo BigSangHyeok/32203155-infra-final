@@ -1,4 +1,4 @@
-"""Check draw.io topology and recorded deployments, optionally with the seven offline plans."""
+"""Check architecture diagrams and recorded deployments, optionally with the seven offline plans."""
 import argparse
 import hashlib
 import json
@@ -25,7 +25,7 @@ def diagrams():
         "release": ["source checks base publish migration service first destroy repeat second",
                     "source build artifact publish"],
     }
-    require([p.get("id") for p in pages] == list(paths), "Unexpected draw.io tabs")
+    require([p.get("id") for p in pages] == list(paths), "Unexpected architecture diagrams")
     for page in pages:
         cells = list(page.iter("mxCell"))
         ids = {c.get("id") for c in cells}
@@ -39,7 +39,7 @@ def diagrams():
             nodes = path.split()
             require(set(zip(nodes, nodes[1:])) <= edges, name + ": " + path)
         require((ROOT / "docs/diagrams" / (name + ".png")).is_file(), name + ": missing diagram")
-    print("PASS draw.io: three pages, node references and expected request/release paths")
+    print("PASS architecture XML: three diagrams, node references and expected request/release paths")
 
 
 def recorded_deployments():

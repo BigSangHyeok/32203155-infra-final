@@ -14,7 +14,7 @@ OpenAI Codex에 맡긴 작업과 결과를 확인한 방법을 진행 순서대�
 | AWS 실제 배포, destroy 후 재생성과 예약 확인 | 무료 플랜에 맞춰 자동 백업을 1일로 조정하고 Multi-AZ를 유지했다. 첫 서비스 60건 삭제 후 빈 상태에서 새 DB를 만들었다. 두 배포에서 같은 이미지로 가입·예약·내역 조회가 성공했다. [실행 기록과 두 화면](evidence/build/aws-live.md) |
 | 다음 세션에서도 참조할 수 있도록 안내서 원문 보관 | 다운로드 원본과 프로젝트 사본의 SHA-256이 일치하고 PDF 7쪽 모두에서 본문이 읽히는지 확인했다. |
 | 행사 예약 서비스 3곳을 참고해 React·TypeScript 화면 구현 | 로컬 PostgreSQL과 Chrome에서 행사 필터, 가입·예약·내역 조회, 담당자 등록·수정을 검증했다. 기존 DB의 행사 보존과 동시 예약 테스트도 통과했다. [화면](README.md#예약-화면) |
-| 초기 설계와 실제 구현 비교, draw.io 도식 작성 | Terraform·앱 코드와 두 배포 기록을 대조했다. [XML](docs/architecture.xml) 세 탭을 draw.io로 내보내 한글과 연결선을 확인하고 [보고서](docs/REPORT.md#인프라-설계)에 반영했다. |
+| 초기 설계와 실제 구현 비교, 아키텍처 도식 작성 | Terraform·앱 코드와 두 배포 기록을 대조했다. [원본(XML)](docs/architecture.xml)에 담긴 세 도식의 한글 표기와 연결선을 확인하고 [보고서](docs/REPORT.md#인프라-설계)에 반영했다. |
 | 안내서 3쪽 구축과 코드 점검 전 항목 재검증 | 두 루트의 fmt·validate·TFLint, 저장 plan 11건, 정책 위반 7건, push CI, Git 제외 파일과 AWS 정리 상태를 확인했다. [재검증 결과](docs/REPORT.md#terraform-코드와-배포-정책-검증) |
 | 4단계 성능·복구 측정 계획과 React 재배포 준비 | 안내서 2·4·7쪽과 대조해 S1·S2 및 복구 시험을 설계했다. [부하 일정](scripts/experiment_schedule.py)을 검산하고 CI 이미지의 해시와 화면 파일을 확인했다. [실험 계획](docs/EXPERIMENTS.md) |
 | [부하 측정 도구](scripts/measure.py) 작성과 로컬 검증 | 로컬 Flask·PostgreSQL에서 1분간 조회 240건, 신규 예약 60건을 확인했다. 내역과 잔여석이 일치했고, 마지막 한 자리 동시 신청 결과는 201·409 각 1건이었다. 집계 기준과 미완료 회차 처리도 별도 시험했다. |
