@@ -44,6 +44,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Check load schedules and SLO calculations without network traffic
+        run: python tests/test_measurement.py -v
       - name: Build deployable image
         run: |
           docker build -t campus-web:check app
@@ -71,6 +73,7 @@ jobs:
           google-chrome --headless --no-sandbox --disable-dev-shm-usage --virtual-time-budget=5000 \
             --dump-dom http://127.0.0.1:8080/ > "$RUNNER_TEMP/campus-home.html"
           grep -q '캠퍼스 영화 상영회' "$RUNNER_TEMP/campus-home.html"
+          python scripts/measure.py --local 8080 smoke
       - name: Export the tested image for a local AWS release
         if: github.event_name == 'workflow_dispatch'
         run: docker save campus-web:check -o "$RUNNER_TEMP/campus-web.tar"

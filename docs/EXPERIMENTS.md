@@ -130,6 +130,28 @@
 - 대상은 본인 과제 환경으로 제한한다. 잘못된 대상, 정상 대상 0개, 예약 유실·초과 확정, 10초간 오류율 10% 이상이면 추가 부하를 멈추고 증거를 보존한다. 장애 상태를 확인할 때는 저빈도 검사만 사용한다. 중단된 회차는 실패 또는 미완료로 남긴다.
 - 시드니 실습이 끝나면 증빙과 비용을 확인하고 운영자가 검토한 삭제 plan으로 서비스와 복원용 자원을 정리한다.
 
-### 실행 전 부하 일정 검산
+## 9. 재현 방법
 
-저장소 루트에서 `python scripts/experiment_schedule.py`를 실행하면 조건별 학생 수·요청 수와 각 초의 요청 비율을 검산한다. `python scripts/experiment_schedule.py --csv peak`는 예정 시각과 가상 학생 순번을 CSV로 출력한다. 이 도구는 네트워크 요청을 보내지 않는다. 실제 실행에서는 일정에 맞춰 비동기 HTTP 클라이언트로 요청을 보내고 결과를 별도로 저장한다.
+저장소 루트에서 Python 3.12로 실행한다. [일정 생성기](../scripts/experiment_schedule.py)와 [집계 단위 시험](../tests/test_measurement.py)은 서버 없이 실행할 수 있다.
+
+```sh
+python scripts/experiment_schedule.py
+python scripts/experiment_schedule.py --csv peak
+python tests/test_measurement.py -v
+```
+
+[실측 도구](../scripts/measure.py)는 부하를 보내기 전에 실습용 행사와 더미 학생을 생성한다. 담당자 비밀번호는 실행 시 비공개 입력하거나 해당 프로세스의 `ORGANIZER_PASSWORD`로 전달한다. 파일이나 명령줄에 실제 값을 넣지 않는다. 로컬 테스트는 루프백에서만 실행한다. AWS 테스트는 현재 프로젝트의 Terraform 출력에서 시드니 HTTP API 주소를 읽는다. Terraform 실행 파일은 PATH 또는 `TERRAFORM`으로 지정한다.
+
+```sh
+# 로컬 앱과 실습 DB 준비 후 5초간 기본 동작 확인
+python scripts/measure.py --local 8080 smoke
+
+# 실제 배포와 대상 상태를 확인한 뒤 과제 환경에서만 실행
+python scripts/measure.py --aws smoke
+python scripts/measure.py --aws normal normal normal
+python scripts/measure.py --aws spread peak peak peak
+```
+
+한 프로세스에서 회차 간 학생 세션을 재사용하고 행사는 매번 새로 만든다. 각 회차에 독립된 워커로 요청을 보낸다. 측정 종료 후에는 실제 예약 내역과 잔여석을 전수 대조한다. `failover` 프로필은 일정에 맞춰 요청만 보내므로 장애 주입과 대상 상태 기록은 별도로 수행한다.
+
+원본은 Git에서 제외하는 `.evidence-work/<실행 번호>/<회차>/`에 저장한다. `samples.csv`의 시각은 `summary.json`의 `start_utc` 기준 밀리초다. `valid_schedule`은 예정 건수가 모두 관측 시간 안에 시작했는지 나타낸다. 미완료 회차의 `limits`는 비워 둔다. 본문·쿠키·비밀번호·접속 주소는 저장하지 않는다. [집계 코드](../scripts/measurement_stats.py)와 동일한 기준으로 마스킹한 결과만 제출한다.

@@ -17,6 +17,7 @@
 | 2026-12-12 | 초기 설계와 실제 구현 비교, draw.io 도식 작성 | Terraform·앱 코드와 두 배포 기록을 대조했다. [XML](docs/architecture.xml) 세 탭을 draw.io로 내보내 한글과 연결선을 확인하고 [보고서](docs/REPORT.md#인프라-설계)에 반영했다. |
 | 2026-12-12 | 안내서 3쪽 구축과 코드 점검 전 항목 재검증 | 두 루트의 fmt·validate·TFLint, 저장 plan 11건, 정책 위반 7건, push CI, Git 제외 파일과 AWS 정리 상태를 확인했다. [재검증 결과](docs/REPORT.md#안내서-3쪽-재검증) |
 | 2026-12-12 | 4단계 성능·복구 측정 계획과 React 재배포 준비 | 안내서 2·4·7쪽과 대조해 S1·S2 및 복구 시험을 설계했다. [부하 일정](scripts/experiment_schedule.py)을 검산하고 CI 이미지의 해시와 화면 파일을 확인했다. [실험 계획](docs/EXPERIMENTS.md) |
+| 2026-12-12 | [부하 측정 도구](scripts/measure.py) 작성과 로컬 검증 | 로컬 Flask·PostgreSQL에서 1분간 조회 240건, 신규 예약 60건을 확인했다. 내역과 잔여석이 일치했고, 마지막 한 자리 동시 신청 결과는 201·409 각 1건이었다. 집계 기준과 미완료 회차 처리도 별도 시험했다. |
 
 ## 오류와 수정
 
