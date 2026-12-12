@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="614" viewBox="0 0 1180 614" role="img" aria-labelledby="title desc">
+  <title id="title">성장·장애·시점 복원 실험의 대응 흐름</title>
+  <desc id="desc">새 환경에서 기준 상태를 확인하고, 실험별 조건을 바꿔 같은 요청 및 예약 원장과 대조한 뒤 실습 자원을 정리한다.</desc>
+  <style>
+    text {font-family:Pretendard,'Malgun Gothic',sans-serif;text-anchor:middle;fill:#142f53}
+    .head {font-size:26px;font-weight:700;fill:white}
+    .phase {font-size:22px;font-weight:700;fill:#47617c}
+    .main {font-size:24px;font-weight:700}
+    .sub {font-size:21px;fill:#37516b}
+  </style>
+  <rect width="1180" height="614" rx="18" fill="#f1f5fb"/>
+  <path d="M142 28V582" stroke="#d1dce9" stroke-width="2"/>
+  <text x="72" y="68" class="phase">실험</text>
+  <text class="phase" x="72" y="155">시작 조건</text>
+  <text class="phase" x="72" y="279">조치</text>
+  <text class="phase" x="72" y="403">판정</text>
+  <text class="phase" x="72" y="527">운영 결정</text>
+  <g transform="translate(164 0)">
+    <rect x="0" y="23" width="312" height="65" rx="9" fill="#224fbb"/>
+    <text class="head" x="156" y="65">S2  ·  접수 10배 증가</text>
+    <rect y="101" width="312" height="94" fill="#fff" stroke="#d4dfeb" stroke-width="2" rx="8"/>
+    <text class="main" x="156" y="140">웹 2개로 5 → 50 RPS</text>
+    <text class="sub" x="156" y="171">같은 정원과 요청 비율</text>
+    <path d="M156 197v20m-7-7 7 7 7-7" stroke="#224fbb" stroke-width="3" fill="none"/>
+    <rect y="225" width="312" height="94" fill="#fff" stroke="#d4dfeb" stroke-width="2" rx="8"/>
+    <text class="main" x="156" y="264">연결 준비와 웹 증설</text>
+    <text class="sub" x="156" y="295">두 조건을 따로 시험</text>
+    <path d="M156 321v20m-7-7 7 7 7-7" stroke="#224fbb" stroke-width="3" fill="none"/>
+    <rect y="349" width="312" height="94" fill="#fff" stroke="#d4dfeb" stroke-width="2" rx="8"/>
+    <text class="main" x="156" y="388">지연과 비용 비교</text>
+    <text class="sub" x="156" y="419">첫 1초와 전체 60초 구분</text>
+    <path d="M156 445v20m-7-7 7 7 7-7" stroke="#224fbb" stroke-width="3" fill="none"/>
+    <rect y="473" width="312" height="94" fill="#fff" stroke="#224fbb" stroke-width="2" rx="8"/>
+    <text class="main" x="156" y="512">기본 웹 2개 유지</text>
+    <text class="sub" x="156" y="543">실제 브라우저는 후속 시험</text>
+  </g>
+  <g transform="translate(499 0)">
+    <rect x="0" y="23" width="312" height="65" rx="9" fill="#006f66"/>
+    <text class="head" x="156" y="65">S1  ·  웹 1개 중단</text>
+    <rect y="101" width="312" height="94" fill="#fff" stroke="#d4dfeb" stroke-width="2" rx="8"/>
+    <text class="main" x="156" y="140">5 RPS에서 180초</text>
+    <text class="sub" x="156" y="171">60초에 웹 하나 중단</text>
+    <path d="M156 197v20m-7-7 7 7 7-7" stroke="#006f66" stroke-width="3" fill="none"/>
+    <rect y="225" width="312" height="94" fill="#fff" stroke="#d4dfeb" stroke-width="2" rx="8"/>
+    <text class="main" x="156" y="264">정상 태스크로 요청 지속</text>
+    <text class="sub" x="156" y="295">새 태스크 편입까지 관측</text>
+    <path d="M156 321v20m-7-7 7 7 7-7" stroke="#006f66" stroke-width="3" fill="none"/>
+    <rect y="349" width="312" height="94" fill="#fff" stroke="#d4dfeb" stroke-width="2" rx="8"/>
+    <text class="main" x="156" y="388">조회와 신청 연속 성공</text>
+    <text class="sub" x="156" y="419">이탈 전 확정 이력 대조</text>
+    <path d="M156 445v20m-7-7 7 7 7-7" stroke="#006f66" stroke-width="3" fill="none"/>
+    <rect y="473" width="312" height="94" fill="#fff" stroke="#006f66" stroke-width="2" rx="8"/>
+    <text class="main" x="156" y="512">예약 720건 모두 보존</text>
+    <text class="sub" x="156" y="543">상세 조회 502 원인 추적</text>
+  </g>
+  <g transform="translate(834 0)">
+    <rect x="0" y="23" width="312" height="65" rx="9" fill="#51459e"/>
+    <text class="head" x="156" y="65">별도 DB 복원</text>
+    <rect y="101" width="312" height="94" fill="#fff" stroke="#d4dfeb" stroke-width="2" rx="8"/>
+    <text class="main" x="156" y="140">10초 간격으로 48건</text>
+    <text class="sub" x="156" y="171">사고 시점에 복원점 고정</text>
+    <path d="M156 197v20m-7-7 7 7 7-7" stroke="#51459e" stroke-width="3" fill="none"/>
+    <rect y="225" width="312" height="94" fill="#fff" stroke="#d4dfeb" stroke-width="2" rx="8"/>
+    <text class="main" x="156" y="264">격리된 DB에 시점 복원</text>
+    <text class="sub" x="156" y="295">원본은 그대로 유지</text>
+    <path d="M156 321v20m-7-7 7 7 7-7" stroke="#51459e" stroke-width="3" fill="none"/>
+    <rect y="349" width="312" height="94" fill="#fff" stroke="#d4dfeb" stroke-width="2" rx="8"/>
+    <text class="main" x="156" y="388">원장 대조와 신규 신청</text>
+    <text class="sub" x="156" y="419">재시도 후 좌석 수 확인</text>
+    <path d="M156 445v20m-7-7 7 7 7-7" stroke="#51459e" stroke-width="3" fill="none"/>
+    <rect y="473" width="312" height="94" fill="#fff" stroke="#51459e" stroke-width="2" rx="8"/>
+    <text class="main" x="156" y="512">5건 보존 · 이후 43건 미포함</text>
+    <text class="sub" x="156" y="543">재개 전에 확정 내역 대조</text>
+  </g>
+</svg>
