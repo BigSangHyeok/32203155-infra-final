@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 625" width="1100" height="625" role="img" aria-label="단국티켓 평시와 피크 조회 및 예약 p95 실측">
+<rect width="1100" height="625" fill="#ffffff"/>
+<g font-family="Malgun Gothic,Noto Sans KR,Arial,sans-serif">
+<text x="38" y="50" font-size="27" fill="#122a4c" font-weight="700" text-anchor="start">단국티켓   /   평시와 접수 피크의 응답 시간</text>
+<text x="39" y="83" font-size="17" fill="#425974" font-weight="400" text-anchor="start">한국 PC → 시드니 HTTPS     ·     요청 시작부터 응답 본문 수신까지     ·     성공 응답 p95</text>
+<rect x="36" y="104" width="1028" height="2" rx="0" fill="#d6e0ef"/>
+<text x="42" y="149" font-size="19" fill="#122a4c" font-weight="700" text-anchor="start">부하 조건</text>
+<text x="212" y="149" font-size="20" fill="#2058bc" font-weight="700" text-anchor="start">조회 지연 (ms)</text>
+<text x="603" y="149" font-size="15" fill="#425974" font-weight="700" text-anchor="end">목표 ≤ 500</text>
+<text x="212.0" y="184" font-size="13" fill="#425974" font-weight="400" text-anchor="middle">0</text>
+<path stroke="#e0e8f1" stroke-width="1" d="M212.0 196 L212.0 535"/>
+<text x="289.5" y="184" font-size="13" fill="#425974" font-weight="400" text-anchor="middle">250</text>
+<path stroke="#e0e8f1" stroke-width="1" d="M289.5 196 L289.5 535"/>
+<text x="367.0" y="184" font-size="13" fill="#425974" font-weight="400" text-anchor="middle">500</text>
+<path stroke="#e0e8f1" stroke-width="1" d="M367.0 196 L367.0 535"/>
+<text x="444.5" y="184" font-size="13" fill="#425974" font-weight="400" text-anchor="middle">750</text>
+<path stroke="#e0e8f1" stroke-width="1" d="M444.5 196 L444.5 535"/>
+<text x="522.0" y="184" font-size="13" fill="#425974" font-weight="400" text-anchor="middle">1000</text>
+<path stroke="#e0e8f1" stroke-width="1" d="M522.0 196 L522.0 535"/>
+<path stroke="#a45b27" stroke-width="2" d="M367.0 195 L367.0 535" stroke-dasharray="5 5"/>
+<text x="666" y="149" font-size="20" fill="#007766" font-weight="700" text-anchor="start">신규 예약 지연 (ms)</text>
+<text x="1057" y="149" font-size="15" fill="#425974" font-weight="700" text-anchor="end">목표 ≤ 1,000</text>
+<text x="666.0" y="184" font-size="13" fill="#425974" font-weight="400" text-anchor="middle">0</text>
+<path stroke="#e0e8f1" stroke-width="1" d="M666.0 196 L666.0 535"/>
+<text x="743.5" y="184" font-size="13" fill="#425974" font-weight="400" text-anchor="middle">250</text>
+<path stroke="#e0e8f1" stroke-width="1" d="M743.5 196 L743.5 535"/>
+<text x="821.0" y="184" font-size="13" fill="#425974" font-weight="400" text-anchor="middle">500</text>
+<path stroke="#e0e8f1" stroke-width="1" d="M821.0 196 L821.0 535"/>
+<text x="898.5" y="184" font-size="13" fill="#425974" font-weight="400" text-anchor="middle">750</text>
+<path stroke="#e0e8f1" stroke-width="1" d="M898.5 196 L898.5 535"/>
+<text x="976.0" y="184" font-size="13" fill="#425974" font-weight="400" text-anchor="middle">1000</text>
+<path stroke="#e0e8f1" stroke-width="1" d="M976.0 196 L976.0 535"/>
+<path stroke="#a45b27" stroke-width="2" d="M976.0 195 L976.0 535" stroke-dasharray="5 5"/>
+<text x="40" y="231" font-size="16" fill="#122a4c" font-weight="400" text-anchor="start">평시 1  ·  5 RPS</text>
+<rect x="212" y="215" width="64.72" height="20" rx="4" fill="#2058bc"/>
+<text x="602" y="231" font-size="17" fill="#2058bc" font-weight="700" text-anchor="end">208.8</text>
+<rect x="666" y="215" width="68.99" height="20" rx="4" fill="#007766"/>
+<text x="1056" y="231" font-size="17" fill="#007766" font-weight="700" text-anchor="end">222.5</text>
+<text x="40" y="279" font-size="16" fill="#122a4c" font-weight="400" text-anchor="start">평시 2  ·  5 RPS</text>
+<rect x="212" y="263" width="65.27" height="20" rx="4" fill="#2058bc"/>
+<text x="602" y="279" font-size="17" fill="#2058bc" font-weight="700" text-anchor="end">210.6</text>
+<rect x="666" y="263" width="69.34" height="20" rx="4" fill="#007766"/>
+<text x="1056" y="279" font-size="17" fill="#007766" font-weight="700" text-anchor="end">223.7</text>
+<text x="40" y="327" font-size="16" fill="#122a4c" font-weight="400" text-anchor="start">평시 3  ·  5 RPS</text>
+<rect x="212" y="311" width="65.17" height="20" rx="4" fill="#2058bc"/>
+<text x="602" y="327" font-size="17" fill="#2058bc" font-weight="700" text-anchor="end">210.2</text>
+<rect x="666" y="311" width="67.6" height="20" rx="4" fill="#007766"/>
+<text x="1056" y="327" font-size="17" fill="#007766" font-weight="700" text-anchor="end">218.1</text>
+<path stroke="#d6e0ef" stroke-width="1" d="M36 345 L1065 345"/>
+<text x="40" y="375" font-size="16" fill="#122a4c" font-weight="400" text-anchor="start">10분 분산  ·  5 RPS</text>
+<rect x="212" y="359" width="65.12" height="20" rx="4" fill="#2058bc"/>
+<text x="602" y="375" font-size="17" fill="#2058bc" font-weight="700" text-anchor="end">210.0</text>
+<rect x="666" y="359" width="69.38" height="20" rx="4" fill="#007766"/>
+<text x="1056" y="375" font-size="17" fill="#007766" font-weight="700" text-anchor="end">223.8</text>
+<path stroke="#d6e0ef" stroke-width="1" d="M36 393 L1065 393"/>
+<text x="40" y="423" font-size="16" fill="#122a4c" font-weight="700" text-anchor="start">피크 1  ·  50 RPS</text>
+<rect x="212" y="407" width="64.87" height="20" rx="4" fill="#2058bc"/>
+<text x="602" y="423" font-size="17" fill="#2058bc" font-weight="700" text-anchor="end">209.3</text>
+<rect x="666" y="407" width="68.88" height="20" rx="4" fill="#007766"/>
+<text x="1056" y="423" font-size="17" fill="#007766" font-weight="700" text-anchor="end">222.2</text>
+<text x="40" y="471" font-size="16" fill="#122a4c" font-weight="700" text-anchor="start">피크 2  ·  50 RPS</text>
+<rect x="212" y="455" width="65.26" height="20" rx="4" fill="#2058bc"/>
+<text x="602" y="471" font-size="17" fill="#2058bc" font-weight="700" text-anchor="end">210.5</text>
+<rect x="666" y="455" width="69.3" height="20" rx="4" fill="#007766"/>
+<text x="1056" y="471" font-size="17" fill="#007766" font-weight="700" text-anchor="end">223.5</text>
+<text x="40" y="519" font-size="16" fill="#122a4c" font-weight="700" text-anchor="start">피크 3  ·  50 RPS</text>
+<rect x="212" y="503" width="64.69" height="20" rx="4" fill="#2058bc"/>
+<text x="602" y="519" font-size="17" fill="#2058bc" font-weight="700" text-anchor="end">208.7</text>
+<rect x="666" y="503" width="68.54" height="20" rx="4" fill="#007766"/>
+<text x="1056" y="519" font-size="17" fill="#007766" font-weight="700" text-anchor="end">221.1</text>
+<rect x="36" y="550" width="1028" height="52" rx="8" fill="#f1f6fc"/>
+<text x="54" y="583" font-size="16" fill="#425974" font-weight="700" text-anchor="start">점선은 목표 상한이다. 평시·피크는 회당 60초, 10분 분산은 600초 동안 측정했다.</text>
+</g></svg>

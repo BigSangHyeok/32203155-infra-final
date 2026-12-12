@@ -1,0 +1,185 @@
+[
+  {
+    "seconds": 5,
+    "planned": 25,
+    "sent": 25,
+    "sent_in_window": 25,
+    "completed_in_window": 25,
+    "after_window": 0,
+    "valid_schedule": true,
+    "sent_rps": 5.0,
+    "completed_rps": 5.0,
+    "success_rps": 5.0,
+    "max_sent_per_second": 5,
+    "max_success_per_second": 5,
+    "dispatch_lag_p95_ms": 0.5730000000003201,
+    "read_ok": 20,
+    "reserve_ok": 5,
+    "new_reservations_tps": 1.0,
+    "read_p95_ms": 22.584,
+    "reserve_p95_ms": 4.459,
+    "server_errors_and_timeouts": 0,
+    "server_error_pct": 0.0,
+    "success_pct": 100.0,
+    "status": {
+      "200": 20,
+      "201": 5
+    },
+    "cache_hit": 18,
+    "cache_miss": 2,
+    "cache_hit_pct": 90.0,
+    "requests_by_instance": {
+      "task-1": 25
+    },
+    "limits": {
+      "target_rate": true,
+      "read_p95": true,
+      "reserve_p95": true,
+      "server_error": true,
+      "success": true
+    },
+    "start_utc": "2026-12-12T06:22:25.505657+00:00",
+    "profile": "01-smoke",
+    "stopped": false,
+    "last_seat": {
+      "attempts": [
+        201,
+        409
+      ],
+      "retry": 200,
+      "confirmed": 1,
+      "remaining": 0
+    },
+    "target": "local",
+    "audit": {
+      "confirmed": 5,
+      "lost": 0,
+      "unacknowledged": 0,
+      "duplicate": 0,
+      "remaining": 995,
+      "consistent": true
+    }
+  },
+  {
+    "seconds": 60,
+    "planned": 300,
+    "sent": 300,
+    "sent_in_window": 300,
+    "completed_in_window": 300,
+    "after_window": 0,
+    "valid_schedule": true,
+    "sent_rps": 5.0,
+    "completed_rps": 5.0,
+    "success_rps": 5.0,
+    "max_sent_per_second": 5,
+    "max_success_per_second": 5,
+    "dispatch_lag_p95_ms": 0.7439999999987776,
+    "read_ok": 240,
+    "reserve_ok": 60,
+    "new_reservations_tps": 1.0,
+    "read_p95_ms": 19.474,
+    "reserve_p95_ms": 17.846,
+    "server_errors_and_timeouts": 0,
+    "server_error_pct": 0.0,
+    "success_pct": 100.0,
+    "status": {
+      "200": 240,
+      "201": 60
+    },
+    "cache_hit": 236,
+    "cache_miss": 4,
+    "cache_hit_pct": 98.333,
+    "requests_by_instance": {
+      "task-1": 300
+    },
+    "limits": {
+      "target_rate": true,
+      "read_p95": true,
+      "reserve_p95": true,
+      "server_error": true,
+      "success": true
+    },
+    "start_utc": "2026-12-12T06:23:00.572441+00:00",
+    "profile": "02-normal",
+    "stopped": false,
+    "last_seat": {
+      "attempts": [
+        201,
+        409
+      ],
+      "retry": 200,
+      "confirmed": 1,
+      "remaining": 0
+    },
+    "target": "local",
+    "audit": {
+      "confirmed": 60,
+      "lost": 0,
+      "unacknowledged": 0,
+      "duplicate": 0,
+      "remaining": 940,
+      "consistent": true
+    }
+  },
+  {
+    "seconds": 60,
+    "planned": 3000,
+    "sent": 3000,
+    "sent_in_window": 3000,
+    "completed_in_window": 3000,
+    "after_window": 0,
+    "valid_schedule": true,
+    "sent_rps": 50.0,
+    "completed_rps": 50.0,
+    "success_rps": 50.0,
+    "max_sent_per_second": 50,
+    "max_success_per_second": 51,
+    "dispatch_lag_p95_ms": 0.741,
+    "read_ok": 2400,
+    "reserve_ok": 600,
+    "new_reservations_tps": 10.0,
+    "read_p95_ms": 22.352,
+    "reserve_p95_ms": 22.961,
+    "server_errors_and_timeouts": 0,
+    "server_error_pct": 0.0,
+    "success_pct": 100.0,
+    "status": {
+      "200": 2400,
+      "201": 600
+    },
+    "cache_hit": 2396,
+    "cache_miss": 4,
+    "cache_hit_pct": 99.833,
+    "requests_by_instance": {
+      "task-1": 3000
+    },
+    "limits": {
+      "target_rate": true,
+      "read_p95": true,
+      "reserve_p95": true,
+      "server_error": true,
+      "success": true
+    },
+    "start_utc": "2026-12-12T06:28:41.244650+00:00",
+    "profile": "01-peak",
+    "stopped": false,
+    "last_seat": {
+      "attempts": [
+        201,
+        409
+      ],
+      "retry": 200,
+      "confirmed": 1,
+      "remaining": 0
+    },
+    "target": "local",
+    "audit": {
+      "confirmed": 600,
+      "lost": 0,
+      "unacknowledged": 0,
+      "duplicate": 0,
+      "remaining": 400,
+      "consistent": true
+    }
+  }
+]

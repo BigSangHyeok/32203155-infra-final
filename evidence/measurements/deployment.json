@@ -1,0 +1,89 @@
+{
+  "region": "ap-southeast-2",
+  "baseline": {
+    "db": {
+      "DBInstanceStatus": "available",
+      "MultiAZ": true,
+      "BackupRetentionPeriod": 1,
+      "StorageEncrypted": true,
+      "AvailabilityZone": "ap-southeast-2a",
+      "SecondaryAvailabilityZone": "ap-southeast-2c",
+      "EngineVersion": "16.13"
+    },
+    "web": {
+      "status": "ACTIVE",
+      "runningCount": 2,
+      "pendingCount": 0,
+      "desiredCount": 2
+    },
+    "web_tasks": [
+      {
+        "az": "ap-southeast-2c",
+        "status": "RUNNING",
+        "image": "sha256:a1316ef0ff98e8d48b4ec4029a9c2f1966655d4542b151f0ef5e542ec3b81c00"
+      },
+      {
+        "az": "ap-southeast-2a",
+        "status": "RUNNING",
+        "image": "sha256:a1316ef0ff98e8d48b4ec4029a9c2f1966655d4542b151f0ef5e542ec3b81c00"
+      }
+    ],
+    "targets": [
+      "healthy",
+      "healthy"
+    ]
+  },
+  "after_baseline": {
+    "db": {
+      "DBInstanceStatus": "available",
+      "MultiAZ": true,
+      "BackupRetentionPeriod": 1,
+      "StorageEncrypted": true,
+      "AvailabilityZone": "ap-southeast-2a",
+      "SecondaryAvailabilityZone": "ap-southeast-2c",
+      "EngineVersion": "16.13"
+    },
+    "web": {
+      "status": "ACTIVE",
+      "runningCount": 2,
+      "pendingCount": 0,
+      "desiredCount": 2
+    },
+    "web_tasks": [
+      {
+        "az": "ap-southeast-2c",
+        "status": "RUNNING",
+        "image": "sha256:a1316ef0ff98e8d48b4ec4029a9c2f1966655d4542b151f0ef5e542ec3b81c00"
+      },
+      {
+        "az": "ap-southeast-2a",
+        "status": "RUNNING",
+        "image": "sha256:a1316ef0ff98e8d48b4ec4029a9c2f1966655d4542b151f0ef5e542ec3b81c00"
+      }
+    ],
+    "targets": [
+      "healthy",
+      "healthy"
+    ]
+  },
+  "cleanup": {
+    "plan_sha256_prefix": "0ED4FDE5",
+    "added": 0,
+    "changed": 0,
+    "destroyed": 60,
+    "service_state_count": 0,
+    "aws_counts": {
+      "vpc": 0,
+      "rds": 0,
+      "alb": 0,
+      "ecs": 0,
+      "api": 0,
+      "ecr": 0,
+      "lab_budget": 0,
+      "state_bucket": 1,
+      "log_groups": 0,
+      "alarms": 0,
+      "vpc_endpoints": 0
+    }
+  }
+}

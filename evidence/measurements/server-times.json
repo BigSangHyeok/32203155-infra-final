@@ -1,0 +1,100 @@
+{
+  "01-normal": {
+    "POST": {
+      "requests": 60,
+      "p95_ms": 15.05,
+      "mean_ms": 9.8088,
+      "max_ms": 17.38
+    },
+    "GET": {
+      "requests": 240,
+      "p95_ms": 0.77,
+      "mean_ms": 0.4153,
+      "max_ms": 9.59
+    }
+  },
+  "02-normal": {
+    "POST": {
+      "requests": 60,
+      "p95_ms": 13.4,
+      "mean_ms": 8.6312,
+      "max_ms": 24.23
+    },
+    "GET": {
+      "requests": 240,
+      "p95_ms": 0.92,
+      "mean_ms": 0.4016,
+      "max_ms": 4.85
+    }
+  },
+  "03-normal": {
+    "POST": {
+      "requests": 60,
+      "p95_ms": 12.1,
+      "mean_ms": 7.8105,
+      "max_ms": 17.9
+    },
+    "GET": {
+      "requests": 240,
+      "p95_ms": 0.48,
+      "mean_ms": 0.3358,
+      "max_ms": 5.16
+    }
+  },
+  "01-spread": {
+    "POST": {
+      "requests": 600,
+      "p95_ms": 15.2967,
+      "mean_ms": 9.3101,
+      "max_ms": 175.3
+    },
+    "GET": {
+      "requests": 2400,
+      "p95_ms": 0.6902,
+      "mean_ms": 0.3676,
+      "max_ms": 21.79
+    }
+  },
+  "02-peak": {
+    "POST": {
+      "requests": 600,
+      "p95_ms": 14.6239,
+      "mean_ms": 9.1066,
+      "max_ms": 118.15
+    },
+    "GET": {
+      "requests": 2400,
+      "p95_ms": 0.4903,
+      "mean_ms": 0.3005,
+      "max_ms": 23.68
+    }
+  },
+  "03-peak": {
+    "POST": {
+      "requests": 600,
+      "p95_ms": 13.9389,
+      "mean_ms": 8.6613,
+      "max_ms": 68.96
+    },
+    "GET": {
+      "requests": 2400,
+      "p95_ms": 0.5806,
+      "mean_ms": 0.2984,
+      "max_ms": 5.64
+    }
+  },
+  "04-peak": {
+    "POST": {
+      "requests": 600,
+      "p95_ms": 13.1275,
+      "mean_ms": 8.7046,
+      "max_ms": 143.04
+    },
+    "GET": {
+      "requests": 2400,
+      "p95_ms": 0.4903,
+      "mean_ms": 0.2949,
+      "max_ms": 14.22
+    }
+  }
+}

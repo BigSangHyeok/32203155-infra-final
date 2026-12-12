@@ -28,4 +28,10 @@ XML 파일을 내려받아 [draw.io](https://app.diagrams.net/)의 **File → Op
 
 ## 구축과 검증
 
-시드니에서 화면 개편 전 버전을 배포한 뒤 서비스 자원 60건을 삭제하고 빈 상태에서 재생성했다. 두 배포 모두 HTTPS에서 학생 가입·예약·내역 조회에 성공했고, 두 AZ의 웹 태스크가 정상 응답했다. 검증 후 서비스 자원을 정리했다. 이후 React 화면은 로컬에서 확인했고, 새 이미지는 CI에서 검사했다. [두 배포의 실행 기록과 화면](evidence/build/aws-live.md) · [재현 방법](docs/DEPLOY.md) · [push 검사](https://github.com/BigSangHyeok/32203155-infra-final/actions/workflows/ci.yml)
+시드니에서 서비스 자원 60건을 삭제한 뒤 빈 상태에서 재생성했다. 두 배포 모두 HTTPS에서 학생 가입·예약·내역 조회에 성공했고, 두 AZ의 웹 태스크가 정상 응답했다. [두 배포의 실행 기록과 화면](evidence/build/aws-live.md) · [재현 방법](docs/DEPLOY.md) · [push 검사](https://github.com/BigSangHyeok/32203155-infra-final/actions/workflows/ci.yml)
+
+## 기본 성능
+
+새 React 화면을 시드니에 재배포하고 정상 상태에서 7회 측정했다. **피크 3회 모두 60초 동안 보낸 3,000건이 성공했다.** 회차마다 2,990건은 60초 안에, 10건은 직후에 완료됐다. 피크 중 가장 느린 회차의 p95는 조회 211ms, 예약 224ms였다. 측정 후 실습 서비스를 정리해 현재는 [배포 당시 화면](evidence/measurements/aws-desktop.png)으로 확인할 수 있다.
+
+[AWS 화면과 측정 결과](evidence/measurements/README.md) · [실험 방법과 복구 계획](docs/EXPERIMENTS.md)

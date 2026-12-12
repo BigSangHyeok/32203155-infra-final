@@ -45,7 +45,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Check load schedules and SLO calculations without network traffic
-        run: python tests/test_measurement.py -v
+        run: |
+          python tests/test_measurement.py -v
+          python tests/test_baseline.py -v
       - name: Build deployable image
         run: |
           docker build -t campus-web:check app
