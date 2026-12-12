@@ -25,8 +25,16 @@ resource "aws_cloudwatch_log_group" "app" {
 }
 locals {
   task_trust = jsonencode({
-    Version   = "2012-10-17"
-    Statement = [{ Effect = "Allow", Action = "sts:AssumeRole", Principal = { Service = "ecs-tasks.amazonaws.com" } }]
+    Version = "2012-10-17"
+    Statement = [{
+      Effect    = "Allow"
+      Action    = "sts:AssumeRole"
+      Principal = { Service = "ecs-tasks.amazonaws.com" }
+      Condition = {
+        StringEquals = { "aws:SourceAccount" = var.account_id }
+        ArnLike      = { "aws:SourceArn" = "arn:aws:ecs:ap-southeast-2:${var.account_id}:*" }
+      }
+    }]
   })
   modes = var.stage == "foundation" ? toset([]) : (var.stage == "migration" ? toset(["migration"]) : toset(["migration", "web"]))
 }

@@ -25,11 +25,15 @@ terraform -chdir=bootstrap apply bootstrap.tfplan
 terraform -chdir=bootstrap output -raw bucket_name
 ```
 
-- 저장소 환경 `aws-lab`에 변수 `AWS_DEPLOY_ROLE_ARN`, `AWS_ACCOUNT_ID`, `TF_STATE_BUCKET`, `BUDGET_USD`와 시크릿 `BUDGET_EMAIL`을 설정한다. 허용 브랜치는 main으로 제한한다. 지출 한도와 이메일은 운영자가 정한다.
+- 수동 CD를 사용할 때만 저장소 환경 `aws-lab`에 변수 `BUDGET_USD`와 시크릿 `AWS_DEPLOY_ROLE_ARN`, `AWS_ACCOUNT_ID`, `TF_STATE_BUCKET`, `BUDGET_EMAIL`을 설정한다. 허용 브랜치는 main으로 제한한다. 공개 로그에 식별자가 남지 않도록 역할·프로젝트 번호·버킷 이름도 시크릿으로 관리한다. 일반 CI에는 이 값들이 필요 없다.
 
 ## 3. 수동 CD
 
-[Reviewed AWS release](../.github/workflows/release.yml)에서 main을 선택한다. 해당 커밋의 push 검사가 성공해야 한다. **plan 실행 로그에서 변경 대상을 사람이 확인한 다음**, 같은 커밋·단계·digest를 선택해 `action=apply`와 검토한 `plan_run` 번호를 입력한다. apply는 비공개 상태 버킷에 저장한 그 plan을 사용한다. plan과 상태에는 민감한 값이 포함될 수 있어 다운로드본을 보고서나 Git에 넣지 않는다.
+[Reviewed AWS release](../.github/workflows/release.yml)에서 main을 선택한다. 해당 커밋의 push 검사가 성공해야 한다. 공개 요약은 변경 건수, 실행 번호와 파일의 SHA-256만 제공한다. 운영자는 S3의 비공개 경로 `campus/review/<커밋 SHA>/<단계>/<digest 또는 none>/<실행 번호>.tfplan`에서 저장된 plan을 내려받는다. foundation·destroy는 digest 입력을 비워 둔다. 실제 파일과 상태에는 민감한 값이 포함될 수 있다.
+
+1. 권한이 있는 로컬 작업 환경에서 파일의 SHA-256을 실행 요약과 대조한다. 동일 버전의 Terraform과 공급자를 준비하고 `terraform show <저장된 plan 경로>`로 대상과 변경 내용을 직접 검토한다. Windows에서는 `Get-FileHash -Algorithm SHA256` 결과를 소문자로 변환해 사용한다.
+2. 승인한 경우에만 같은 커밋·단계·digest를 선택해 `action=apply`, `plan_run`과 검토한 파일의 `plan_sha256`(소문자 64자리)을 입력한다. 파일이 바뀌면 적용이 중단된다. 자동으로 사람이 검토했는지 판별하는 기능은 없다.
+3. Terraform 상세 로그는 임시 러너에만 두며 아티팩트로 내보내지 않는다. 상태·plan·개인 설정·원문 로그와 스크린샷을 공개 저장소나 제출본에 포함하지 않는다. 오류 시에는 실패 단계와 비공개 환경에서 확인한 원인을 구분해 기록한다.
 
 | 순서 | 워크플로 입력 | 완료 기준 |
 |---|---|---|

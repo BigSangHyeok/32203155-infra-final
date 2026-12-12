@@ -17,6 +17,9 @@ on:
       plan_run:
         description: "For apply only, enter the reviewed plan run ID"
         required: false
+      plan_sha256:
+        description: "For apply only, enter the SHA-256 of the privately reviewed plan"
+        required: false
 permissions:
   contents: read
   actions: read
@@ -35,13 +38,16 @@ jobs:
       STAGE: ${{ inputs.stage }}
       DIGEST: ${{ inputs.digest }}
       PLAN_RUN: ${{ inputs.plan_run }}
-      TF_VAR_account_id: ${{ vars.AWS_ACCOUNT_ID }}
+      PLAN_SHA256: ${{ inputs.plan_sha256 }}
+      TF_VAR_account_id: ${{ secrets.AWS_ACCOUNT_ID }}
       TF_VAR_budget_usd: ${{ vars.BUDGET_USD }}
       TF_VAR_budget_email: ${{ secrets.BUDGET_EMAIL }}
-      STATE_BUCKET: ${{ vars.TF_STATE_BUCKET }}
+      STATE_BUCKET: ${{ secrets.TF_STATE_BUCKET }}
       AWS_REGION: ap-southeast-2
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Require successful push checks for this commit
         env:
           GH_TOKEN: ${{ github.token }}
@@ -54,8 +60,9 @@ jobs:
           terraform_wrapper: false
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
-          allowed-account-ids: ${{ vars.AWS_ACCOUNT_ID }}
+          allowed-account-ids: ${{ secrets.AWS_ACCOUNT_ID }}
+          mask-aws-account-id: true
       - name: Run selected release step
         run: bash scripts/release.sh

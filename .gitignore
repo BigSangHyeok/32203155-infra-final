@@ -5,7 +5,13 @@
 *.tfvars
 *.tfvars.json
 *.tfplan
+*.tfplan.*
+*.tfbackend
 tfplan
+tfplan.*
+private-release.log
+gitleaks*.json
+gitleaks*.sarif
 crash.log
 crash.*.log
 .terraformrc
@@ -35,5 +41,4 @@ __pycache__/
 *.plan.json
 *.plan.txt
 backend_override.tf
-*.tfplan.txt
 .evidence-work/

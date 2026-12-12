@@ -1,6 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/../terraform"
+# Keep the offline fixtures away from real state, tfvars and backend overrides.
+for dir in . ../bootstrap; do
+  for local_file in "$dir"/{backend_override.tf,*.tfstate,*.tfvars,*.tfvars.json,.terraform/terraform.tfstate}; do
+    if [[ -f "$local_file" ]]; then
+      echo "Use a clean checkout without a configured backend, local state or real inputs." >&2
+      exit 1
+    fi
+  done
+done
 export TF_IN_AUTOMATION=1 AWS_EC2_METADATA_DISABLED=true TF_VAR_offline_plan=true
 # Deliberately invalid credentials. These plans start from empty CI state.
 export AWS_ACCESS_KEY_ID=offline-example AWS_SECRET_ACCESS_KEY=offline-example
@@ -27,6 +36,7 @@ for stage in foundation migration service; do
   terraform show -json "$saved" | python policy/check_plan.py | tee -a "$evidence/$stage.txt"
   if [[ "$stage" == service ]]; then
     terraform show -json "$saved" | python policy/test_rules.py | tee -a "$evidence/$stage.txt"
+    terraform show -json "$saved" | python policy/test_access.py | tee -a "$evidence/$stage.txt"
   fi
 done
 
