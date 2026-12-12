@@ -1,6 +1,7 @@
-account_id   = "000000000000"
-budget_email = "student@example.invalid"
-budget_usd   = 10
-project      = "dku-events"
-az_ids       = ["apse2-az1", "apse2-az2"]
-stage        = "foundation"
+account_id    = "000000000000"
+budget_email  = "student@example.invalid"
+budget_usd    = 10
+project       = "dku-events"
+az_ids        = ["apse2-az1", "apse2-az2"]
+stage         = "foundation"
+web_min_tasks = 2

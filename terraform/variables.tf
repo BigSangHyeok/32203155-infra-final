@@ -33,6 +33,15 @@ variable "stage" {
     error_message = "Use foundation, migration or service."
   }
 }
+variable "web_min_tasks" {
+  description = "Web capacity floor. Use 2 normally or 3 for the pre-scaled course experiments."
+  type        = number
+  default     = 2
+  validation {
+    condition     = contains([2, 3], var.web_min_tasks)
+    error_message = "Use 2 for the baseline or 3 for the pre-scaled experiment."
+  }
+}
 variable "image_digest" {
   description = "Digest of the image pushed to this project's ECR repository."
   type        = string

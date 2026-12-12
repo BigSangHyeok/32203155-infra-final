@@ -1,11 +1,41 @@
 """Offline checks for arrival schedules and the grading boundaries."""
 import sys
+import threading
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from experiment_schedule import PROFILES, check
 from measurement_stats import p95, summarize
+from measure import Client, PRECONNECT, prepare_connections
+
+
+class ConnectionTest(unittest.TestCase):
+    def test_transport_control(self):
+        # Only sockets are opened. No setup requests may reach the test event.
+        client = Client(8080)
+        threads = set()
+
+        class Socket:
+            def settimeout(self, timeout):
+                pass
+
+        class Connection:
+            sock = None
+
+            def connect(self):
+                threads.add(threading.get_ident())
+                self.sock = Socket()
+
+        with patch("measure.http.client.HTTPConnection", side_effect=lambda *a, **k: Connection()):
+            with ThreadPoolExecutor(max_workers=PRECONNECT) as workers:
+                self.assertGreater(prepare_connections(client, workers), 0)
+                self.assertEqual(len(threads), PRECONNECT)
+            conn = client.connection(5)
+            self.assertIs(client.connection(5), conn)
+            self.assertEqual(client.local.connect_ms, 0)
 
 
 def clean():

@@ -29,3 +29,10 @@ for stage in foundation migration service; do
     terraform show -json "$saved" | python policy/test_rules.py | tee -a "$evidence/$stage.txt"
   fi
 done
+
+# Validate the second, pre-scaled configuration without contacting AWS.
+saved="$evidence/service-s2.tfplan"
+terraform plan -input=false -refresh=false -no-color -var-file=terraform.tfvars.example \
+  -var=stage=service -var=web_min_tasks=3 -var="image_digest=sha256:$(printf '%064d' 0)" \
+  -out="$saved" > "$saved.txt"
+terraform show -json "$saved" | python policy/check_plan.py | tee -a "$evidence/service.txt"

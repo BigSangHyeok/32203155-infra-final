@@ -24,6 +24,8 @@ from measurement_stats import summarize
 ROOT = Path(__file__).resolve().parents[1]
 CAPACITY = 1000
 SMOKE = Profile(5, 1)
+# A separate transport control. 50 requests/s x 0.224 s = 11.2 in flight.
+PRECONNECT = 12
 
 
 def utc():
@@ -51,7 +53,7 @@ class Client:
         self.tls = ssl.create_default_context()
         self.instances = {}
 
-    def send(self, path, token=None, data=None, timeout=5):
+    def connection(self, timeout):
         conn = getattr(self.local, "connection", None)
         # The setup thread can be idle for an entire round. Do not reuse a
         # long-idle socket or silently retry an ambiguous reservation.
@@ -67,6 +69,20 @@ class Client:
         conn.timeout = timeout
         if conn.sock:
             conn.sock.settimeout(timeout)
+        self.local.connect_ms = 0.0
+        if conn.sock is None:
+            started = time.perf_counter()
+            try:
+                conn.connect()
+            except (OSError, http.client.HTTPException):
+                conn.close()
+                raise
+            self.local.connect_ms = round((time.perf_counter() - started) * 1000, 3)
+            self.local.last_use = time.monotonic()
+        return conn
+
+    def send(self, path, token=None, data=None, timeout=5):
+        conn = self.connection(timeout)
         headers = {"Content-Type": "application/json"}
         if token:
             headers["Cookie"] = "session=" + token
@@ -113,7 +129,8 @@ class Client:
         path = "/api/events" if slot.operation == "list" else f"/api/events/{event}"
         if reserve:
             path += "/reserve"
-        code, headers, error, ok = 0, {}, "", False
+        code, headers, raw, error, ok = 0, {}, b"", "", False
+        self.local.connect_ms = 0.0
         before = time.perf_counter()
         try:
             code, headers, raw = self.send(path, tokens[slot.student - 1], {} if reserve else None)
@@ -142,7 +159,9 @@ class Client:
         cache = headers.get("X-Cache", "")
         return {"offset_ms": slot.offset_ms, "student": slot.student, "operation": slot.operation,
                 "start_ms": round((before - start) * 1000, 3), "end_ms": round((end - start) * 1000, 3),
-                "duration_ms": round((end - before) * 1000, 3), "status": code, "ok": ok,
+                "duration_ms": round((end - before) * 1000, 3), "connect_ms": self.local.connect_ms,
+                "response_bytes": len(raw),
+                "status": code, "ok": ok,
                 "error": error, "cache": cache if cache in ("HIT", "MISS") else "",
                 "instance": instance, "request_id": rid if re.fullmatch(r"[0-9a-f]{32}", rid) else ""}
 
@@ -200,15 +219,38 @@ def reconcile(client, event, tokens, rows):
             sum(counts) == len(actual) == CAPACITY - seats["remaining"]}
 
 
-def execute(client, name, profile, organizer, tokens, seats, folder):
+def prepare_connections(client, workers):
+    """Open sockets on distinct workers without sending HTTP requests."""
+    ready = threading.Barrier(PRECONNECT, timeout=10)
+
+    def connect_one():
+        try:
+            client.connection(5)
+            ready.wait()
+        except Exception:
+            ready.abort()
+            raise
+
+    started = time.perf_counter()
+    pending = []
+    for i in range(PRECONNECT):
+        wait_until(started + i * 0.02)
+        pending.append(workers.submit(connect_one))
+    for job in pending:
+        job.result()
+    return round((time.perf_counter() - started) * 1000, 3)
+
+
+def execute(client, name, profile, organizer, tokens, seats, folder, preconnect=False):
     slots = check(profile)
     event = client.create_event(organizer, CAPACITY)
     path = folder / name
     path.mkdir()
     requests = []
     aborted = False
-    print(f"Starting {name} ({len(slots)} scheduled requests) {utc().isoformat()}", flush=True)
     with ThreadPoolExecutor(max_workers=48) as workers:
+        preparation_ms = prepare_connections(client, workers) if preconnect else 0
+        print(f"Starting {name} ({len(slots)} scheduled requests) {utc().isoformat()}", flush=True)
         epoch = utc()
         start = time.perf_counter()
         for slot in slots:
@@ -227,6 +269,7 @@ def execute(client, name, profile, organizer, tokens, seats, folder):
         writer.writerows(rows)
     stats = summarize(rows, profile)
     stats.update(start_utc=epoch.isoformat(), profile=name, stopped=aborted, last_seat=seats,
+                 preconnected=PRECONNECT if preconnect else 0, preparation_ms=preparation_ms,
                  target="local" if client.port else "sydney")
     out = path / "summary.json"
     out.write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
@@ -245,11 +288,12 @@ def main():
     target = parser.add_mutually_exclusive_group(required=True)
     target.add_argument("--local", type=int, metavar="PORT")
     target.add_argument("--aws", action="store_true", help="Use this project's Terraform service_url")
-    parser.add_argument("profiles", nargs="+", choices=["smoke", *PROFILES])
+    profiles = dict(PROFILES, smoke=SMOKE, preconnect=PROFILES["peak"])
+    parser.add_argument("profiles", nargs="+", choices=profiles)
     args = parser.parse_args()
     if args.local is not None and not 1 <= args.local <= 65535:
         parser.error("Invalid local port")
-    runs = [(name, SMOKE if name == "smoke" else PROFILES[name]) for name in args.profiles]
+    runs = [(name, profiles[name]) for name in args.profiles]
     client = Client(args.local)
     if client.setup("/ready")[0].get("status") != "ready":
         raise RuntimeError("Service not ready")
@@ -273,7 +317,8 @@ def main():
                 client.setup(f"/api/events/{example}")
             wait_until(start + 30)
         execute(client, f"{i:02d}-{name}", profile, organizer,
-                tokens[:profile.seconds * profile.students_per_second], seats, folder)
+                tokens[:profile.seconds * profile.students_per_second], seats, folder,
+                preconnect=name == "preconnect")
 
 
 if __name__ == "__main__":

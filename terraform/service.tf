@@ -79,7 +79,7 @@ resource "aws_ecs_service" "web" {
   name                               = "${var.project}-web"
   cluster                            = aws_ecs_cluster.lab.id
   task_definition                    = aws_ecs_task_definition.task["web"].arn
-  desired_count                      = 2
+  desired_count                      = var.web_min_tasks
   launch_type                        = "FARGATE"
   platform_version                   = "1.4.0"
   availability_zone_rebalancing      = "ENABLED"
@@ -111,7 +111,7 @@ resource "aws_appautoscaling_target" "web" {
   service_namespace  = "ecs"
   resource_id        = "service/${aws_ecs_cluster.lab.name}/${aws_ecs_service.web[0].name}"
   scalable_dimension = "ecs:service:DesiredCount"
-  min_capacity       = 2
+  min_capacity       = var.web_min_tasks
   max_capacity       = 4
 }
 resource "aws_appautoscaling_policy" "cpu" {
