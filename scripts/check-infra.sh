@@ -36,3 +36,12 @@ terraform plan -input=false -refresh=false -no-color -var-file=terraform.tfvars.
   -var=stage=service -var=web_min_tasks=3 -var="image_digest=sha256:$(printf '%064d' 0)" \
   -out="$saved" > "$saved.txt"
 terraform show -json "$saved" | python policy/check_plan.py | tee -a "$evidence/service.txt"
+
+# S1 is opt-in. Run both capacities against fresh local state in CI only.
+for capacity in 2 3; do
+  saved="$evidence/service-s1-$capacity.tfplan"
+  terraform plan -input=false -refresh=false -no-color -var-file=terraform.tfvars.example \
+    -var=stage=service -var=s1_monitoring=true -var="web_min_tasks=$capacity" \
+    -var="image_digest=sha256:$(printf '%064d' 0)" -out="$saved" > "$saved.txt"
+  terraform show -json "$saved" | python policy/check_plan.py | tee -a "$evidence/service.txt"
+done

@@ -6,8 +6,18 @@ resource "aws_ecr_repository" "web" {
     scan_on_push = true
   }
 }
+resource "aws_cloudwatch_log_group" "performance" {
+  count             = var.s1_monitoring ? 1 : 0
+  name              = "/aws/ecs/containerinsights/${var.project}/performance"
+  retention_in_days = 1
+}
 resource "aws_ecs_cluster" "lab" {
   name = var.project
+  setting {
+    name  = "containerInsights"
+    value = var.s1_monitoring ? "enabled" : "disabled"
+  }
+  depends_on = [aws_cloudwatch_log_group.performance]
 }
 resource "aws_cloudwatch_log_group" "app" {
   name              = "/ecs/${var.project}"

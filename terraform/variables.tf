@@ -33,6 +33,11 @@ variable "stage" {
     error_message = "Use foundation, migration or service."
   }
 }
+variable "s1_monitoring" {
+  description = "Capture per-task CPU in a short-lived Container Insights log group for the S1 exercise."
+  type        = bool
+  default     = false
+}
 variable "web_min_tasks" {
   description = "Web capacity floor. Use 2 normally or 3 for the pre-scaled course experiments."
   type        = number
