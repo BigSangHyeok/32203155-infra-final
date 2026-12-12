@@ -55,7 +55,7 @@ class Client:
         conn = getattr(self.local, "connection", None)
         # The setup thread can be idle for an entire round. Do not reuse a
         # long-idle socket or silently retry an ambiguous reservation.
-        if conn and time.monotonic() - self.local.last_use > 10:
+        if conn and time.monotonic() - self.local.last_use > 1:
             conn.close()
         if not conn:
             if self.port:
@@ -75,6 +75,7 @@ class Client:
                          None if data is None else json.dumps(data), headers)
             response = conn.getresponse()
             raw = response.read()
+            self.local.last_use = time.monotonic()
             return response.status, response.headers, raw
         except (OSError, http.client.HTTPException):
             conn.close()
@@ -235,6 +236,8 @@ def execute(client, name, profile, organizer, tokens, seats, folder):
     print(json.dumps(stats), flush=True)
     if not stats["valid_schedule"] or not stats["audit"]["consistent"]:
         raise RuntimeError("Run stopped, incomplete schedule or bookings need review")
+    if profile == SMOKE and stats["success_pct"] != 100:
+        raise RuntimeError("Smoke test requires every request to succeed")
 
 
 def main():
