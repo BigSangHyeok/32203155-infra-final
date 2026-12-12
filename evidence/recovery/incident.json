@@ -1,0 +1,11 @@
+{
+  "declared_utc": "2026-12-12T10:25:41.088913Z",
+  "restore_utc": "2026-12-12T10:18:30Z",
+  "confirmed": 48,
+  "clock_samples": [
+    {
+      "observed_utc": "2026-12-12T10:25:41.088913Z",
+      "latest_utc": "2026-12-12T10:18:30Z"
+    }
+  ]
+}

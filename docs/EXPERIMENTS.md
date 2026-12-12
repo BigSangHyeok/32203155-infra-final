@@ -1,6 +1,6 @@
 # 단국티켓 실험 계획
 
-**2026-12-12 진행 상황** — 시드니에서 [기본 성능 시험 7회](../evidence/measurements/README.md), [S2 성장·증설·연결 비교 10회](../scenarios/S2.md), [S1 장애 주입 4회](../scenarios/S1.md)를 마쳤다. 별도 DB 복원은 다음 실험이다.
+**2026-12-12 진행 상황** — 시드니에서 [기본 성능 시험 7회](../evidence/measurements/README.md), [S2 성장·증설·연결 비교 10회](../scenarios/S2.md), [S1 장애 주입 4회](../scenarios/S1.md)를 마쳤다. [별도 DB 시점 복원](../evidence/recovery/README.md)에서 관측 RPO 7분 12.791초와 RTO 19분 51.797초를 기록했다.
 
 [기획 목표](REPORT.md#우선순위와-수치-목표) · [구성도](REPORT.md#전체-구성과-접근-경로) · [배포 절차](DEPLOY.md) · [부하 일정 생성기](../scripts/experiment_schedule.py)
 
@@ -168,6 +168,8 @@
 4. **검증** — 사전 예약 전체를 원장과 대조해 마지막으로 연속 보존된 확정 시각 C, 누락 예약 수, 중간 누락 여부를 기록한다. `/ready`, 로그인, 기존 내역 확인, 신규 예약 201, 재시도 200, 내역 한 건까지 성공한 시각을 R로 기록한다.
 5. **판정** — 관측 RPO는 D−C, 관측 RTO는 R−D다. D−L은 참고 지표로 따로 기록한다. RPO에는 10초 기록 간격의 오차가 있다. 누락 건수는 0건일 때도 명시하고, 중간 기록이 비거나 기준 예약이 없으면 정상 복구로 판정하지 않는다. RTO에는 승인 대기와 앱 연결·검증 시간을 포함하고 격리된 환경에서 잰 범위를 밝힌다.
 6. **제약과 정리** — 무료 플랜이 별도 RDS 생성을 거절하면 동일 버전의 격리된 PostgreSQL 16에서 `pg_dump`와 `pg_restore`로 논리 백업·복구를 실측한다. 이 결과는 로컬 복구로 명시하고 AWS 시점 복원은 미검증으로 둔다. 복구 증빙을 저장한 뒤 실습용 자원만 대상으로 삭제 plan을 검토한다.
+
+[실측 원장과 검증 로그](../evidence/recovery/README.md) · [복원 전후 대조표](../evidence/recovery/reconciliation.csv) · [검산 화면](../evidence/recovery/verification.png)
 
 ### 재현 절차와 판정 범위
 

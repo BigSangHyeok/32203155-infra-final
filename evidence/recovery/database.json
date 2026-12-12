@@ -1,0 +1,35 @@
+{
+  "utc": "2026-12-12 10:44:58.318061+00:00",
+  "db": {
+    "source": {
+      "DBInstanceStatus": "available",
+      "Engine": "postgres",
+      "EngineVersion": "16.13",
+      "DBInstanceClass": "db.t4g.micro",
+      "MultiAZ": true,
+      "StorageEncrypted": true,
+      "PubliclyAccessible": false,
+      "BackupRetentionPeriod": 1,
+      "AvailabilityZone": "ap-southeast-2a",
+      "SecondaryAvailabilityZone": "ap-southeast-2c",
+      "latest": "2026-12-12T10:38:32+00:00",
+      "created": "2026-12-12T09:49:14.742000+00:00"
+    },
+    "recovery": {
+      "DBInstanceStatus": "available",
+      "Engine": "postgres",
+      "EngineVersion": "16.13",
+      "DBInstanceClass": "db.t4g.micro",
+      "MultiAZ": true,
+      "StorageEncrypted": true,
+      "PubliclyAccessible": false,
+      "BackupRetentionPeriod": 1,
+      "AvailabilityZone": "ap-southeast-2c",
+      "SecondaryAvailabilityZone": null,
+      "latest": "2026-12-12T10:42:09+00:00",
+      "created": "2026-12-12T10:29:38.611000+00:00"
+    }
+  },
+  "different_db": true,
+  "distinct_groups": true
+}

@@ -61,7 +61,51 @@ def replay(folder):
     return calculate(rows, read("incident.json"), read("source.json"), read("probe.json"))
 
 
+def compare(rows, probe, incident):
+    present = set(probe["restored"])
+    point = when(incident["restore_utc"])
+    return [{"seq": str(row["seq"]), "confirmed_utc": row["confirmed_utc"],
+             "source_status": str(row["status"]),
+             "at_or_before_point": str(when(row["confirmed_utc"]) <= point),
+             "found_on_copy": str(row["seq"] in present)} for row in rows]
+
+
+def verify_evidence(folder):
+    import csv
+
+    def read(name):
+        return json.loads((folder/name).read_text(encoding="utf-8"))
+
+    result = replay(folder)
+    rows = [json.loads(line) for line in (folder/"ledger.jsonl").read_text(encoding="utf-8").splitlines()]
+    with (folder/"reconciliation.csv").open(encoding="utf-8", newline="") as stream:
+        require(list(csv.DictReader(stream)) == compare(rows, read("probe.json"), read("incident.json")),
+                "ledger comparison")
+    require(result == read("summary.json"), "summary mismatch")
+    # Compare independent CloudWatch app records, RDS event, and source readback.
+    codes = [row[2] for row in read("access.json")]
+    require(codes == [code for _, code in CHECKS], "application log")
+    after = read("after.json")
+    require(after["status"] == "ready" and after["remaining"] == read("source.json")["remaining"]
+            and after["original_reserved"] == len(rows)
+            and when(after["utc"]) > when(result["recovered_utc"]), "source unchanged")
+    db = read("database.json")
+    require(db["different_db"] and db["distinct_groups"], "isolated target")
+    for item in db["db"].values():
+        require(item["DBInstanceStatus"] == "available" and item["MultiAZ"] and item["StorageEncrypted"]
+                and not item["PubliclyAccessible"], "database status")
+    point = when(result["restore_utc"]).strftime("%Y-%m-%d %H:%M:%S")
+    require(any("restoration" in row["categories"] and point in row["description"]
+                for row in read("events.json")["recovery"]), "RDS restore event")
+    deployment = read("deployment.json")
+    require(deployment["probe"]["containers"][0]["exit"] == 0 and all(deployment["probe_checks"].values()),
+            "task execution")
+    plan, = (stage for stage in deployment["plans"] if stage["stage"] == "restore")
+    require((plan["added"], plan["changed"], plan["destroyed"]) == (9, 0, 0), "restore plan")
+    require(when(result["declared_utc"]) <= when(plan["apply_log_created_utc"])
+            < when(plan["apply_log_modified_utc"]) <= when(result["recovered_utc"]), "plan timeline")
+    return result
+
+
 if __name__ == "__main__":
-    result = replay(ROOT)
-    require(result == json.loads((ROOT/"summary.json").read_text(encoding="utf-8")), "summary mismatch")
-    print(json.dumps(result, indent=2))
+    print(json.dumps(verify_evidence(ROOT), indent=2))

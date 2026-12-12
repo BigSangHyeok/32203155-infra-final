@@ -1,0 +1,215 @@
+{
+  "region": "ap-southeast-2",
+  "profile": "dku-infra",
+  "instrumentation": "63347ba",
+  "image": "sha256:a1316ef0ff98e8d48b4ec4029a9c2f1966655d4542b151f0ef5e542ec3b81c00",
+  "plans": [
+    {
+      "stage": "foundation",
+      "sha256_prefix": "0C16AE00",
+      "added": 54,
+      "changed": 0,
+      "destroyed": 0,
+      "apply_log_created_utc": "2026-12-12T09:45:22.299361+00:00",
+      "apply_log_modified_utc": "2026-12-12T10:02:49.545428+00:00"
+    },
+    {
+      "stage": "migration",
+      "sha256_prefix": "87B50375",
+      "added": 1,
+      "changed": 0,
+      "destroyed": 0,
+      "apply_log_created_utc": "2026-12-12T10:13:30.191560+00:00",
+      "apply_log_modified_utc": "2026-12-12T10:13:38.241267+00:00"
+    },
+    {
+      "stage": "web",
+      "sha256_prefix": "40C01D00",
+      "added": 5,
+      "changed": 0,
+      "destroyed": 0,
+      "apply_log_created_utc": "2026-12-12T10:15:41.690787+00:00",
+      "apply_log_modified_utc": "2026-12-12T10:16:52.603113+00:00"
+    },
+    {
+      "stage": "restore",
+      "sha256_prefix": "0C1BD0E2",
+      "added": 9,
+      "changed": 0,
+      "destroyed": 0,
+      "apply_log_created_utc": "2026-12-12T10:26:34.792750+00:00",
+      "apply_log_modified_utc": "2026-12-12T10:44:52.483013+00:00"
+    },
+    {
+      "stage": "cleanup",
+      "sha256_prefix": "A790D8FA",
+      "added": 0,
+      "changed": 0,
+      "destroyed": 69,
+      "apply_log_created_utc": "2026-12-12T10:47:26.461241+00:00",
+      "apply_log_modified_utc": "2026-12-12T10:56:44.729421+00:00"
+    }
+  ],
+  "migration": {
+    "status": "STOPPED",
+    "started": "2026-12-12T10:14:07.805000+00:00",
+    "stopped": "2026-12-12T10:14:31.444000+00:00",
+    "containers": [
+      {
+        "image": "sha256:a1316ef0ff98e8d48b4ec4029a9c2f1966655d4542b151f0ef5e542ec3b81c00",
+        "status": "STOPPED",
+        "exit": 0
+      }
+    ]
+  },
+  "schema": {
+    "schema_v2": true,
+    "time_utc": "2026-12-12 10:14:08.495000+00:00"
+  },
+  "before": {
+    "db": {
+      "DBInstanceStatus": "available",
+      "MultiAZ": true,
+      "BackupRetentionPeriod": 1,
+      "StorageEncrypted": true,
+      "AvailabilityZone": "ap-southeast-2a",
+      "SecondaryAvailabilityZone": "ap-southeast-2c",
+      "EngineVersion": "16.13"
+    },
+    "web": {
+      "status": "ACTIVE",
+      "runningCount": 2,
+      "pendingCount": 0,
+      "desiredCount": 2
+    },
+    "web_tasks": [
+      {
+        "az": "ap-southeast-2a",
+        "status": "RUNNING",
+        "image": "sha256:a1316ef0ff98e8d48b4ec4029a9c2f1966655d4542b151f0ef5e542ec3b81c00"
+      },
+      {
+        "az": "ap-southeast-2c",
+        "status": "RUNNING",
+        "image": "sha256:a1316ef0ff98e8d48b4ec4029a9c2f1966655d4542b151f0ef5e542ec3b81c00"
+      }
+    ],
+    "targets": [
+      "healthy",
+      "healthy"
+    ],
+    "capacity": [
+      {
+        "minimum": 2,
+        "maximum": 4
+      }
+    ],
+    "checked_utc": "2026-12-12 10:17:02.286428+00:00"
+  },
+  "probe_checks": {
+    "image": true,
+    "command": true,
+    "isolated": true,
+    "tls": true,
+    "user": true,
+    "run": true,
+    "available": true
+  },
+  "probe": {
+    "status": "STOPPED",
+    "started": "2026-12-12T10:45:31.343000+00:00",
+    "stopped": "2026-12-12T10:45:56.405000+00:00",
+    "containers": [
+      {
+        "image": "sha256:a1316ef0ff98e8d48b4ec4029a9c2f1966655d4542b151f0ef5e542ec3b81c00",
+        "status": "STOPPED",
+        "exit": 0
+      }
+    ]
+  },
+  "source_after": {
+    "db": {
+      "DBInstanceStatus": "available",
+      "MultiAZ": true,
+      "BackupRetentionPeriod": 1,
+      "StorageEncrypted": true,
+      "AvailabilityZone": "ap-southeast-2a",
+      "SecondaryAvailabilityZone": "ap-southeast-2c",
+      "EngineVersion": "16.13"
+    },
+    "web": {
+      "status": "ACTIVE",
+      "runningCount": 2,
+      "pendingCount": 0,
+      "desiredCount": 2
+    },
+    "web_tasks": [
+      {
+        "az": "ap-southeast-2a",
+        "status": "RUNNING",
+        "image": "sha256:a1316ef0ff98e8d48b4ec4029a9c2f1966655d4542b151f0ef5e542ec3b81c00"
+      },
+      {
+        "az": "ap-southeast-2c",
+        "status": "RUNNING",
+        "image": "sha256:a1316ef0ff98e8d48b4ec4029a9c2f1966655d4542b151f0ef5e542ec3b81c00"
+      }
+    ],
+    "targets": [
+      "healthy",
+      "healthy"
+    ],
+    "capacity": [
+      {
+        "minimum": 2,
+        "maximum": 4
+      }
+    ],
+    "checked_utc": "2026-12-12 10:46:18.481205+00:00"
+  },
+  "cleanup": {
+    "service_state_resources": 0,
+    "inventory": {
+      "vpc": 0,
+      "rds": 0,
+      "alb": 0,
+      "ecs": 0,
+      "api": 0,
+      "ecr": 0,
+      "lab_budget": 0,
+      "state_bucket": 1,
+      "log_groups": 0,
+      "performance": 0,
+      "alarms": 0,
+      "vpc_endpoints": 0,
+      "plan": [
+        "FREE",
+        "ACTIVE"
+      ]
+    },
+    "snapshot_checks": [
+      {
+        "checked_utc": "2026-12-12 10:57:26.496780+00:00",
+        "snapshots": [
+          {
+            "alias": "source",
+            "status": "available",
+            "created": "2026-12-12T09:57:31.332000+00:00",
+            "encrypted": true
+          }
+        ]
+      },
+      {
+        "checked_utc": "2026-12-12 11:01:41.670941+00:00",
+        "snapshots": []
+      }
+    ],
+    "additional_inventory": {
+      "checked_utc": "2026-12-12 11:01:55.386607+00:00",
+      "lab_automated_snapshots": 0,
+      "lab_automated_backups": 0,
+      "security_groups": 0,
+      "subnets": 0
+    }
+  }
+}

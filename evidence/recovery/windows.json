@@ -1,0 +1,62 @@
+{
+  "initial": {
+    "utc": "2026-12-12 10:01:41.720108+00:00",
+    "status": "available",
+    "retention": 1,
+    "latest": "2026-12-12T09:58:29+00:00",
+    "snapshots": [
+      {
+        "created": "2026-12-12T09:57:31.332000+00:00",
+        "status": "available",
+        "encrypted": true
+      }
+    ],
+    "windows": [
+      {
+        "status": "active",
+        "earliest": "2026-12-12T09:57:31.332000+00:00",
+        "latest": "2026-12-12T09:58:29+00:00"
+      }
+    ]
+  },
+  "pre_trial": {
+    "utc": "2026-12-12 10:17:09.174435+00:00",
+    "status": "available",
+    "retention": 1,
+    "latest": "2026-12-12T10:13:30+00:00",
+    "snapshots": [
+      {
+        "created": "2026-12-12T09:57:31.332000+00:00",
+        "status": "available",
+        "encrypted": true
+      }
+    ],
+    "windows": [
+      {
+        "status": "active",
+        "earliest": "2026-12-12T09:57:31.332000+00:00",
+        "latest": "2026-12-12T10:13:30+00:00"
+      }
+    ]
+  },
+  "post_incident": {
+    "utc": "2026-12-12 10:26:33.706290+00:00",
+    "status": "available",
+    "retention": 1,
+    "latest": "2026-12-12T10:23:31+00:00",
+    "snapshots": [
+      {
+        "created": "2026-12-12T09:57:31.332000+00:00",
+        "status": "available",
+        "encrypted": true
+      }
+    ],
+    "windows": [
+      {
+        "status": "active",
+        "earliest": "2026-12-12T09:57:31.332000+00:00",
+        "latest": "2026-12-12T10:23:31+00:00"
+      }
+    ]
+  }
+}

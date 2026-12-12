@@ -1,0 +1,15 @@
+{
+  "declared_utc": "2026-12-12T10:25:41.088913Z",
+  "restore_utc": "2026-12-12T10:18:30Z",
+  "last_contiguous_utc": "2026-12-12T10:18:28.298392Z",
+  "recovered_utc": "2026-12-12T10:45:32.885810+00:00",
+  "source": 48,
+  "restored": 5,
+  "missing": 43,
+  "gaps": 0,
+  "backup_lag_seconds": 431.089,
+  "rpo_seconds": 432.791,
+  "rto_seconds": 1191.797,
+  "rpo_met": true,
+  "rto_met": true
+}

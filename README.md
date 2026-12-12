@@ -38,4 +38,6 @@ XML 파일을 내려받아 [draw.io](https://app.diagrams.net/)의 **File → Op
 
 [S1 장애 실험](scenarios/S1.md)에서 웹 태스크 하나를 네 차례 중단했다. 기존 서버가 조회와 예약을 처리한 시간은 대상 이탈 후 0.558~2.452초였다. 예약 720건의 유실과 중복은 없었고, 상세 조회 1건에서 502가 발생했다. [복구 시간 비교](evidence/s1/timeline.svg) · [측정 자료와 검산](evidence/s1/README.md)
 
-[AWS 화면과 측정 결과](evidence/measurements/README.md) · [실험 방법과 복구 계획](docs/EXPERIMENTS.md)
+[백업·복구 실험](evidence/recovery/README.md)에서 RDS를 별도 DB로 시점 복원했다. **관측 RPO 7분 12.791초, RTO 19분 51.797초**로 각각 목표 10분과 60분을 충족했다. 원본 48건 중 복원 시점까지의 5건이 모두 보존됐고 이후 확정된 43건은 복원본에 없었다. 기존 예약 확인과 신규 신청·재시도까지 격리된 앱에서 검증했다.
+
+[AWS 화면과 측정 결과](evidence/measurements/README.md) · [실험 방법](docs/EXPERIMENTS.md) · [복구 검산 화면](evidence/recovery/verification.png)
