@@ -1,5 +1,7 @@
 # 단국대학교 캠퍼스 행사 예약
 
+**공개 저장소** · <https://github.com/BigSangHyeok/32203155-infra-final>
+
 [최종 보고서 PDF](docs/REPORT.pdf) · [Markdown 원고](docs/REPORT.md) · [실험 증빙](evidence/README.md) · [AI 활용 기록](ai-log.md)
 
 ## 소개
@@ -46,7 +48,7 @@ Ubuntu에서 Terraform 1.11.4와 TFLint 0.55.1로 `bash scripts/check-infra.sh`�
 
 시드니에서 서비스 자원 60건을 삭제한 뒤 빈 상태에서 재생성했다. 두 배포 모두 HTTPS에서 학생 가입·예약·내역 조회에 성공했고, 두 AZ의 웹 태스크가 정상 응답했다. [두 배포의 실행 기록과 화면](evidence/build/aws-live.md) · [재현 방법](docs/DEPLOY.md) · [push 검사](https://github.com/BigSangHyeok/32203155-infra-final/actions/workflows/ci.yml)
 
-[보안·DevSecOps 점검](evidence/security/README.md)에서 접근 경로와 역할별 권한, TFLint·plan 검사, 시크릿 스캔과 [라이선스](THIRD_PARTY.md)를 확인할 수 있다. [공개 저장소](https://github.com/BigSangHyeok/32203155-infra-final)
+[보안·DevSecOps 점검](evidence/security/README.md)에서 접근 경로와 역할별 권한, TFLint·plan 검사, 시크릿 스캔과 [라이선스](THIRD_PARTY.md)를 확인할 수 있다.
 
 ## 기본 성능
 
