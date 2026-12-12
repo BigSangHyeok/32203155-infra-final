@@ -45,7 +45,11 @@ jobs:
         with:
           python-version: '3.12'
       - name: Build deployable image
-        run: docker build -t campus-web:check app
+        run: |
+          docker build -t campus-web:check app
+          docker create --name campus-assets campus-web:check
+          docker cp campus-assets:/srv/dist app/dist
+          docker rm campus-assets
       - name: Check migrations and concurrent reservations on PostgreSQL
         run: |
           python -m pip install -r app/requirements.txt

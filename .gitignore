@@ -27,6 +27,7 @@ kubeconfig
 
 # Installed dependencies and submission archives
 node_modules/
+app/dist/
 .venv/
 __pycache__/
 /32203155_이상혁_최종과제.zip

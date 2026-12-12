@@ -16,7 +16,10 @@ def migrate():
         if not db.execute("SELECT 1 FROM schema_versions WHERE version=1").fetchone():
             db.execute(Path(__file__).with_name("schema.sql").read_text(encoding="utf-8"))
             db.execute("INSERT INTO schema_versions VALUES (1)")
-    print("Schema version 1 ready", flush=True)
+        if not db.execute("SELECT 1 FROM schema_versions WHERE version=2").fetchone():
+            db.execute("ALTER TABLE events ADD COLUMN IF NOT EXISTS venue text NOT NULL DEFAULT ''")
+            db.execute("INSERT INTO schema_versions VALUES (2)")
+    print("Schema version 2 ready", flush=True)
 
 
 if __name__ == "__main__":
