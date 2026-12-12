@@ -28,6 +28,16 @@ XML 파일을 내려받아 [draw.io](https://app.diagrams.net/)의 **File → Op
 
 ## 구축과 검증
 
+**AWS 자격 증명 없이 확인하기** — 제출본을 새 폴더에 풀고 저장소 루트에서 실행한다. 검산은 Python 3.12만 있으면 된다.
+
+```sh
+python tests/test_architecture.py
+python scripts/verify_experiments.py
+python scripts/monthly_cost.py --check
+```
+
+Ubuntu에서 Terraform 1.11.4와 TFLint 0.55.1로 `bash scripts/check-infra.sh`를 실행하면 7개 plan을 검사한다. Docker가 있으면 `bash scripts/check-service.sh`로 임시 PostgreSQL 16과 앱을 띄워 예약을 시험한다. [준비물과 명령](docs/DEPLOY.md#1-aws-자격-증명-없이-다시-검사하기) · [구성도와 배포 이력 대조](evidence/build/reproduction.md)
+
 시드니에서 서비스 자원 60건을 삭제한 뒤 빈 상태에서 재생성했다. 두 배포 모두 HTTPS에서 학생 가입·예약·내역 조회에 성공했고, 두 AZ의 웹 태스크가 정상 응답했다. [두 배포의 실행 기록과 화면](evidence/build/aws-live.md) · [재현 방법](docs/DEPLOY.md) · [push 검사](https://github.com/BigSangHyeok/32203155-infra-final/actions/workflows/ci.yml)
 
 [보안·DevSecOps 점검](evidence/security/README.md)에서 접근 경로와 역할별 권한, TFLint·plan 검사, 시크릿 스캔과 [라이선스](THIRD_PARTY.md)를 확인할 수 있다. [공개 저장소](https://github.com/BigSangHyeok/32203155-infra-final)

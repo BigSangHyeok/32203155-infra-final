@@ -1,0 +1,77 @@
+2026-12-12  |  GitHub Actions  |  Infrastructure checks  |  085e817
+https://github.com/BigSangHyeok/32203155-infra-final/actions/runs/48973931118
+Selected output lines with timestamps removed. Only selected fields from the smoke JSON are included.
+
+[terraform / 150630860800]
+Success! The configuration is valid.
+Success! The configuration is valid.
+TFLint version 0.55.1
+PASS: tflint completed with 0 findings.
+Plan: 54 to add, 0 to change, 0 to destroy.
+PASS P1 private encrypted DB / P2 Multi-AZ backup / P3 private ingress and tasks / P4 scaling limits
+Plan: 55 to add, 0 to change, 0 to destroy.
+PASS P1 private encrypted DB / P2 Multi-AZ backup / P3 private ingress and tasks / P4 scaling limits
+Plan: 60 to add, 0 to change, 0 to destroy.
+PASS P1 private encrypted DB / P2 Multi-AZ backup / P3 private ingress and tasks / P4 scaling limits
+PASS P1: rejected aws_db_instance.publicly_accessible=True
+PASS P1: rejected aws_db_instance.storage_encrypted=False
+PASS P2: rejected aws_db_instance.multi_az=False
+PASS P2: rejected aws_db_instance.backup_retention_period=0
+PASS P3: rejected aws_lb.internal=False
+PASS P3: rejected aws_ecs_service.network_configuration=[{'assign_public_ip': True}]
+PASS P4: rejected aws_appautoscaling_target.max_capacity=20
+PASS P2: boolean and string inputs enforce 1 day in the free lab and 7 days otherwise
+PASS missing values: unrelated object accepted, missing DB controls rejected by P1 and P2
+PASS baseline: three ECS trust policies, four TCP ingress rules, private subnets
+PASS rejected: Unexpected ECS trust
+PASS rejected: Unexpected ingress scope
+PASS P1 private encrypted DB / P2 Multi-AZ backup / P3 private ingress and tasks / P4 scaling limits
+PASS fixed recovery point, distinct target, isolated additions and no replacement
+PASS P1 private encrypted DB / P2 Multi-AZ backup / P3 private ingress and tasks / P4 scaling limits
+PASS P1 private encrypted DB / P2 Multi-AZ backup / P3 private ingress and tasks / P4 scaling limits
+PASS P1 private encrypted DB / P2 Multi-AZ backup / P3 private ingress and tasks / P4 scaling limits
+PASS draw.io: three pages, node references and expected request/release paths
+PASS archived AWS checks: 12 observations, two AZs, one image digest, four cleanups
+PASS service: 60 creates, min=2, max=4, CPU=60%, insights=False
+PASS service-s2: 60 creates, min=3, max=4, CPU=60%, insights=False
+PASS service-s1-2: 61 creates, min=2, max=4, CPU=60%, insights=True
+PASS service-s1-3: 61 creates, min=3, max=4, CPU=60%, insights=True
+PASS service-recovery: 69 creates, min=2, max=4, CPU=60%, insights=False
+PASS release fixture: private logs, review ID, SHA-256 and changed-plan rejection
+
+[booking / 150630861067]
+Ran 6 tests in 0.286s
+Ran 1 test in 0.102s
+Ran 4 tests in 0.008s
+PASS Sydney monthly costs: 20 prices, 4 scenarios
+Ran 5 tests in 0.012s
+Ran 5 tests in 0.003s
+T1 within 30 s from exit: 4/4
+T1 within 30 s from stop: 2/4
+Recovery (separate ledger) 5 of 48 RPO (s) 432.791 RTO (s) 1191.797
+Timed runs 21 successful / sent 43799 / 43800 confirmed 8760
+PASS all trial rows match evidence/sli.csv
+Schema version 2 ready
+Schema version 2 ready
+PASS booking SQL grants: reserve allowed, organizer assignment and reservation deletion denied
+PASS access: anonymous 401, other department 403, cookie flags and session revocation
+PASS service: web, auth, organizer CRUD (create/update), cache, permissions, last seat, retry and isolation
+PASS /ready on attempt 2
+PASS React rendered the sample event
+PASS service image, two migrations, PostgreSQL 16 and 25 requests
+
+[smoke / selected fields]
+{
+  "sent": 25,
+  "read_ok": 20,
+  "reserve_ok": 5,
+  "success_pct": 100,
+  "audit": {
+    "confirmed": 5,
+    "lost": 0,
+    "unacknowledged": 0,
+    "duplicate": 0,
+    "remaining": 995,
+    "consistent": true
+  }
+}

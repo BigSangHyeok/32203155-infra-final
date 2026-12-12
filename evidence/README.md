@@ -1,6 +1,6 @@
 # 단국티켓 실험 증빙
 
-[목표와 달성 여부](../docs/REPORT.md#sli와-slo-종합-판정) · [측정 방법](../docs/EXPERIMENTS.md) · [회차별 지표](sli.csv) · [AI 제안 검증](ai-verification.md)
+[구축과 재생성 검증](build/reproduction.md) · [목표와 달성 여부](../docs/REPORT.md#sli와-slo-종합-판정) · [측정 방법](../docs/EXPERIMENTS.md) · [회차별 지표](sli.csv) · [AI 제안 검증](ai-verification.md)
 
 ## 결과를 확인하는 순서
 

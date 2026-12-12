@@ -1,5 +1,6 @@
 """Check draw.io topology and recorded deployments, optionally with the seven offline plans."""
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -117,6 +118,8 @@ def offline_plans(folder):
         require(request_path_matches(values), name + ": request path or health checks")
         print(f"PASS {name}: {count} creates, min={minimum}, max=4, CPU=60%, insights={insights}")
     service = plans["service"]
+    addresses = "".join(address + "\n" for address in sorted(service))
+    print("Service resource addresses SHA-256:", hashlib.sha256(addresses.encode()).hexdigest())
     require(plans["foundation"] < plans["migration"] < service < plans["service-recovery"], "Stage order")
     require(plans["migration"] - plans["foundation"] == {'aws_ecs_task_definition.task["migration"]'},
             "Migration must add only its task definition")
