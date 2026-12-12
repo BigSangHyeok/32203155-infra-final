@@ -1,0 +1,29 @@
+{
+  "data": [
+    {
+      "utc": "2026-12-12T09:10:47.219000+00:00",
+      "previous": "ALARM",
+      "observed": "OK"
+    },
+    {
+      "utc": "2026-12-12T09:09:47.218000+00:00",
+      "previous": "OK",
+      "observed": "ALARM"
+    },
+    {
+      "utc": "2026-12-12T09:05:47.219000+00:00",
+      "previous": "INSUFFICIENT_DATA",
+      "observed": "OK"
+    }
+  ],
+  "config": {
+    "StateValue": "OK",
+    "MetricName": "HealthyHostCount",
+    "Statistic": "Minimum",
+    "Period": 60,
+    "EvaluationPeriods": 1,
+    "Threshold": 2,
+    "ComparisonOperator": "LessThanThreshold",
+    "TreatMissingData": "missing"
+  }
+}

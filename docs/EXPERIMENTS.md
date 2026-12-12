@@ -1,6 +1,6 @@
 # 단국티켓 실험 계획
 
-**2026-12-12 진행 상황** — 시드니에서 [기본 성능 시험 7회](../evidence/measurements/README.md)와 [S2 성장·증설·연결 비교 10회](../scenarios/S2.md)를 마쳤다. S1 장애 주입과 별도 DB 복원은 다음 실험이다.
+**2026-12-12 진행 상황** — 시드니에서 [기본 성능 시험 7회](../evidence/measurements/README.md), [S2 성장·증설·연결 비교 10회](../scenarios/S2.md), [S1 장애 주입 4회](../scenarios/S1.md)를 마쳤다. 별도 DB 복원은 다음 실험이다.
 
 [기획 목표](REPORT.md#우선순위와-수치-목표) · [구성도](REPORT.md#전체-구성과-접근-경로) · [배포 절차](DEPLOY.md) · [부하 일정 생성기](../scripts/experiment_schedule.py)
 
@@ -96,6 +96,8 @@
 
 ### S1 실행 절차
 
+이미 수집한 [S1 표본](../evidence/s1/README.md)은 `python scripts/s1_report.py --detail`로 오프라인에서 검산할 수 있다. 아래 절차는 AWS에서 실제로 다시 시험할 때 사용한다.
+
 1. 시드니 과제용 각 단계의 Terraform plan에 `-var=s1_monitoring=true`를 지정한다. [Container Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Container-Insights-reference-performance-logs-ECS.html)의 태스크별 성능 로그 그룹을 1일 보관하고 실험 후 삭제할 수 있도록 Terraform이 관리한다. 기본 설정은 꺼져 있다. 모니터링 비용이 추가될 수 있다.
 2. 정상 태스크가 2개이고 운영자가 중단 범위를 확인한 실습 환경에서만 [실험 도구](../scripts/s1_run.py)를 실행한다. Python 3.12, boto3 및 해당 배포에 연결된 Terraform과 AWS 프로필이 필요하다. 도구는 과제용 API 주소·리전·이미지·태스크·최소 및 최대 용량·정상 대상을 대조한다. 같은 학생의 별도 사전 예약과 세션을 모든 기존 태스크가 인식해야 진행한다.
 
@@ -111,6 +113,7 @@
    ```
 
 5. 이탈 전 마지막 정상 관측과 T0 사이가 관측 오차 구간이다. 발송 예정 시각을 기준으로 1초씩 묶고 T0 이후 실제로 시작한 요청만 남긴다. 남은 기존 태스크 집단이 처리한 조회와 신규 예약이 모두 성공한 구간이 세 번 연속일 때 첫 구간의 첫 조회·첫 예약 중 늦은 완료 시각을 T1으로 기록한다. 사용자 복구 시간은 [집계 코드](../scripts/s1_stats.py)로 계산한다. AWS 태스크 ID와 요청 ID는 로컬 `.evidence-work`에만 보관한다.
+6. 증빙을 확보하고 승인된 삭제 plan을 적용한 뒤 서비스 상태와 AWS를 각각 확인한다. 이번 실험은 클러스터가 삭제된 뒤에도 늦게 도착한 성능 기록과 함께 로그 그룹이 다시 나타났다. `/aws/ecs/containerinsights/dku-events/performance`의 생성 시각과 마지막 기록을 확인하고, 잔여 자원이 있으면 별도 plan으로 처리한다. [최종 확인 결과](../evidence/s1/deployment.json)
 
 ## 6. S2 성장 — 학과 공지가 전교 공지로 확대
 

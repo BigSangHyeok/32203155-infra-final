@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" role="img" aria-labelledby="title desc">
+<title id="title">웹 태스크 한 개 중단 후 요청 처리와 대체 태스크 편입 시간</title>
+<desc id="desc">왼쪽은 대상 이탈 후 생존 서버가 조회와 예약에 성공하기까지, 오른쪽은 중단 요청부터 새 서버가 정상화되기까지의 초 단위 시간이다. 축의 범위가 다르다.</desc>
+<rect width="1100" height="620" rx="16" fill="#f5f8fc"/>
+<g font-family="Pretendard, Noto Sans KR, Malgun Gothic, sans-serif">
+<text x="40" y="44" font-size="14" font-weight="700" fill="#315983" text-anchor="start">S1    /    단국티켓     +     시드니    ·    5 RPS    ·    회당 180초</text>
+<text x="40" y="91" font-size="29" font-weight="700" fill="#162f50" text-anchor="start">웹 태스크 1개를 중단한 뒤, 예약은 언제 다시 확인됐나</text>
+<rect x="28" y="122" width="1044.00" height="380" rx="14" fill="white"/>
+<rect x="548" y="156" width="1.00" height="320" rx="5" fill="#e4eaf0"/>
+<text x="50" y="168" font-size="22" font-weight="700" fill="#162f50" text-anchor="start">사용자 요청 처리</text>
+<text x="50" y="197" font-size="15" font-weight="400" fill="#485e76" text-anchor="start">대상 이탈 관측 → 생존 서버의 조회와 예약 성공</text>
+<rect x="144" y="228" width="1.00" height="194" rx="5" fill="#e5ebf2"/>
+<text x="144" y="448" font-size="13" font-weight="400" fill="#516984" text-anchor="middle">0초</text>
+<rect x="218" y="228" width="1.00" height="194" rx="5" fill="#e5ebf2"/>
+<text x="218" y="448" font-size="13" font-weight="400" fill="#516984" text-anchor="middle">1초</text>
+<rect x="292" y="228" width="1.00" height="194" rx="5" fill="#e5ebf2"/>
+<text x="292" y="448" font-size="13" font-weight="400" fill="#516984" text-anchor="middle">2초</text>
+<rect x="366" y="228" width="1.00" height="194" rx="5" fill="#e5ebf2"/>
+<text x="366" y="448" font-size="13" font-weight="400" fill="#516984" text-anchor="middle">3초</text>
+<rect x="440" y="228" width="1.00" height="194" rx="5" fill="#e5ebf2"/>
+<text x="440" y="448" font-size="13" font-weight="400" fill="#516984" text-anchor="middle">4초</text>
+<text x="50" y="258" font-size="15" font-weight="600" fill="#162f50" text-anchor="start">2개 · 1회</text>
+<rect x="144" y="243" width="181.44" height="20" rx="4" fill="#106b68"/>
+<text x="334.44" y="258" font-size="15" font-weight="700" fill="#106b68" text-anchor="start">2.452</text>
+<text x="50" y="306" font-size="15" font-weight="600" fill="#162f50" text-anchor="start">2개 · 2회</text>
+<rect x="144" y="291" width="41.32" height="20" rx="4" fill="#106b68"/>
+<text x="194.32" y="306" font-size="15" font-weight="700" fill="#106b68" text-anchor="start">0.558</text>
+<text x="50" y="354" font-size="15" font-weight="600" fill="#162f50" text-anchor="start">3개 · 1회</text>
+<rect x="144" y="339" width="83.40" height="20" rx="4" fill="#22988b"/>
+<text x="236.4" y="354" font-size="15" font-weight="700" fill="#106b68" text-anchor="start">1.127</text>
+<text x="50" y="402" font-size="15" font-weight="600" fill="#162f50" text-anchor="start">3개 · 2회</text>
+<rect x="144" y="387" width="85.65" height="20" rx="4" fill="#22988b"/>
+<text x="238.65" y="402" font-size="15" font-weight="700" fill="#106b68" text-anchor="start">1.157</text>
+<text x="50" y="480" font-size="14" font-weight="400" fill="#405773" text-anchor="start">목표 30초 이내  ·  3초 연속 성공 구간의 첫 결과</text>
+<text x="575" y="168" font-size="22" font-weight="700" fill="#162f50" text-anchor="start">정상 대상 수 복구</text>
+<text x="575" y="197" font-size="15" font-weight="400" fill="#485e76" text-anchor="start">중단 요청 → 대체 태스크가 정상 대상에 편입</text>
+<rect x="669" y="228" width="1.00" height="194" rx="5" fill="#e5ebf2"/>
+<text x="669" y="448" font-size="13" font-weight="400" fill="#516984" text-anchor="middle">0초</text>
+<rect x="743" y="228" width="1.00" height="194" rx="5" fill="#e5ebf2"/>
+<text x="743" y="448" font-size="13" font-weight="400" fill="#516984" text-anchor="middle">20초</text>
+<rect x="817" y="228" width="1.00" height="194" rx="5" fill="#e5ebf2"/>
+<text x="817" y="448" font-size="13" font-weight="400" fill="#516984" text-anchor="middle">40초</text>
+<rect x="891" y="228" width="1.00" height="194" rx="5" fill="#e5ebf2"/>
+<text x="891" y="448" font-size="13" font-weight="400" fill="#516984" text-anchor="middle">60초</text>
+<rect x="965" y="228" width="1.00" height="194" rx="5" fill="#e5ebf2"/>
+<text x="965" y="448" font-size="13" font-weight="400" fill="#516984" text-anchor="middle">80초</text>
+<text x="575" y="258" font-size="15" font-weight="600" fill="#162f50" text-anchor="start">2개 · 1회</text>
+<rect x="669" y="243" width="238.98" height="20" rx="4" fill="#3663b0"/>
+<text x="916.98" y="258" font-size="15" font-weight="700" fill="#3663b0" text-anchor="start">64.589</text>
+<text x="575" y="306" font-size="15" font-weight="600" fill="#162f50" text-anchor="start">2개 · 2회</text>
+<rect x="669" y="291" width="190.17" height="20" rx="4" fill="#3663b0"/>
+<text x="868.17" y="306" font-size="15" font-weight="700" fill="#3663b0" text-anchor="start">51.398</text>
+<text x="575" y="354" font-size="15" font-weight="600" fill="#162f50" text-anchor="start">3개 · 1회</text>
+<rect x="669" y="339" width="159.23" height="20" rx="4" fill="#6793dd"/>
+<text x="837.23" y="354" font-size="15" font-weight="700" fill="#3663b0" text-anchor="start">43.034</text>
+<text x="575" y="402" font-size="15" font-weight="600" fill="#162f50" text-anchor="start">3개 · 2회</text>
+<rect x="669" y="387" width="266.53" height="20" rx="4" fill="#6793dd"/>
+<text x="944.53" y="402" font-size="15" font-weight="700" fill="#3663b0" text-anchor="start">72.036</text>
+<text x="575" y="480" font-size="14" font-weight="400" fill="#405773" text-anchor="start">대체 태스크 편입까지 기존 서버가 요청을 처리</text>
+<text x="40" y="542" font-size="15" font-weight="700" fill="#305784" text-anchor="start">관측 방법</text>
+<text x="143" y="542" font-size="15" font-weight="400" fill="#394f66" text-anchor="start">ALB 상태를 약 1초마다 조회했다. 두 그래프는 측정 시작점과 가로축 눈금이 다르다.</text>
+<text x="143" y="574" font-size="15" font-weight="400" fill="#394f66" text-anchor="start">왼쪽 값은 조회와 예약 응답으로 정상 처리를 확인한 시간이다. 그동안 접속이 끊겼다는 뜻은 아니다.</text>
+</g></svg>

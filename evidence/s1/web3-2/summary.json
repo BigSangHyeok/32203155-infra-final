@@ -1,0 +1,82 @@
+{
+  "request_ms": 60000.426,
+  "accepted_ms": 60935.418,
+  "t0_ms": 101857.195,
+  "t1_ms": 103014.569,
+  "last_healthy_ms": 100824.044,
+  "observation_gap_ms": 1033.151,
+  "poll_interval_ms": 1001.302,
+  "recovery_ms": 1157.374,
+  "request_to_success_ms": 43014.143,
+  "replacement_ms": 132036.518,
+  "request_to_replacement_ms": 72036.092,
+  "min_healthy": 2,
+  "before": {
+    "sent": 510,
+    "success": 510,
+    "confirmed": 102,
+    "get_p95_ms": 207.762,
+    "post_p95_ms": 217.225,
+    "errors_5xx_timeout": 0,
+    "instances": {
+      "A": 172,
+      "C": 170,
+      "B": 168
+    }
+  },
+  "after": {
+    "sent": 390,
+    "success": 389,
+    "confirmed": 78,
+    "get_p95_ms": 206.693,
+    "post_p95_ms": 236.436,
+    "errors_5xx_timeout": 1,
+    "instances": {
+      "B": 155,
+      "C": 154,
+      "A": 1,
+      "R": 79,
+      "unknown": 1
+    }
+  },
+  "during": {
+    "sent": 151,
+    "success": 151,
+    "confirmed": 30,
+    "get_p95_ms": 204.419,
+    "post_p95_ms": 214.41,
+    "errors_5xx_timeout": 0,
+    "instances": {
+      "B": 75,
+      "C": 75,
+      "A": 1
+    }
+  },
+  "all": {
+    "sent": 900,
+    "success": 899,
+    "confirmed": 180,
+    "get_p95_ms": 207.623,
+    "post_p95_ms": 218.431,
+    "errors_5xx_timeout": 1,
+    "instances": {
+      "A": 173,
+      "C": 324,
+      "B": 323,
+      "R": 79,
+      "unknown": 1
+    }
+  },
+  "audit": {
+    "before_request": 59,
+    "before_exit": 101,
+    "lost_pre": 0,
+    "lost": 0,
+    "unacknowledged": 0,
+    "duplicate": 0,
+    "confirmed": 180,
+    "remaining": 820,
+    "consistent": true
+  },
+  "passed": true
+}

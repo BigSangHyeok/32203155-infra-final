@@ -50,6 +50,7 @@ jobs:
           python tests/test_baseline.py -v
           python scripts/s2_report.py
           python tests/test_s1.py -v
+          python scripts/s1_report.py
       - name: Build deployable image
         run: |
           docker build -t campus-web:check app

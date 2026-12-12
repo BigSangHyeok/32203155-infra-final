@@ -1,0 +1,21 @@
+{
+  "status": "Complete",
+  "rows": [
+    {
+      "method": "POST",
+      "status": "201",
+      "requests": "180",
+      "p95_ms": "14.1353",
+      "mean_ms": "9.233",
+      "max_ms": "49.29"
+    },
+    {
+      "method": "GET",
+      "status": "200",
+      "requests": "719",
+      "p95_ms": "1.83",
+      "mean_ms": "0.4012",
+      "max_ms": "7.93"
+    }
+  ]
+}

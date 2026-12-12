@@ -200,5 +200,25 @@
       }
     ],
     "checked_utc": "2026-12-12 08:15:59.440829+00:00"
+  },
+  "cleanup": {
+    "plan": "27A8D6E9",
+    "added": 0,
+    "changed": 0,
+    "destroyed": 60,
+    "service_state_count": 0,
+    "aws_counts": {
+      "vpc": 0,
+      "rds": 0,
+      "alb": 0,
+      "ecs": 0,
+      "api": 0,
+      "ecr": 0,
+      "lab_budget": 0,
+      "state_bucket": 1,
+      "log_groups": 0,
+      "alarms": 0,
+      "vpc_endpoints": 0
+    }
   }
 }

@@ -36,4 +36,6 @@ XML 파일을 내려받아 [draw.io](https://app.diagrams.net/)의 **File → Op
 
 이어서 [S2 성장 실험](scenarios/S2.md)에서 웹 태스크를 2개에서 3개로 늘렸다. 예약 p95 중앙값은 1.3ms 줄고 추정 비용은 5.9% 늘어 다음 배포의 기본값은 2개로 유지한다. [성능·비용 비교 그래프](evidence/s2/comparison.svg) · [검산 화면](evidence/s2/verification.png)
 
+[S1 장애 실험](scenarios/S1.md)에서 웹 태스크 하나를 네 차례 중단했다. 기존 서버가 조회와 예약을 처리한 시간은 대상 이탈 후 0.558~2.452초였다. 예약 720건의 유실과 중복은 없었고, 상세 조회 1건에서 502가 발생했다. [복구 시간 비교](evidence/s1/timeline.svg) · [측정 자료와 검산](evidence/s1/README.md)
+
 [AWS 화면과 측정 결과](evidence/measurements/README.md) · [실험 방법과 복구 계획](docs/EXPERIMENTS.md)
