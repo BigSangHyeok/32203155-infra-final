@@ -4,7 +4,7 @@ import threading
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from experiment_schedule import PROFILES, check
@@ -13,6 +13,19 @@ from measure import Client, PRECONNECT, prepare_connections
 
 
 class ConnectionTest(unittest.TestCase):
+    def test_reconnect_before_reconciliation_after_five_seconds_idle(self):
+        client = Client(8080)
+        conn = Mock()
+        conn.close.side_effect = lambda: setattr(conn, "sock", None)
+        conn.connect.side_effect = lambda: setattr(conn, "sock", Mock())
+        client.local.connection = conn
+        client.local.last_use = 100
+        with patch("measure.time.monotonic", return_value=105):
+            client.connection(5)
+            client.connection(5)  # The immediately following read can reuse the new socket.
+        conn.close.assert_called_once_with()
+        conn.connect.assert_called_once_with()
+
     def test_transport_control(self):
         # Only sockets are opened. No setup requests may reach the test event.
         client = Client(8080)

@@ -34,6 +34,8 @@ XML 파일을 내려받아 [draw.io](https://app.diagrams.net/)의 **File → Op
 
 ## 기본 성능
 
+[목표별 달성 여부](docs/REPORT.md#sli와-slo-종합-판정) · [실험 증빙과 검산 방법](evidence/README.md) · [21회 측정표](evidence/sli.csv) · [AI 제안의 오류와 수정 근거](evidence/ai-verification.md)
+
 새 React 화면을 시드니에 재배포하고 정상 상태에서 7회 측정했다. **피크 3회 모두 60초 동안 보낸 3,000건이 성공했다.** 회차마다 2,990건은 60초 안에, 10건은 직후에 완료됐다. 피크 중 가장 느린 회차의 p95는 조회 211ms, 예약 224ms였다.
 
 이어서 [S2 성장 실험](scenarios/S2.md)에서 웹 태스크를 2개에서 3개로 늘렸다. 예약 p95 중앙값은 1.3ms 줄고 추정 비용은 5.9% 늘어 다음 배포의 기본값은 2개로 유지한다. [성능·비용 비교 그래프](evidence/s2/comparison.svg) · [검산 화면](evidence/s2/verification.png)

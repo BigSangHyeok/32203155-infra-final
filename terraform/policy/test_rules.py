@@ -35,3 +35,13 @@ for lab, days, allowed in [(True, 1, True), ("true", 1, True), (False, 1, False)
     else:
         assert any(msg.startswith("P2 ") for msg in errors), (lab, days, errors)
 print("PASS P2: boolean and string inputs enforce 1 day in the free lab and 7 days otherwise")
+
+# Reconstruct a missing values object without publishing a live Terraform plan.
+candidate = copy.deepcopy(plan)
+root = candidate["planned_values"]["root_module"]
+root["resources"].append({"type": "terraform_data", "address": "terraform_data.pending"})
+assert not evaluate(candidate)
+db = next(r for r in resources(root) if r["type"] == "aws_db_instance")
+del db["values"]
+assert {msg.split()[0] for msg in evaluate(candidate)} == {"P1", "P2"}
+print("PASS missing values: unrelated object accepted, missing DB controls rejected by P1 and P2")
