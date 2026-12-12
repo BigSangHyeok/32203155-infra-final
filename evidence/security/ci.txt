@@ -1,0 +1,46 @@
+GitHub Actions | Infrastructure checks | push | 2026-12-12
+Commit e63efc5a0738528e4b45cb23303023ac206499f7
+https://github.com/BigSangHyeok/32203155-infra-final/actions/runs/48968626918
+Selected output lines. Runner prefixes and ANSI colors removed.
+
+[terraform] success | job 150614084804
+Success! The configuration is valid.
+Success! The configuration is valid.
+TFLint version 0.55.1
++ ruleset.terraform (0.10.0-bundled)
+PASS: tflint completed with 0 findings.
+Plan: 54 to add, 0 to change, 0 to destroy.
+PASS P1 private encrypted DB / P2 Multi-AZ backup / P3 private ingress and tasks / P4 scaling limits
+Plan: 55 to add, 0 to change, 0 to destroy.
+PASS P1 private encrypted DB / P2 Multi-AZ backup / P3 private ingress and tasks / P4 scaling limits
+Plan: 60 to add, 0 to change, 0 to destroy.
+PASS P1 private encrypted DB / P2 Multi-AZ backup / P3 private ingress and tasks / P4 scaling limits
+PASS P1: rejected aws_db_instance.publicly_accessible=True
+PASS P1: rejected aws_db_instance.storage_encrypted=False
+PASS P2: rejected aws_db_instance.multi_az=False
+PASS P2: rejected aws_db_instance.backup_retention_period=0
+PASS P3: rejected aws_lb.internal=False
+PASS P3: rejected aws_ecs_service.network_configuration=[{'assign_public_ip': True}]
+PASS P4: rejected aws_appautoscaling_target.max_capacity=20
+PASS P2: boolean and string inputs enforce 1 day in the free lab and 7 days otherwise
+PASS baseline: three ECS trust policies, four TCP ingress rules, private subnets
+PASS rejected: Unexpected ECS trust
+PASS rejected: Unexpected ingress scope
+PASS P1 private encrypted DB / P2 Multi-AZ backup / P3 private ingress and tasks / P4 scaling limits
+PASS fixed recovery point, distinct target, isolated additions and no replacement
+PASS P1 private encrypted DB / P2 Multi-AZ backup / P3 private ingress and tasks / P4 scaling limits
+PASS P1 private encrypted DB / P2 Multi-AZ backup / P3 private ingress and tasks / P4 scaling limits
+PASS P1 private encrypted DB / P2 Multi-AZ backup / P3 private ingress and tasks / P4 scaling limits
+PASS release fixture: private logs, review ID, SHA-256 and changed-plan rejection
+
+[secret-scan] success | job 150614084661
+11:26AM INF 30 commits scanned.
+11:26AM INF scanned ~3781948 bytes (3.78 MB) in 274ms
+11:26AM INF no leaks found
+11:26AM INF scanned ~4905649 bytes (4.91 MB) in 125ms
+11:26AM INF no leaks found
+
+[booking] success | job 150614084389
+PASS booking SQL grants: reserve allowed, organizer assignment and reservation deletion denied
+PASS access: anonymous 401, other department 403, cookie flags and session revocation
+PASS service: web, auth, organizer CRUD (create/update), cache, permissions, last seat, retry and isolation
